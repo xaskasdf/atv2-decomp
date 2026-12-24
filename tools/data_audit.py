@@ -19,7 +19,7 @@ os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 import build
 
 OBJ_DIR = sys.argv[1] if len(sys.argv) > 1 else 'build/obj'
-ELF = build.load_elf()
+ELF = build.load_elf() if os.path.isfile(build.ELF_PATH) else None      # link_map.py works without it
 LO, HI = 0x3b5630, 0x460f80
 INIT = (0x44c100, 0x451670)
 CODE = (0x100000, 0x3b5630)

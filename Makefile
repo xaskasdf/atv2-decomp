@@ -15,7 +15,7 @@ link: compile
 	python3 tools/relink.py check $(OBJ)
 
 image: link
-	python3 tools/relink.py image $(OBJ) build/SCUS_972.11 --strict
+	python3 tools/relink.py image $(OBJ) build/SCUS_972.11 --strict --save-map
 	python3 tools/check_all.py
 	echo "$(SHA)  build/SCUS_972.11" | sha256sum -c
 

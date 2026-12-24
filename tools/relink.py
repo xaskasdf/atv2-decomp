@@ -638,7 +638,39 @@ CTORS = (0x451670, 0x451900)
 DATA_SECTIONS = [(DATA_LO, 0x41d000), (0x41d000, 0x44c100), (0x460e00, HI)]
 
 
-def image(obj_dir, out_elf, strict=False):
+def image_functions(t, rows, sinit_at):
+    """a unit's functions and, at the address config/sinit_map.csv gives, its static initializer (section .init)"""
+    fns = t.place_functions(rows)
+    for n, shndx, value, size, bind in t.symlist:
+        if n.startswith('__sinit_') and 0 < shndx < len(t.names) and t.names[shndx] == '.init' and t.name in sinit_at:
+            t.func_addr[(shndx, value)] = (sinit_at[t.name], size, n)
+            fns.append((shndx, value, size, n, sinit_at[t.name], size))
+    return fns
+
+
+def named_objects(t):
+    """(address, symbol, its bytes, not relocated) of the data objects with an address comment (those data_audit reads)"""
+    p = 'src/curated/%s.cpp' % t.name
+    text = open(p, errors='replace').read() if os.path.exists(p) else ''
+    defs = [(m.group(1), int(m.group(2), 16)) for rx in (DA['DEF'], DA['DEF2']) for m in rx.finditer(text)
+            if not m.group(0).lstrip().startswith('extern')]
+    defs += list(t.local.items())          # gp-relative, attribute and function-pointer comments too
+    done = set()
+    for name, a in defs:
+        s = t.syms.get(name)
+        if not s or (name, a) in done or not (T0 <= a < HI) or not s[2] or t.names[s[0]].startswith(DA['SKIP']):
+            continue
+        done.add((name, a))
+        sec = t.secs[s[0]]
+        yield a, s, bytearray(t.f[sec[4] + s[1]: sec[4] + s[1] + s[2]])
+
+
+def sinit_addresses():
+    return {r[0]: int(r[1], 16) for r in csv.reader(l for l in open('config/sinit_map.csv')
+                                                    if not l.startswith(('#', 'tu')))}
+
+
+def image(obj_dir, out_elf, strict=False, capture=None):
     """the whole executable from the objects: every curated function linked at its address (its original bytes
     when it cannot be: a different size or an unresolved symbol, or with strict=True one whose bytes differ),
     the static initializers and .ctors, the TUs' data (named objects, literals, jump tables), the VU1 microcode
@@ -683,8 +715,7 @@ def image(obj_dir, out_elf, strict=False):
                 subprocess.run([build.WIBO, cb['MWCC']] + cb['FLAGS'] + ['src/curated/%s.cpp' % tu, '-o', obj],
                                capture_output=True)
             tus.append(tu)
-    sinit_at = {r[0]: int(r[1], 16) for r in csv.reader(l for l in open('config/sinit_map.csv')
-                                                        if not l.startswith(('#', 'tu')))}
+    sinit_at = sinit_addresses()
     st = collections.Counter()
     fallback = []
     for tu in tus:
@@ -692,12 +723,7 @@ def image(obj_dir, out_elf, strict=False):
         if not os.path.exists(obj):
             continue
         t = TU(tu, obj, resolve, data, 0)
-        fns = t.place_functions(by_tu.get(tu, []))
-        # the static initializer (section .init) at the address config/sinit_map.csv gives
-        for n, shndx, value, size, bind in t.symlist:
-            if n.startswith('__sinit_') and 0 < shndx < len(t.names) and t.names[shndx] == '.init' and tu in sinit_at:
-                t.func_addr[(shndx, value)] = (sinit_at[tu], size, n)
-                fns.append((shndx, value, size, n, sinit_at[tu], size))
+        fns = image_functions(t, by_tu.get(tu, []), sinit_at)
         t.place_data()
         # functions
         for shndx, value, size, name, addr, osize in fns:
@@ -708,20 +734,10 @@ def image(obj_dir, out_elf, strict=False):
                 fallback.append([tu, name, '0x%06x' % addr, osize, s, det])
             else:
                 put(addr, linked)
+                if capture is not None:
+                    capture.code(addr, linked)
         # named data objects (the address comments data_audit reads), their words relocated
-        p = 'src/curated/%s.cpp' % tu
-        text = open(p, errors='replace').read() if os.path.exists(p) else ''
-        defs = [(m.group(1), int(m.group(2), 16)) for rx in (DA['DEF'], DA['DEF2']) for m in rx.finditer(text)
-                if not m.group(0).lstrip().startswith('extern')]
-        defs += list(t.local.items())          # gp-relative, attribute and function-pointer comments too
-        done = set()
-        for name, a in defs:
-            s = t.syms.get(name)
-            if not s or (name, a) in done or not (T0 <= a < HI) or not s[2] or t.names[s[0]].startswith(DA['SKIP']):
-                continue
-            done.add((name, a))
-            sec = t.secs[s[0]]
-            b = bytearray(t.f[sec[4] + s[1]: sec[4] + s[1] + s[2]])
+        for a, s, b in named_objects(t):
             unknown = []
             for off, typ, sx in t.rel[s[0]]:
                 o = off - s[1]
@@ -750,12 +766,16 @@ def image(obj_dir, out_elf, strict=False):
             put(a, bytes(b))
             st[('literal_or_table', 'placed')] += 1
         # .ctors: the pointer to our static initializer, in the original's table
+        slot = None
         if tu in sinit_at:
             w = struct.pack('<I', sinit_at[tu])
             k = orig.find(w, CTORS[0] - T0, CTORS[1] - T0)
             if k >= 0 and k % 4 == 0:
-                put(T0 + k, w)
+                slot = T0 + k
+                put(slot, w)
                 st[('ctors', 'placed')] += 1
+        if capture is not None:
+            capture.unit(t, slot)
     # the VU1 microcode
     import vu1asm
     for fn in sorted(os.listdir(vu1asm.VU_DIR)):
@@ -796,6 +816,8 @@ def image(obj_dir, out_elf, strict=False):
         nz = sum(1 for k in range(s, o) if orig[k])
         if nz:
             gaps.append(['0x%06x' % (T0 + s), o - s, nz])
+    if capture is not None and not fallback and img == orig:
+        capture.save(img, prov)
     # the ELF: the original's headers (one PT_LOAD at 0x100000) around the new segment bytes
     elf = bytearray(open(build.ELF_PATH, 'rb').read())
     phoff, = struct.unpack_from('<I', elf, 0x1c)
@@ -834,7 +856,11 @@ if __name__ == '__main__':
     mode = sys.argv[1] if len(sys.argv) > 1 else 'check'
     od = sys.argv[2] if len(sys.argv) > 2 else 'build/obj'
     if mode == 'image':
+        capture = None
+        if '--save-map' in sys.argv:
+            import link_map
+            capture = link_map.LinkMap()
         image(od, sys.argv[3] if len(sys.argv) > 3 and not sys.argv[3].startswith('--') else 'build/relinked/SCUS_972.11',
-              strict='--strict' in sys.argv)
+              strict='--strict' in sys.argv, capture=capture)
     else:
         check(od)

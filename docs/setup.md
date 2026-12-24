@@ -94,6 +94,19 @@ units include it. A new `.cpp` file also has to be added to `config/units.txt`. 
 
 `make` rewrites the result tables in `config`. With everything matching they stay the same, so `git status` shows nothing.
 
+## The check on GitHub
+
+Every push and pull request runs `python3 tools/check_repo.py`: no binaries or private paths, valid Python, and a complete
+unit list. You can run it too; it needs nothing extra.
+
+Pushes to this repository also build the whole executable and compare its hash, with `tools/link_map.py`. It does not use
+the original executable. It needs only the compiler and `build/externals.bin`, the 472 KB of libraries and data that have no
+source yet, which are kept in a private repository. Pull requests from forks do not get them, so a maintainer runs the full
+check after reading the change.
+
+`make` writes `config/link_map.json`, which says where the linker puts each unit's data. If it changes, commit it with your
+change. If `build/externals.bin` changes too (its hash is in that file), a maintainer has to update the private copy.
+
 ## When something fails
 
 | Message | What to do |

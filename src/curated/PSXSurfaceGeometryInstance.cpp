@@ -93,10 +93,11 @@ static const void *GameObject_typeinfo_bases[] = {           /* 0x00426378 */
     (void *)BaseObject_typeinfo, 0, 0, 0,
 };
 static const void *GameObject_typeinfo[2] = { "GameObject", GameObject_typeinfo_bases };          /* 0x00426388 */
+static const char kSurfaceTypeName[] = "SurfaceGeometryInstance";       /* 0x00426390 */
 static const void *SurfaceGeometryInstance_typeinfo_bases[] = { /* 0x004263b0 */
     (void *)BaseObject_typeinfo, 0, (void *)GameObject_typeinfo, 0, 0, 0,
 };
-static const void *SurfaceGeometryInstance_typeinfo[2] = { "SurfaceGeometryInstance", SurfaceGeometryInstance_typeinfo_bases }; /* 0x004263c8 */
+static const void *SurfaceGeometryInstance_typeinfo[2] = { kSurfaceTypeName, SurfaceGeometryInstance_typeinfo_bases }; /* 0x004263c8 */
 static const void *PSXSurfaceGeometryInstance_typeinfo_bases[] = { /* 0x004263d0 */
     (void *)BaseObject_typeinfo, 0, (void *)GameObject_typeinfo, 0, (void *)SurfaceGeometryInstance_typeinfo, 0, 0, 0,
 };

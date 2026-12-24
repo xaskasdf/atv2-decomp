@@ -1,5 +1,7 @@
 # ATV Offroad Fury 2 (PS2) decompilation
 
+[![check](https://github.com/xaskasdf/atv2-decomp/actions/workflows/check.yml/badge.svg)](https://github.com/xaskasdf/atv2-decomp/actions/workflows/check.yml)
+
 C/C++ source that rebuilds `SCUS_972.11`, the NTSC-U executable of *ATV Offroad Fury 2* (Rainbow Studios), with the
 original compiler, Metrowerks CodeWarrior for PS2.
 

@@ -761,11 +761,13 @@ int QuadzillaUIGameListControl_Render3D(QuadzillaUIGameListControl *self)
 
 /* the vtables (the original's compiler-made tables, as data from tools/gen_vtables.py: typeinfo, offset
    to top, the slots) */
-static const void *BaseObject_typeinfo[2] = { "BaseObject", 0 };          /* 0x00446d50 */
+static const char kBaseObjectName[] = "BaseObject";                      /* 0x00446d40 */
+static const void *BaseObject_typeinfo[2] = { kBaseObjectName, 0 };       /* 0x00446d50 */
+static const char kGameObjectName[] = "GameObject";                      /* 0x00446d58 */
 static const void *GameObject_typeinfo_bases[] = {           /* 0x00446d68 */
     (void *)BaseObject_typeinfo, 0, 0, 0,
 };
-static const void *GameObject_typeinfo[2] = { "GameObject", GameObject_typeinfo_bases };          /* 0x00446d78 */
+static const void *GameObject_typeinfo[2] = { kGameObjectName, GameObject_typeinfo_bases };          /* 0x00446d78 */
 static const void *UIControl_typeinfo_bases[] = {            /* 0x00446d90 */
     (void *)BaseObject_typeinfo, 0, (void *)GameObject_typeinfo, 0, 0, 0,
 };

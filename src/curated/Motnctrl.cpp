@@ -133,6 +133,8 @@ s32 Character_MapBones(s32 i, CharacterBone *bones, SoultreeNode *node)
     return i;
 }
 
+static const char kBoneNameDelimiters[] = "=, \n";    /* 0x0041eaf8 */
+
 /* 0x0013c550 (532 B) the bone file once: "node=name[,T...]" lines rename
    the listed bones (T: flag set) */
 void Character_LoadBones(Character *self)
@@ -158,7 +160,7 @@ void Character_LoadBones(Character *self)
         idx = Character_FindBone(self, strtok(line, "=,"));
         if (idx == 0xff)
             continue;
-        tok = strtok(NULL, "=, \n");
+        tok = strtok(NULL, kBoneNameDelimiters);
         len = strlen(tok);
         len = (len > 0x31) ? 0x31 : len;
         strncpy(self->bones[idx].name, tok, len);
