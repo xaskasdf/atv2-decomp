@@ -1,0 +1,88 @@
+; TerrainScisPreambleCode - VU1 microprogram at 0x003bfea0 (tools/vu1asm.py: the DMA chain that loads it into VU1 code memory)
+.program TerrainScisPreambleCode 0x003bfea0
+.dmaref
+.dmaend
+.packet
+    vifnop
+    mpg 0x0010
+        nop | iaddiu vi02, vi00, 0x0
+        nop | lqi.xyzw vf25, (vi02++)
+        nop | lqi.xyzw vf26, (vi02++)
+        nop | lqi.xyzw vf27, (vi02++)
+        nop | lqi.xyzw vf28, (vi02++)
+        nop | iaddiu vi04, vi00, 0x262
+        nop | sq.xyzw vf25, 0(vi04)
+        nop | sq.xyzw vf26, 1(vi04)
+        nop | sq.xyzw vf27, 2(vi04)
+        nop | sq.xyzw vf28, 3(vi04)
+        nop | lqi.xyzw vf05, (vi02++)
+        nop | lqi.xyzw vf06, (vi02++)
+        nop | lqi.xyzw vf07, (vi02++)
+        nop | lqi.xyzw vf08, (vi02++)
+        nop | lqi.xyzw vf09, (vi02++)
+        nop | lqi.xyzw vf10, (vi02++)
+        nop | lqi.xyzw vf11, (vi02++)
+        nop | lqi.xyzw vf12, (vi02++)
+        mulax.xyzw vf05, vf25 | nop
+        madday.xyzw vf06, vf25 | nop
+        maddaz.xyzw vf07, vf25 | nop
+        maddw.xyzw vf01, vf08, vf25 | nop
+        mulax.xyzw vf05, vf26 | nop
+        madday.xyzw vf06, vf26 | nop
+        maddaz.xyzw vf07, vf26 | nop
+        maddw.xyzw vf02, vf08, vf26 | nop
+        mulax.xyzw vf05, vf27 | nop
+        madday.xyzw vf06, vf27 | nop
+        maddaz.xyzw vf07, vf27 | nop
+        maddw.xyzw vf03, vf08, vf27 | nop
+        mulax.xyzw vf05, vf28 | nop
+        madday.xyzw vf06, vf28 | nop
+        maddaz.xyzw vf07, vf28 | nop
+        maddw.xyzw vf04, vf08, vf28 | nop
+        mulax.xyzw vf09, vf25 | nop
+        madday.xyzw vf10, vf25 | nop
+        maddaz.xyzw vf11, vf25 | nop
+        maddw.xyzw vf13, vf12, vf25 | nop
+        mulax.xyzw vf09, vf26 | nop
+        madday.xyzw vf10, vf26 | nop
+        maddaz.xyzw vf11, vf26 | nop
+        maddw.xyzw vf14, vf12, vf26 | nop
+        mulax.xyzw vf09, vf27 | nop
+        madday.xyzw vf10, vf27 | nop
+        maddaz.xyzw vf11, vf27 | nop
+        maddw.xyzw vf15, vf12, vf27 | nop
+        mulax.xyzw vf09, vf28 | nop
+        madday.xyzw vf10, vf28 | nop
+        maddaz.xyzw vf11, vf28 | nop
+        maddw.xyzw vf16, vf12, vf28 | nop
+        nop | iaddiu vi02, vi00, 0x0
+        nop | sqi.xyzw vf13, (vi02++)
+        nop | sqi.xyzw vf14, (vi02++)
+        nop | sqi.xyzw vf15, (vi02++)
+        nop | sqi.xyzw vf16, (vi02++)
+        nop | iaddiu vi02, vi00, 0x20
+        nop | lqi.xyzw vf12, (vi02++)
+        nop | lqi.xyzw vf18, (vi02++)
+        sub.xyz vf12, vf12, vf28 | nop
+        nop | nop
+        nop | nop
+        mul.xyz vf11, vf12, vf25 | nop
+        mul.xyz vf10, vf12, vf26 | nop
+        mul.xyz vf09, vf12, vf27 | nop
+        nop | nop
+        addy.x vf11, vf11, vf11 | nop
+        addx.y vf10, vf10, vf10 | nop
+        addx.z vf09, vf09, vf09 | nop
+        nop | nop
+        addz.x vf17, vf11, vf11 | nop
+        addz.y vf17, vf10, vf10 | nop
+        addy.z vf17, vf09, vf09 | nop
+        nop | iaddiu vi04, vi00, 0x25
+        nop [E] | nop
+        nop | nop
+        nop | iaddiu vi04, vi00, 0xb0
+        nop | jr vi04
+        nop | nop
+    vifnop
+    vifnop
+.endpacket

@@ -1,0 +1,132 @@
+; VuProgram_3c4990 - VU1 microprogram at 0x003c4990 (tools/vu1asm.py: the DMA chain that loads it into VU1 code memory)
+; nothing in the image points at it (not in MicroProgramStringTable): its name is ours
+.program VuProgram_3c4990 0x003c4990
+.dmaref
+.dmaend
+.packet
+    vifnop
+    mpg 0x00b0
+L_00b0:
+        nop | xtop vi02
+        nop | iaddiu vi09, vi00, 0x7fff
+        nop | ilwr.x vi10, (vi02)
+        nop | iand vi10, vi09, vi10
+        nop | lq.xyzw vf17, 0(vi02)
+        nop | iaddiu vi06, vi02, 0x1
+        nop | iadd vi09, vi06, vi10
+        nop | iadd vi07, vi09, vi10
+        nop | iadd vi08, vi07, vi10
+        nop | iaddiu vi03, vi02, 0xd9
+        nop | iaddiu vi05, vi03, 0x0
+        nop | sqi.xyzw vf17, (vi03++)
+        nop | iadd vi04, vi03, vi10
+        nop | iadd vi04, vi04, vi10
+        nop | iadd vi04, vi04, vi10
+        nop | lq.xyzw vf01, 61(vi00)
+        nop | lq.xyzw vf02, 62(vi00)
+        nop | lq.xyzw vf03, 63(vi00)
+        nop | lq.xyzw vf04, 64(vi00)
+        nop | lq.xyzw vf05, 27(vi00)
+        nop | lq.xyzw vf12, 42(vi00)
+        nop | lq.xy vf13, 43(vi00)
+        nop | fcset 0x000000
+        nop | iaddiu vi12, vi00, 0x1
+        nop | isw.w vi00, 66(vi00)
+        nop | isw.w vi00, 68(vi00)
+        nop | loi 0x4b000000
+        maxi.z vf18, vf00 | loi 0x49000000
+        maxi.xyw vf18, vf00 | nop
+        nop | lq.x vf14, 12(vi00)
+        nop | lq.y vf14, 13(vi00)
+        nop | lq.z vf14, 14(vi00)
+        nop | lq.xyz vf15, 15(vi00)
+        maxw.zw vf16, vf00, vf00 | loi 0x3a000801
+        muli.xy vf16, vf14 | nop
+        addz.xyz vf05, vf05, vf18 | nop
+        maxz.w vf05, vf00, vf18 | nop
+        nop | mr32.zw vf09, vf00
+L_00d6:
+        nop | lqi.xyzw vf06, (vi06++)
+        nop | lqi.xyzw vf11, (vi08++)
+        nop | lqi.xy vf09, (vi07++)
+        addax.xyzw vf04, vf00 | iaddiu vi03, vi03, 0x3
+        maddax.xyzw vf01, vf06 | mtir vi11, vf06w
+        madday.xyzw vf02, vf06 | isub vi12, vi00, vi12
+        maddz.xyzw vf07, vf03, vf06 | nop
+        itof0.xyzw vf11, vf11 | nop
+        addax.xy vf13, vf00 | nop
+        madd.xy vf09, vf09, vf12 | nop
+        clipw.xyz vf07, vf07 | div Q, vf00w, vf07w
+        add.xyzw vf11, vf11, vf05 | nop
+        mula.xyz vf14, vf07 | nop
+        maddw.xyz vf08, vf15, vf07 | nop
+        nop | nop
+        nop | nop
+        nop | nop
+        mulq.xyz vf08, vf08 | fcand 0x03ffff
+        mulq.xyz vf10, vf09 | fcget vi13
+        nop | iaddiu vi09, vi00, 0xff0
+        nop | isw.w vi09, -1(vi03)
+        ftoi4.xyz vf08, vf08 | nop
+        nop | sq.xyzw vf10, -3(vi03)
+        nop | sq.xyzw vf11, -2(vi03)
+        nop | ibltz vi11, L_00fb
+        nop | sq.xyzw vf08, -1(vi03)
+        nop | ibne vi01, vi00, L_00fe
+        nop | nop
+L_00f2:
+        nop | sq.xyzw vf07, 66(vi12)
+        nop | ibne vi03, vi04, L_00d6
+        nop | isw.w vi13, 67(vi12)
+        nop | xgkick vi05
+        nop | nop
+        nop [E] | nop
+        nop | nop
+        nop | b L_00b0
+        nop | nop
+L_00fb:
+        nop | isubiu vi09, vi00, 0x7010
+        nop | b L_00f2
+        nop | isw.w vi09, -1(vi03)
+L_00fe:
+        nop | isub vi09, vi00, vi12
+        nop | ilw.w vi01, 67(vi12)
+        nop | ilw.w vi11, 67(vi09)
+        nop | iaddiu vi14, vi00, 0x3f
+        nop | iand vi13, vi13, vi14
+        nop | iand vi01, vi01, vi13
+        nop | iand vi11, vi11, vi01
+        nop | nop
+        nop | ibne vi11, vi00, L_00fb
+        nop | nop
+        nop | lq.xyzw vf19, 66(vi12)
+        nop | lq.xyzw vf20, 66(vi09)
+        nop | nop
+        mul.xyzw vf23, vf07, vf16 | nop
+        mul.xyzw vf21, vf19, vf16 | nop
+        mul.xyzw vf22, vf20, vf16 | nop
+        nop | nop
+        clipw.xyz vf23, vf23 | nop
+        clipw.xyz vf21, vf21 | nop
+        clipw.xyz vf22, vf22 | nop
+        clipw.xyz vf19, vf19 | nop
+        clipw.xyz vf20, vf20 | nop
+        clipw.xyz vf07, vf07 | nop
+        nop | fcand 0x03ffff
+        nop | ibeq vi01, vi00, L_00f2
+        nop | nop
+        nop | lq.xyzw vf19, 43(vi00)
+        nop | lq.xyzw vf20, 44(vi00)
+        nop | sq.xyzw vf14, 43(vi00)
+        nop | sq.xyzw vf15, 44(vi00)
+        nop | sq.xyzw vf07, 69(vi00)
+        nop | isw.x vi03, 70(vi00)
+        nop | bal vi15, L_fd70
+        nop | isw.y vi12, 70(vi00)
+        nop | sq.xyzw vf19, 43(vi00)
+        nop | sq.xyzw vf20, 44(vi00)
+        nop | b L_00fb
+        nop | nop
+    vifnop
+    vifnop
+.endpacket

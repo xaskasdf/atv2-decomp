@@ -1,0 +1,74 @@
+; VuProgram_3ba480 - VU1 microprogram at 0x003ba480 (tools/vu1asm.py: the DMA chain that loads it into VU1 code memory)
+; nothing in the image points at it (not in MicroProgramStringTable): its name is ours
+.program VuProgram_3ba480 0x003ba480
+.dmaref
+.dmaend
+.packet
+    vifnop
+    mpg 0x00b0
+L_00b0:
+        nop | xtop vi02
+        nop | iaddiu vi04, vi00, 0x7fff
+        nop | ilwr.x vi06, (vi02)
+        nop | iand vi06, vi04, vi06
+        nop | lq.xyzw vf19, 0(vi02)
+        nop | iaddiu vi03, vi02, 0x1
+        nop | iadd vi10, vi03, vi06
+        nop | iadd vi11, vi10, vi06
+        mul.xyzw vf23, vf00, vf00 | iaddiu vi07, vi02, 0x66
+        mulw.xyzw vf20, vf12, vf00 | iaddiu vi08, vi07, 0x0
+        addw.z vf18, vf00, vf00 | sqi.xyzw vf19, (vi07++)
+        nop | lqi.xyzw vf26, (vi03++)
+        mulx.w vf23, vf00, vf00 | lq.xyzw vf21, 42(vi00)
+        nop | lq.xyzw vf22, 43(vi00)
+        nop | nop
+        mulax.xyzw vf01, vf26 | fcset 0x000000
+        madday.xyzw vf02, vf26 | nop
+        maddaz.xyzw vf03, vf26 | lqi.xy vf23, (vi10++)
+        maddw.xyzw vf29, vf04, vf00 | lqi.xyzw vf20, (vi11++)
+        mulax.xyzw vf13, vf26 | nop
+        madday.xyzw vf14, vf26 | nop
+        maddaz.xyzw vf15, vf26 | loi 0x457ff000
+        maddw.xyzw vf28, vf16, vf00 | div Q, vf00w, vf29w
+        nop | nop
+        nop | nop
+        nop | nop
+        nop | nop
+        nop | nop
+L_00cc:
+        clipw.xyz vf28, vf28 | lqi.xyzw vf26, (vi03++)
+        mulq.xyz vf29, vf29 | nop
+        mulq.xy vf23, vf23 | nop
+        nop | nop
+        nop | fcand 0x00003f
+        ftoi4.xyzw vf25, vf29 | ibne vi01, vi00, L_00e7
+        add.xyzw vf24, vf29, vf23 | nop
+L_00d3:
+        mulax.xyzw vf01, vf26 | sq.xyzw vf20, 0(vi07)
+        madday.xyzw vf02, vf26 | sq.xyzw vf21, 1(vi07)
+        maddaz.xyzw vf03, vf26 | isubiu vi06, vi06, 0x1
+        maddw.xyzw vf29, vf04, vf00 | sq.xyzw vf22, 3(vi07)
+        minii.xy vf24, vf24 | nop
+        mulax.xyzw vf13, vf26 | sq.xyzw vf25, 2(vi07)
+        madday.xyzw vf14, vf26 | nop
+        ftoi4.xyz vf25, vf24 | div Q, vf00w, vf29w
+        maddaz.xyzw vf15, vf26 | lqi.xy vf23, (vi10++)
+        maddw.xyzw vf28, vf16, vf00 | lqi.xyzw vf20, (vi11++)
+        nop | nop
+        nop | sq.xyzw vf25, 4(vi07)
+        nop | ibne vi06, vi00, L_00cc
+        nop | iaddiu vi07, vi07, 0x5
+        nop | xgkick vi08
+        nop | nop
+        nop [E] | nop
+        nop | nop
+        nop | b L_00b0
+        nop | nop
+L_00e7:
+        nop [D] | iaddiu vi04, vi00, 0x7fff
+        nop | iaddi vi04, vi04, 1
+        nop | mfir.w vf25, vi04
+        nop | nop
+        nop | b L_00d3
+        nop | nop
+.endpacket

@@ -1,0 +1,27 @@
+/* QuadzillaUIPageProfileStore_Menu - 26 funcs */
+u32 PM_002a1540(u64 self) { }
+u32 PM_002a1580(u64 self) { }
+u32 PM_002a15e0(u64 self) { }
+u32 PM_002a1630(u64 self) { }
+u32 PM_002a1690(u64 self) { }
+u32 PM_002a1990(u64 self) { }
+u32 PM_002a1f40(u64 self) { }
+u32 PM_002a2150(u64 self) { }
+u32 PM_002a21a0(u64 self) { }
+u32 PM_002a23d0(u64 self) { }
+u32 PM_002a2760(u64 self) { }
+u32 PM_002a27c0(u64 self) { }
+u32 PM_002a2a90(u64 self) { }
+u32 PM_002a2b70(u64 self) { }
+u32 PM_002a2c40(u64 self) { }
+u32 PM_002a2ca0(u64 self) { }
+u32 PM_002a2df0(u64 self) { }
+u32 PM_002a2ea0(u64 self) { }
+u32 PM_002a3120(u64 self) { }
+u32 PM_002a31d0(u64 self) { }
+u32 PM_002a32b0(u64 self) { }
+u32 PM_002a3330(u64 self) { }
+u32 PM_002a33b0(u64 self) { }
+u32 PM_002a2820(u64 self) { }
+u32 PM_002a2f40(u64 self) { }
+u32 PM_002a3410(u64 self) { }

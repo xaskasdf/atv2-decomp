@@ -1,0 +1,17 @@
+; NopLoop - VU1 microprogram at 0x003bab00 (tools/vu1asm.py: the DMA chain that loads it into VU1 code memory)
+.program NopLoop 0x003bab00
+.dmaref
+.dmaend
+.packet
+    vifnop
+    mpg 0x00b0
+L_00b0:
+        nop | nop
+        nop | nop
+        nop [E] | nop
+        nop | nop
+        nop | b L_00b0
+        nop | nop
+    vifnop
+    vifnop
+.endpacket

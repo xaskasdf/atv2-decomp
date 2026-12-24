@@ -1,0 +1,2 @@
+GamePaths
+VertScaleInit

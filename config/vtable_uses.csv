@@ -1,0 +1,12 @@
+vtable,class,slot,file,line,function,kind,code
+0x4542e0,CameraBehavior,,src/curated/CameraBehavior.cpp,14,CameraBehavior_ctor,assign,self->vptr = (void **)0x004542e0;
+0x4542e0,CameraBehavior,,src/curated/CameraBehavior.cpp,23,CameraBehavior_dtor,assign,self->vptr = (void **)0x004542e0;
+0x452350,InputDevice,,src/curated/InputDevice.cpp,27,,define,#define INPUTDEVICE_VTABLE      ((void **)0x00452350)
+0x452350,InputDevice,,src/curated/InputDevice.cpp,62,InputDevice_ctor,macro-assign,self->vptr = INPUTDEVICE_VTABLE;
+0x452350,InputDevice,,src/curated/InputDevice.cpp,82,InputDevice_dtor,macro-assign,self->vptr = INPUTDEVICE_VTABLE;
+0x452ba0,PSXInputDevice,,src/curated/PSXJoystickDevice.cpp,20,,define,#define PSXDEVICE_VTABLE        ((void **)0x00452ba0)
+0x452ba0,PSXInputDevice,,src/curated/PSXJoystickDevice.cpp,27,PSXDevice_ctor,macro-assign,self->vptr = PSXDEVICE_VTABLE;
+0x452ba0,PSXInputDevice,,src/curated/PSXJoystickDevice.cpp,36,PSXDevice_dtor,macro-assign,self->vptr = PSXDEVICE_VTABLE;
+0x456540,CinematographerCam,,src/curated/QuadzillaCameraController.cpp,43,,define,#define CINEMATOGRAPHER_VTABLE  ((void **)0x00456540)
+0x456540,CinematographerCam,,src/curated/QuadzillaCameraController.cpp,189,QuadzillaCameraController_dtor,macro-assign,c->vptr = CINEMATOGRAPHER_VTABLE;
+0x451900,Game,,src/curated/SoundGroup.cpp,25,Runtime_InitStatics,other,"Runtime_CallFunctions((void (**)(void))0x00451670, (void (**)(void))0x00451900,"

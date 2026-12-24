@@ -1,0 +1,11 @@
+# your own copies: never commit them
+/config/SCUS_972.11
+/compiler/
+
+/build/
+__pycache__/
+*.pyc
+*.o
+*.elf
+*.iso
+*.bin

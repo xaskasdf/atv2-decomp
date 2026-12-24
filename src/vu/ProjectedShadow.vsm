@@ -1,0 +1,152 @@
+; ProjectedShadow - VU1 microprogram at 0x003ba690 (tools/vu1asm.py: the DMA chain that loads it into VU1 code memory)
+.program ProjectedShadow 0x003ba690
+.dmaref
+.dmaend
+.packet
+    vifnop
+    mpg 0x00b0
+        nop | ilw.x vi01, 45(vi00)
+        nop | nop
+        nop | nop
+        nop | iaddiu vi02, vi00, 0x0
+        nop | iand vi01, vi01, vi02
+L_00b5:
+        nop | ilw.w vi01, 41(vi00)
+        nop | nop
+        nop | nop
+        nop | nop
+        nop | ibgtz vi01, L_00f3
+        nop | nop
+        nop | xtop vi01
+        addw.z vf07, vf00, vf00 | iadd vi03, vi03, vi01
+        mulw.w vf07, vf00, vf00 | ilw.x vi04, 0(vi01)
+        mulw.w vf07, vf00, vf00 | iaddiu vi03, vi03, 0x1
+        add.xyzw vf07, vf00, vf00 | lq.xyzw vf06, 0(vi01)
+        nop | loi 0x49000000
+        nop | iadd vi07, vi07, vi01
+        nop | iaddiu vi07, vi07, 0xd9
+        nop | iaddiu vi01, vi00, 0x7fff
+        nop | iand vi04, vi01, vi04
+        nop | iadd vi05, vi03, vi04
+        nop | iadd vi09, vi09, vi05
+        nop | iadd vi09, vi09, vi04
+        nop | iadd vi09, vi09, vi04
+        maxi.w vf05, vf00 | lqi.xyzw vf10, (vi03++)
+        add.xyz vf08, vf00, vf00 | loi 0x4b000000
+        maxi.z vf09, vf00 | loi 0x437e0000
+        addi.w vf09, vf00 | loi 0x43000000
+        muli.w vf08, vf00 | loi 0x437f0000
+        itof0.xyz vf05, vf10 | mtir vi05, vf10w
+        addi.w vf05, vf05 | lq.xyz vf10, 42(vi00)
+        addi.z vf10, vf09 | iaddiu vi02, vi07, 0x0
+        ftoi4.w vf06, vf09 | sqi.xyzw vf06, (vi07++)
+        ftoi0.xyzw vf06, vf08 | iadd vi09, vi07, vi04
+        nop | iadd vi09, vi09, vi04
+        nop | iadd vi04, vi09, vi04
+        nop | iaddiu vi01, vi01, 0x1
+        nop | fcset 0x000000
+        mulax.xyzw vf01, vf05 | iand vi06, vi05, vi01
+        madday.xyzw vf02, vf05 | nop
+        maddaz.xyzw vf03, vf05 | lqi.xyzw vf09, (vi03++)
+        maddw.xyzw vf08, vf04, vf00 | iaddiu vi06, vi06, 0xff0
+        nop | sq.xyzw vf07, 0(vi07)
+        nop | isw.w vi06, 2(vi07)
+        itof0.xyz vf05, vf09 | mtir vi05, vf09w
+        ftoi4.xyz vf09, vf08 | sq.xyzw vf06, 1(vi07)
+        nop | nop
+        nop | iaddiu vi07, vi07, 0x3
+L_00e1:
+        mulax.xyzw vf01, vf05 | iand vi06, vi05, vi01
+        madday.xyzw vf02, vf05 | sq.xyz vf09, -1(vi07)
+        maddaz.xyzw vf03, vf05 | lqi.xyzw vf09, (vi03++)
+        maddw.xyzw vf08, vf04, vf00 | iaddiu vi06, vi06, 0xff0
+        nop | sq.xyzw vf07, 0(vi07)
+        nop | isw.w vi06, 2(vi07)
+        itof0.xyz vf05, vf09 | mtir vi05, vf09w
+        ftoi4.xyz vf09, vf08 | sq.xyzw vf06, 1(vi07)
+        nop | ibne vi07, vi04, L_00e1
+        nop | iaddiu vi07, vi07, 0x3
+        nop | xgkick vi02
+        nop [E] | nop
+        nop | nop
+        nop | iadd vi03, vi00, vi00
+        nop | iadd vi07, vi00, vi00
+        nop | iadd vi09, vi00, vi00
+        nop | b L_00b5
+        nop | nop
+L_00f3:
+        nop | xtop vi01
+        nop | lq.xyzw vf01, 1(vi01)
+        nop | nop
+        nop | nop
+        nop | nop
+        nop | mtir vi02, vf01w
+        nop | nop
+        nop | iaddiu vi04, vi00, 0x9a
+        nop | isubiu vi04, vi04, 0x10
+        nop | ibgtz vi02, L_00ff
+        nop | iadd vi05, vi02, vi04
+        nop | isub vi05, vi04, vi02
+L_00ff:
+        nop | ilw.x vi10, 0(vi01)
+        itof0.xyz vf05, vf01 | iadd vi03, vi03, vi01
+        addw.z vf03, vf00, vf00 | iaddiu vi08, vi03, 0x1
+        mulw.w vf03, vf00, vf00 | lq.xyzw vf04, 0(vi01)
+        mulw.w vf03, vf00, vf00 | lq.xyzw vf01, 0(vi05)
+        add.xyzw vf03, vf00, vf00 | lq.xyzw vf06, 1(vi05)
+        add.xyz vf02, vf00, vf00 | loi 0x43000000
+        muli.w vf02, vf00 | iadd vi07, vi07, vi01
+        mulax.xyzw vf01, vf05 | lq.xyzw vf01, 2(vi05)
+        madday.xyzw vf06, vf05 | iaddiu vi03, vi08, 0x1
+        nop | iaddiu vi07, vi07, 0x55
+        ftoi0.xyzw vf02, vf02 | iaddiu vi01, vi00, 0x7fff
+        maddaz.xyzw vf01, vf05 | iand vi10, vi01, vi10
+        nop | iadd vi08, vi08, vi10
+        nop | iadd vi08, vi09, vi08
+        nop | iadd vi09, vi08, vi10
+        nop | iadd vi08, vi09, vi10
+        nop | loi 0x4b000000
+        maxi.z vf06, vf00 | loi 0x49000000
+        maxi.w vf06, vf00 | loi 0x437f0000
+        nop | lq.xyzw vf01, 3(vi05)
+        nop | lqi.xyzw vf05, (vi03++)
+        addi.z vf07, vf06 | lq.xyz vf06, 42(vi00)
+        addi.w vf06, vf06 | iaddiu vi08, vi07, 0x0
+        maddw.xyzw vf04, vf01, vf00 | sqi.xyzw vf04, (vi07++)
+        nop | mtir vi11, vf05w
+        nop | iadd vi05, vi07, vi10
+        nop | iadd vi05, vi05, vi10
+        nop | iadd vi10, vi05, vi10
+        nop | iaddiu vi06, vi01, 0x1
+        nop | fcset 0x000000
+L_011e:
+        itof0.xyz vf01, vf05 | iand vi01, vi02, vi06
+        nop | iaddiu vi01, vi01, 0xff0
+        nop | isw.w vi01, 2(vi07)
+        nop | ibgtz vi11, L_0124
+        nop | iadd vi01, vi11, vi04
+        nop | isub vi01, vi04, vi11
+L_0124:
+        nop | lq.xyzw vf08, 0(vi01)
+        ftoi4.xyz vf09, vf04 | lq.xyzw vf07, 1(vi01)
+        nop | lq.xyzw vf06, 2(vi01)
+        nop | lqi.xyzw vf05, (vi03++)
+        mulax.xyzw vf08, vf01 | lq.xyzw vf04, 3(vi01)
+        madday.xyzw vf07, vf01 | sq.xyz vf09, 2(vi07)
+        maddaz.xyzw vf06, vf01 | sq.xyzw vf02, 1(vi07)
+        nop | sq.xyzw vf03, 0(vi07)
+        maddw.xyzw vf04, vf04, vf00 | iaddiu vi07, vi07, 0x3
+        nop | iadd vi02, vi00, vi11
+        nop | ibne vi07, vi10, L_011e
+        nop | mtir vi11, vf05w
+        nop | xgkick vi08
+        nop [E] | nop
+        nop | nop
+        nop | iadd vi03, vi00, vi00
+        nop | iadd vi07, vi00, vi00
+        nop | iadd vi09, vi00, vi00
+        nop | b L_00f3
+        nop | nop
+    vifnop
+    vifnop
+.endpacket

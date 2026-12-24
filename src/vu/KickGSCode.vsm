@@ -1,0 +1,10 @@
+; KickGSCode - VU1 microprogram at 0x003bf540 (tools/vu1asm.py: the DMA chain that loads it into VU1 code memory)
+.program KickGSCode 0x003bf540
+.dmacnt
+    vifnop
+    mpg 0x0000
+        nop | iaddiu vi14, vi00, 0x320
+        nop | xgkick vi14
+        nop [E] | nop
+        nop | nop
+.dmaend

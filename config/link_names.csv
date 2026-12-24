@@ -1,0 +1,16 @@
+# library functions config/functions.csv leaves as FUN_ (or names wrongly), named by the curated code's calls in
+# functions that link byte-identical (tools/relink.py check): name,address
+log,0x003694c0
+acos,0x003694a8
+tolower,0x00371998
+calloc,0x003695b8
+Exit,0x00363450
+EzNetCnf_Init,0x003b1fc8
+Net_PublishObject,0x00395748
+_dpfne,0x0034f680
+_dpflt,0x0034f6a0
+_dpfgt,0x0034f6c0
+_sinit_start,0x00451670
+_sinit_end,0x00451900
+# the MW runtime's registration of a global object's destructor, called by the .init functions
+__register_global_object,0x0034d9c0
