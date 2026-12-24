@@ -70,7 +70,7 @@ def main():
         status = 'exact' if not bad and len(body) == real else ('same_size' if len(body) == real else 'size_diff')
         rows.append(['0x%08x' % addr, size, tu, len(body), status, bad])
     with open('config/sinit_baseline.csv', 'w', newline='') as fh:
-        w = csv.writer(fh)
+        w = csv.writer(fh, lineterminator='\n')
         w.writerow(['sinit', 'size', 'tu', 'our_size', 'status', 'words_differing'])
         w.writerows(rows)
     import collections

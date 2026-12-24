@@ -348,7 +348,7 @@ def main():
         kinds[kind] += n
         rows.append(['', 'uncovered', kind, '0x%08x' % a, n, ' '.join(who[:6]), ''])
     with open('config/data_audit.csv', 'w', newline='') as o:
-        w = csv.writer(o)
+        w = csv.writer(o, lineterminator='\n')
         w.writerow(['tu', 'item', 'name', 'address', 'size', 'status', 'detail'])
         w.writerows(rows)
     print('objects with an address: %d, exact %d (relocated words with an unknown target: %d); literals: %d, in '

@@ -809,7 +809,7 @@ def image(obj_dir, out_elf, strict=False):
     os.makedirs(os.path.dirname(out_elf) or '.', exist_ok=True)
     open(out_elf, 'wb').write(elf)
     with open('config/relink_image.csv', 'w', newline='') as fh:
-        w = csv.writer(fh)
+        w = csv.writer(fh, lineterminator='\n')
         w.writerow(['kind', 'tu_or_address', 'name_or_size', 'address_or_nonzero', 'size', 'status', 'detail'])
         for r in fallback:
             w.writerow(['function_from_original'] + r)

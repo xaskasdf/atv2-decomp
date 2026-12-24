@@ -22,15 +22,19 @@ ten functions hold a statement that gives the right bytes but is only a guess; c
 
 ## Building
 
-Linux or WSL, with Python 3 and [wibo](https://github.com/decompals/wibo) (runs the Windows compiler).
+You need Linux or WSL, Python 3, your own `SCUS_972.11`, the original compiler (`mwccps2.exe` 3.0.3, build 020716) and
+[wibo](https://github.com/decompals/wibo) to run it. **[Setting up from scratch](docs/setup.md)** goes through each step,
+from installing WSL to changing a function.
 
-1. Put the executable from your disc at `config/SCUS_972.11`.
-2. Put the compiler, `mwccps2.exe` 3.0.3 build 020716 with its DLLs, in `compiler/mwcps2-3.0.3-020716/`.
-3. Put wibo at `~/bin/wibo`.
-4. Run `make`.
+With those in place:
 
-`make` compiles every unit, links each function at its address and compares it, then writes the executable to
-`build/SCUS_972.11` and checks its hash. `make compile`, `make link` and `make image` run one step.
+```sh
+make check-setup        # is everything there, and the right version?
+make                    # compile, link, compare, and build build/SCUS_972.11
+make unit U=Icon        # compile and compare one unit
+```
+
+`make` fails unless all 6954 functions are identical and the executable has the original's hash.
 
 ## Layout
 
@@ -38,5 +42,6 @@ Linux or WSL, with Python 3 and [wibo](https://github.com/decompals/wibo) (runs 
 - `src/vu`: the VU1 microprograms, for `tools/vu1asm.py`
 - `config`: function addresses and sizes, symbol names, the results of the last build
 - `tools`: the build, the linker (`relink.py`) and the checks
+- `docs/setup.md`: setup, everyday work and common errors
 
 This is a fan project, not affiliated with or endorsed by the game's owners.
