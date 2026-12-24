@@ -1,6 +1,6 @@
 # your own copies: never commit them
 /config/SCUS_972.11
-/compiler/
+/compiler
 
 /build/
 __pycache__/
