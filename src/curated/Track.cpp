@@ -1048,7 +1048,7 @@ int Track_Locate(Track *self, float ahead, float behind, const Vec4 *point, cons
                     if (dx != 0.0f || dz != 0.0f) {
                         /* the first product in its own local, the second and the squared
                            length back into pz: the original's order of the two products
-                           and its unfused sum (see CLAUDE.md, s36 sixth round) */
+                           and its unfused sum */
                         float num = dx * px;
 
                         pz = dz * pz;
