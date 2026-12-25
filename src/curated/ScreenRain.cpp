@@ -17,6 +17,7 @@
 #include "curated/psx_render.h"         /* Mem_*, g_renderer, g_videoCard, TextureMap */
 #include "curated/texture_cache.h"      /* g_textureCache */
 #include "curated/v4.h"                 /* V4: the vector class */
+#include "curated/mmi_ops.h"
 
 /* the vector header's per-TU block (unused here; dynamically initialised: the original's __sinit) */
 static V4 s_origin = V4(0.0f, 0.0f, 0.0f, 1.0f);     /* 0x004a7590 (not used) */
@@ -297,16 +298,7 @@ void LensDrop_Bend(LensDrop *self, const u8 *alpha, const u8 *light, const u8 *d
         add[12] = add[13] = add[14] = light[k];
         add[15] = alpha[k];
         sub[12] = sub[13] = sub[14] = dark[k];
-        asm {
-            lq $t0, 0(p)
-            lq $t1, 0(m)
-            pand $t0, $t0, $t1
-            lq $t2, 0(a)
-            lq $t1, 0(s)
-            paddub $t0, $t0, $t2
-            psubub $t0, $t0, $t1
-            sq $t0, 0(p)
-        }
+        MMI_BLEND_PIXELS4(p, m, a, s);
     }
 }
 #pragma global_optimizer reset

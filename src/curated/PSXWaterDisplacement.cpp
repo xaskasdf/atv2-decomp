@@ -97,8 +97,9 @@ static WaterRgba s_color6(0, 0x80, 0x80, 0x40);       /* 0x004978f0 */
 static WaterRgba s_color7(0x80, 0x80, 0x80, 0x40);    /* 0x00497900 */
 /* the colours and viewport presets of the signature waves' modes
    (PSXSignatureWave_Draw) */
-const u32 *g_waveColors[4] = { s_color1.c, s_color2.c, s_color3.c, s_color2.c };  /* 0x00404f00 */
-s32   g_waveViewports[4] = { 0, 0, 0, 1 };      /* 0x00404ee0 */
+const u32 *g_waveColors[6] = {                /* 0x00404f00 */
+    s_color1.c, s_color2.c, s_color3.c, s_color2.c, s_color1.c, s_color3.c };
+s32   g_waveViewports[6] = { 0, 0, 0, 1, 1, 1 };    /* 0x00404ee0 */
 static Camera *s_camera;                        /* 0x00497910 Render3D's */
 static void *s_packets;                         /* 0x00497918 a PacketBuffer */
 
@@ -1284,35 +1285,14 @@ s32 WaterDisplacement_ClipFrustum(WaterDisplacement *self, const Vec4 *point, co
 /* a x b, w 0 (VU0 OPMULA, OPMSUB) (inlined) */
 static inline void Vec4_Cross(Vec4 *r, const Vec4 *a, const Vec4 *b)
 {
-#ifdef __MWERKS__
-    VU0_CROSS2(r, a, b);
-#else
-    float x = a->y * b->z - b->y * a->z;
-    float y = a->z * b->x - b->z * a->x;
-    float z = a->x * b->y - b->x * a->y;
-
-    r->x = x;
-    r->y = y;
-    r->z = z;
-    r->w = 0.0f;
-#endif
+    VU0_CROSS(r, a, b);
 }
 
 /* v at length 1, its w kept; the VU's 1 / 0 is the largest float, so a
    zero v stays zero (VU0 RSQRT) (inlined) */
 static inline void Vec4_Normalize(Vec4 *r, const Vec4 *v)
 {
-#ifdef __MWERKS__
     VU0_NORMALIZE(r, v);
-#else
-    float d = v->x * v->x + v->y * v->y + v->z * v->z;
-    float k = !(d <= 0.0f) ? 1.0f / SQRTF(d) : 3.4028235e38f;
-
-    r->x = v->x * k;
-    r->y = v->y * k;
-    r->z = v->z * k;
-    r->w = v->w;
-#endif
 }
 
 static inline float Vec4_Dot3(const Vec4 *a, const Vec4 *b)

@@ -112,17 +112,7 @@ static inline u32 Timer_Ms(void)
 /* v at length 1, its w kept (VU0 RSQRT; inlined) */
 static inline void Vec4_Normalize(Vec4 *r, const Vec4 *v)
 {
-#ifdef __MWERKS__
     VU0_NORMALIZE(r, v);
-#else
-    float d = v->x * v->x + v->y * v->y + v->z * v->z;
-    float k = !(d <= 0.0f) ? 1.0f / SQRTF(d) : 3.4028235e38f;
-
-    r->x = v->x * k;
-    r->y = v->y * k;
-    r->z = v->z * k;
-    r->w = v->w;
-#endif
 }
 
 /* 0x001f6120 (180 B) one racer, nothing loaded */
@@ -425,7 +415,7 @@ int QuadzillaRacers_Load(QuadzillaRacers *self, QuadzillaEvent *event, Quadzilla
         bikes = SETTINGS()->quads[i] < FIRST_QUADS_B ? g_bikesADir : g_bikesBDir;
         snprintf(pack, 0x40, "%satv%02d", bikes, SETTINGS()->quads[i]);
         ResourcePack_Open(pack, 0, 0, 0, 1, 0, 0);
-        self->vehicles[i] = QuadzillaRacers_CreateVehicle(self, scene, terrain, &pos, &dir, event,
+        self->vehicles[i] = QuadzillaRacers_CreateVehicle(self, scene, terrain, VEC4_ARG(&pos), VEC4_ARG(&dir), event,
                                                           SETTINGS()->quads[i], i);
         if (ghost && i < self->event->players)
             self->ghosts[i] = QuadzillaRacers_CreateGhost(self, i);
@@ -1013,8 +1003,8 @@ static inline VehicleAI *QuadzillaRacers_NewAI(void)
    amateur enduro, national or supercross - with its VehicleAI set up for
    the event */
 QuadzillaVehicle *QuadzillaRacers_CreateVehicle(QuadzillaRacers *self, QuadzillaScene *scene,
-                                                struct Terrain *terrain, const Vec4 *pos,
-                                                const Vec4 *dir, QuadzillaEvent *event,
+                                                struct Terrain *terrain, Vec4Arg p,
+                                                Vec4Arg d, QuadzillaEvent *event,
                                                 s32 quad, s32 i)
 {
     u32 flags;
@@ -1022,9 +1012,7 @@ QuadzillaVehicle *QuadzillaRacers_CreateVehicle(QuadzillaRacers *self, Quadzilla
     CarEngineModel *eng;
     QuadzillaSettings *s;
     GameObject *obj;
-    Vec4 p, d;
 
-    VEC4_COPY_SQD2(&p, pos, &d, dir);
     void *p0;
     float *hp;
     s32 type;

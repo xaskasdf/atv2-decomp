@@ -1,29 +1,32 @@
 # make: compile, link and compare every function, then build the executable and check its hash
-OBJ := build/obj
-SHA := 11b80faea827c5550df607d24c8c4f38a9e44cf55e3ecac9e1daeb3aca9d7c49
-
 all: image
 
+# the GCC builds for the libraries, from their public releases
+compilers:
+	sh tools/get_compilers.sh
+
 check-setup:
+	@python3 tools/derive_compiler.py
 	@python3 tools/check_setup.py
 
-compile: check-setup
-	mkdir -p $(OBJ)
-	OUT_DIR=$(OBJ) python3 tools/curated_baseline.py
+# make KEY=generated, or KEY=FILE: with another RSA key, so not the original's bytes (docs/rsa_key.md)
+KEY ?=
+export KEY
 
-link: compile
-	python3 tools/relink.py check $(OBJ)
+image: check-setup
+	@python3 tools/build_all.py $(if $(KEY),build/own_key/,build/)SCUS_972.11
 
-image: link
-	python3 tools/relink.py image $(OBJ) build/SCUS_972.11 --strict --save-map
-	python3 tools/check_all.py
-	echo "$(SHA)  build/SCUS_972.11" | sha256sum -c
+# write the original's key from your copy of the game, once
+key:
+	@python3 tools/rsa_key.py extract config/SCUS_972.11
 
-# only some units: make unit U="Icon Water"
+elf: image
+
+# only some units, or files of the libraries: make unit U="Icon Water", make unit U=libpad/libpad.c
 unit: check-setup
 	@python3 tools/unit.py $(U)
 
 clean:
 	rm -rf build
 
-.PHONY: all check-setup compile link image unit clean
+.PHONY: all key compilers check-setup image elf unit clean

@@ -13,7 +13,6 @@
  *
  * Checked against the disassembly.
  */
-#define CURATED_FTOI_STORE_N                   /* FTOI_STORE_N (curated/game_object.h) */
 #include "curated/vu0.h"
 #include "curated/particle_emitter.h"
 #include "curated/vtables.h"
@@ -38,35 +37,14 @@ extern int   ParameterBlock_GetVector(ParameterBlock *pb, const char *key, const
 /* a x b, w 0 (VU0 OPMULA, OPMSUB) (inlined) */
 static inline void Vec4_Cross(Vec4 *r, const Vec4 *a, const Vec4 *b)
 {
-#ifdef __MWERKS__
-    VU0_CROSS2(r, a, b);
-#else
-    float x = a->y * b->z - b->y * a->z;
-    float y = a->z * b->x - b->z * a->x;
-    float z = a->x * b->y - b->x * a->y;
-
-    r->x = x;
-    r->y = y;
-    r->z = z;
-    r->w = 0.0f;
-#endif
+    VU0_CROSS(r, a, b);
 }
 
 /* v at length 1, its w kept; the VU's 1 / 0 is the largest float, so a
    zero v stays zero (VU0 RSQRT) (inlined) */
 static inline void Vec4_Normalize(Vec4 *r, const Vec4 *v)
 {
-#ifdef __MWERKS__
     VU0_NORMALIZE(r, v);
-#else
-    float d = v->x * v->x + v->y * v->y + v->z * v->z;
-    float k = d > 0.0f ? 1.0f / SQRTF(d) : 3.4028235e38f;
-
-    r->x = v->x * k;
-    r->y = v->y * k;
-    r->z = v->z * k;
-    r->w = v->w;
-#endif
 }
 
 /* 0x0019bfe0 (224 B) */
@@ -276,7 +254,7 @@ int SmokeParticleEmitter_Tick(SmokeParticleEmitter *self, float dt)
         count = 0;
         rate += self->carry;
         if (!(rate <= 1.0f)) {
-            FTOI_STORE_N(count, rate);
+            FTOI_STORE_S(count, rate);
             self->carry = rate - (float)count;
         } else {
             self->carry = self->carry + rate;   /* as the original: the carry counts twice */
@@ -284,7 +262,7 @@ int SmokeParticleEmitter_Tick(SmokeParticleEmitter *self, float dt)
         Vec4 p, step, noise;
 
         p = pe->pos;
-        FTOI_STORE_N(count, FMAX(pe->minPerFrame, (float)count));
+        FTOI_STORE_S(count, FMAX(pe->minPerFrame, (float)count));
         if (!(count <= 0)) {
 
             if (pe->emitMode == PE_MODE_ONE_SHOT)

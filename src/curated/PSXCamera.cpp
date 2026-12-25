@@ -49,21 +49,7 @@ static const char kFile[] = "PSXCamera.cpp";
 /* out = a x b, row vectors (VU0) (inlined) */
 static inline void Mat_Mul(Vec4 *out, const Vec4 *a, const Vec4 *b)
 {
-#ifdef __MWERKS__
     VU0_MATMUL(out, a, b);
-#else
-    Vec4 r[4];
-    s32 i;
-
-    for (i = 0; i < 4; i++) {
-        r[i].x = b[0].x * a[i].x + b[1].x * a[i].y + b[2].x * a[i].z + b[3].x * a[i].w;
-        r[i].y = b[0].y * a[i].x + b[1].y * a[i].y + b[2].y * a[i].z + b[3].y * a[i].w;
-        r[i].z = b[0].z * a[i].x + b[1].z * a[i].y + b[2].z * a[i].z + b[3].z * a[i].w;
-        r[i].w = b[0].w * a[i].x + b[1].w * a[i].y + b[2].w * a[i].z + b[3].w * a[i].w;
-    }
-    for (i = 0; i < 4; i++)
-        out[i] = r[i];
-#endif
 }
 
 /* the identity (VU0 vf0 and its rotations) (inlined) */
@@ -75,14 +61,7 @@ static inline void Mat_Copy(Vec4 *out, const Vec4 *m)
 
 static inline void Mat_Identity(Vec4 *m)
 {
-#ifdef __MWERKS__
     VU0_IDENTITY(m);
-#else
-    m[0].x = 1.0f; m[0].y = 0.0f; m[0].z = 0.0f; m[0].w = 0.0f;
-    m[1].x = 0.0f; m[1].y = 1.0f; m[1].z = 0.0f; m[1].w = 0.0f;
-    m[2].x = 0.0f; m[2].y = 0.0f; m[2].z = 1.0f; m[2].w = 0.0f;
-    m[3].x = 0.0f; m[3].y = 0.0f; m[3].z = 0.0f; m[3].w = 1.0f;
-#endif
 }
 
 void  PSXCamera_CalcAngle(PSXCamera *self);

@@ -1,7 +1,7 @@
 /* ZLibCompression.cpp - curated reconstruction of TU "ZLibCompression.cpp"
  * (0x187880-0x187a0f, asserts at 0x4209a0): one-shot zlib compression of
  * DataAccess's archive blocks, through the game's allocator. The zlib
- * linked in is 1.0 (curated/zlib.h, adler32.cpp .. zutil.cpp at
+ * linked in is 1.0 (curated/zlib.h, src/zlib/adler32.c .. zutil.c at
  * 0x3458f0-0x34cfbf); its uLong is 64 bits with this compiler, so the
  * z_stream is 0x48 bytes.
  * PSXTextureTransfer.cpp ends before it; PSXWater.cpp follows at 0x187a10.

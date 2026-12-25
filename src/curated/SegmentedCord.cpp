@@ -19,7 +19,7 @@
 
 extern void  SoultreeObject_GetPositionIn(SoultreeObject *self, SoultreeObject *space, Vec4 *p); /* 0x00165af0 */
 extern void  SoultreeObject_DirToWorld(Vec4 *out, SoultreeObject *self, const Vec4 *v); /* 0x001662f0 */
-extern void  SoultreeObject_SetPositionVal(SoultreeObject *self, const Vec4 *p); /* 0x001657c0 */
+extern void  SoultreeObject_SetPositionVal(SoultreeObject *self, Vec4Arg p); /* 0x001657c0 */
 extern void  SoultreeObject_SetOrientation(SoultreeObject *self, const Vec4 *fwd, const Vec4 *up,
                                            s32 mode, s32 keep, s32 exact);      /* 0x00164dd0 */
 extern void  SoultreeObject_SetOrientationIn(SoultreeObject *self, SoultreeObject *space,
@@ -134,7 +134,7 @@ void SegmentedCord_Init(SegmentedCord *self, s32 count, float length, const char
                         const char *lastModel)
 {
     Vec4 off;
-    VEC4_COPY_SQ(&off, offset);
+    VEC4_COPY_CTOR(&off, offset);
     SoultreeNode *n;
     ParticleSystem *sys;
     ParticleDistanceConstraint *c;
@@ -162,7 +162,7 @@ void SegmentedCord_Init(SegmentedCord *self, s32 count, float length, const char
         else
             VIRTUAL_CALL(self->segments[i], vptr, RO_SLOT_LOAD, void (*)(SoultreeNode *, const char *, s32, s32))(
                 self->segments[i], model, 0, 0);
-        SoultreeObject_SetPositionVal(self->segments[i], &pos);
+        SoultreeObject_SetPositionVal(self->segments[i], VEC4_ARG(&pos));
         SoultreeObject_SetOrientation(self->segments[i], &s_axisZ, &s_axisY, 0, 1, 0);
         SoultreeObject_InsertInSpace(self->segments[i], OWNER_SPACE(self->owner, space), 2);
         GameObject_AddChild(&self->base, UPCAST_M(self->segments[i], go), 0);

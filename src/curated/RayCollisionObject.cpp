@@ -63,48 +63,19 @@ static inline void Vec4_Default(Vec4 *v)
 /* the rows of the identity (VU0) */
 static inline void Mat_Identity(Vec4 *m)
 {
-#ifdef __MWERKS__
     VU0_IDENTITY(m);
-#else
-    Vec4_Default(&m[3]);
-    m[2].x = 0.0f; m[2].y = 0.0f; m[2].z = 1.0f; m[2].w = 0.0f;
-    m[0].x = 1.0f; m[0].y = 0.0f; m[0].z = 0.0f; m[0].w = 0.0f;
-    m[1].x = 0.0f; m[1].y = 1.0f; m[1].z = 0.0f; m[1].w = 0.0f;
-#endif
 }
 
 /* v.x m[0] + v.y m[1] + v.z m[2], w 1 (a direction) */
 static inline void Mat_RotateVec(Vec4 *out, const Vec4 *v, const Vec4 *m)
 {
-#ifdef __MWERKS__
     VU0_Rotate(out, v, m);
-#else
-    Vec4 a = *v;
-    Vec4 r;
-
-    r.x = m[0].x * a.x + m[1].x * a.y + m[2].x * a.z;
-    r.y = m[0].y * a.x + m[1].y * a.y + m[2].y * a.z;
-    r.z = m[0].z * a.x + m[1].z * a.y + m[2].z * a.z;
-    r.w = 1.0f;
-    *out = r;
-#endif
 }
 
 /* the same plus m[3] (a point), w 1 */
 static inline void Mat_TransformPoint(Vec4 *out, const Vec4 *v, const Vec4 *m)
 {
-#ifdef __MWERKS__
     VU0_TRANSFORM(out, v, m);
-#else
-    Vec4 a = *v;
-    Vec4 r;
-
-    r.x = m[0].x * a.x + m[1].x * a.y + m[3].x + m[2].x * a.z;
-    r.y = m[0].y * a.x + m[1].y * a.y + m[3].y + m[2].y * a.z;
-    r.z = m[0].z * a.x + m[1].z * a.y + m[2].z * a.z + m[3].z;
-    r.w = 1.0f;
-    *out = r;
-#endif
 }
 
 /* the box of the tree's root, or of the one segment: centre and half
@@ -976,6 +947,8 @@ int GameObject_RenderPost3D(struct GameObject *);
 int GameObject_Restore(struct GameObject *);
 int GameObject_Slot13(struct GameObject *);
 int GameObject_TickInactive(struct GameObject *, float);
+void *RayCollisionObject_vtable[] = {         /* 0x00460210 */
+    (void *)RayCollisionObject_typeinfo, 0 };
 void *RayCollisionObject_vtable_8[] = {       /* 0x00460218 */
     (void *)RayCollisionObject_typeinfo, (void *)-8, (void *)RayCollisionObject_DtorThunk,
     (void *)BaseObject_AddRef, (void *)GameObject_Release, (void *)BaseObject_RefCount,

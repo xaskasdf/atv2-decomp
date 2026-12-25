@@ -15,6 +15,7 @@
  *
  * Checked against the disassembly (and the readable dump's control flow).
  */
+#include "curated/class_fields.h"
 #define CURATED_VEC4_ALIGNED   /* the original Vec4 (16-byte aligned; by-value copies lq/sq) */
 #include "curated/vu0.h"
 #include "curated/character.h"
@@ -403,64 +404,6 @@ void Character_LoadConfig(Character *self, s32 modelArg)
     Character_SavePose(self);
     Character_LoadMotions(self, count);
     Character_ResetPose(self);
-}
-
-/* 0x0013d140 (596 B) vtable slot 0; flag non-zero: the GameObject too
-   (above 0: deleted) */
-Character *Character_dtor(Character *self, short flag)
-{
-    s32 i;
-
-    if (self != NULL) {
-        self->vptr = CHARACTER_VTABLE;
-        self->vbase->vptr = CHARACTER_GO_VTABLE;
-        *(s32 *)((u8 *)self->vbase + 0x30) = (s32)((u8 *)self + 0x238) - (s32)self->vbase;
-        self->current = NULL;
-        if (self->mirror != NULL)
-            Mem_FreeUntagged(self->mirror);
-        if (self->poses != NULL)
-            Mem_Free(self->poses, __FILE__, 0x1ee);
-        if (self->blendRots != NULL)
-            Mem_Free(self->blendRots, __FILE__, 0x1f1);
-        if (self->blendPoss != NULL)
-            Mem_Free(self->blendPoss, __FILE__, 0x1f5);
-        if (self->motions != NULL) {
-            for (i = self->motionCount - 1; i >= 0; i--)
-                MotionLibrary_Release(g_motionLibrary, self->motions[i].motion);
-            Mem_Free(self->motions, __FILE__, 0x205);
-        }
-        while (self->boneMaps.count != 0) {
-            Mem_Free(ContainerList_BoneMap_Get(&self->boneMaps, 0), __FILE__, 0x209);
-            ContainerList_BoneMap_RemoveAt(&self->boneMaps, 0);
-        }
-        if (self->attachments != NULL) {
-            for (i = 0; i < self->attachmentCount; i++)
-                Mem_Delete(self->attachments[i]);
-            Mem_Free(self->attachments, __FILE__, 0x211);
-            self->attachments = NULL;
-        }
-        self->attachmentCount = 0;
-        if (self->attachmentOffsets != NULL)
-            Mem_Free(self->attachmentOffsets, __FILE__, 0x217);
-        if (self->partialBones != NULL) {
-            Mem_Free(self->partialBones, __FILE__, 0x21b);
-            self->partialBones = NULL;
-        }
-        if (self->bones != NULL)
-            Mem_FreeUntagged(self->bones);
-        DataAccess_DropOwner((DataAccess *)g_fileReader, self);
-        {   /* the list's dtor, inlined */
-            ContainerList *l_ = &self->boneMaps;
-
-            if (l_ != NULL)
-                Mem_FreeUntagged(self->boneMaps.items);
-        }
-        if (flag)
-            GameObject_dtor(&self->go, 0);
-        if (flag > 0)
-            Mem_Delete(self);
-    }
-    return self;
 }
 
 /* 0x0013d3a0 (440 B) the model: directory + modelFile (the geometry path
@@ -1465,61 +1408,58 @@ int ContainerList_BoneMap_Grow(ContainerList *self, s32 capacity)
         return 1;
 }
 
-/* 0x00140d80 (16 B) the GameObject vtable's slot 0: the dtor through the
-   virtual base's offset */
-#ifdef __MWERKS__
-/* compiler-made virtual-base thunk: this += *(this + 0x30) - 0x238 */
-asm Character *Character_GameObjectDtor(GameObject *go, short flag)
-{
-    .set noreorder
-    lw t9, 0x30(a0)
-    addiu a0, a0, -568
-    j Character_dtor
-    addu a0, a0, t9
-}
-#else
-Character *Character_GameObjectDtor(GameObject *go, short flag)
-{
-    return Character_dtor((Character *)((u8 *)go - 0x238 + *(s32 *)((u8 *)go + 0x30)), flag);
-}
-#endif
+/* ---- the class, for the compiler ---- */
+#include "curated/classes.h"
 
-/* the vtables (the original's compiler-made tables, as data from tools/gen_vtables.py: typeinfo, offset
-   to top, the slots) */
-static const void *BaseObject_typeinfo[2] = { "BaseObject", 0 };          /* 0x0041ec80 */
-static const void *GameObject_typeinfo_bases[] = {           /* 0x0041ec98 */
-    (void *)BaseObject_typeinfo, 0, 0, 0,
-};
-static const void *GameObject_typeinfo[2] = { "GameObject", GameObject_typeinfo_bases };          /* 0x0041eca8 */
-static const void *Character_typeinfo_bases[] = {            /* 0x0041ecb0 */
-    (void *)BaseObject_typeinfo, (void *)568, (void *)GameObject_typeinfo, (void *)568, 0, 0,
-};
-static const void *Character_typeinfo[2] = { "Character", Character_typeinfo_bases };           /* 0x0041ecc8 */
-s64 BaseObject_RefCount(struct BaseObject *);
-void GameObject_DumpHierarchy(struct GameObject *, char const *, unsigned int, int);
-int GameObject_HandleEvent(struct GameObject *, int);
-int GameObject_HandlePacket(struct GameObject *, int, int, int, int, int);
-int GameObject_KeyUp(struct GameObject *, int, int);
-void GameObject_Kill(struct GameObject *);
-int GameObject_LostFocus(struct GameObject *);
-void GameObject_OnActivate(struct GameObject *);
-void GameObject_OnDeactivate(struct GameObject *);
-int GameObject_RenderPost3D(struct GameObject *);
-int GameObject_Restore(struct GameObject *);
-int GameObject_Slot13(struct GameObject *);
-int GameObject_TickInactive(struct GameObject *, float);
-void *Character_vtable[] = {                  /* 0x00452500 */
-    (void *)Character_typeinfo, 0, (void *)Character_dtor,
-};
-void *Character_vtable_238[] = {              /* 0x0045250c */
-    (void *)Character_typeinfo, (void *)-568, (void *)Character_GameObjectDtor, (void *)BaseObject_AddRef,
-    (void *)GameObject_Release, (void *)BaseObject_RefCount, (void *)GameObject_Deactivate,
-    (void *)GameObject_DeactivateTree, (void *)GameObject_Activate, (void *)GameObject_ActivateTree,
-    (void *)GameObject_OnDeactivate, (void *)GameObject_OnActivate, (void *)GameObject_Self,
-    (void *)GameObject_TickInactive, (void *)GameObject_Tick, (void *)GameObject_Slot13,
-    (void *)GameObject_PrepareGeom, (void *)GameObject_RenderPre3D, (void *)GameObject_Render3D,
-    (void *)GameObject_RenderPost3D, (void *)GameObject_Pause, (void *)GameObject_LostFocus,
-    (void *)GameObject_Restore, (void *)GameObject_HandleEvent, (void *)GameObject_KeyUp,
-    (void *)GameObject_KeyDown, (void *)GameObject_HandlePacket, (void *)GameObject_Kill,
-    (void *)GameObject_DumpHierarchy,
-};
+/* 0x0013d140 (596 B) vtable slot 0 */
+Character::~Character()
+{
+    CharacterFields *self = (CharacterFields *)this;
+    s32 i;
+
+    self->current = NULL;
+    if (self->mirror != NULL)
+        Mem_FreeUntagged(self->mirror);
+    if (self->poses != NULL)
+        Mem_Free(self->poses, __FILE__, 0x1ee);
+    if (self->blendRots != NULL)
+        Mem_Free(self->blendRots, __FILE__, 0x1f1);
+    if (self->blendPoss != NULL)
+        Mem_Free(self->blendPoss, __FILE__, 0x1f5);
+    if (self->motions != NULL) {
+        for (i = self->motionCount - 1; i >= 0; i--)
+            MotionLibrary_Release(g_motionLibrary, self->motions[i].motion);
+        Mem_Free(self->motions, __FILE__, 0x205);
+    }
+    while (self->boneMaps.count != 0) {
+        Mem_Free(ContainerList_BoneMap_Get(&self->boneMaps, 0), __FILE__, 0x209);
+        ContainerList_BoneMap_RemoveAt(&self->boneMaps, 0);
+    }
+    if (self->attachments != NULL) {
+        for (i = 0; i < self->attachmentCount; i++)
+            Mem_Delete(self->attachments[i]);
+        Mem_Free(self->attachments, __FILE__, 0x211);
+        self->attachments = NULL;
+    }
+    self->attachmentCount = 0;
+    if (self->attachmentOffsets != NULL)
+        Mem_Free(self->attachmentOffsets, __FILE__, 0x217);
+    if (self->partialBones != NULL) {
+        Mem_Free(self->partialBones, __FILE__, 0x21b);
+        self->partialBones = NULL;
+    }
+    if (self->bones != NULL)
+        Mem_FreeUntagged(self->bones);
+    DataAccess_DropOwner((DataAccess *)g_fileReader, self);
+    {   /* the list's dtor, inlined */
+        ContainerList *l_ = &self->boneMaps;
+
+        if (l_ != NULL)
+            Mem_FreeUntagged(self->boneMaps.items);
+    }
+}
+
+/* made by the compiler from the class
+   0x00452500 __vt__9Character
+   0x00140d80 (16 B) Character_dtor_thunk568
+*/

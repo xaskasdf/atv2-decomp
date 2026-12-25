@@ -1,0 +1,2112 @@
+address,size,function,file,form,status
+0x34cfc0,156,__destroy_new_array,runtime/runtime.cpp,C,exact
+0x34d060,108,__destroy_arr,runtime/runtime.cpp,C,exact
+0x34d0d0,292,__construct_array,runtime/runtime.cpp,C,exact
+0x34d200,332,__construct_new_array,runtime/runtime.cpp,C,exact
+0x34d350,76,__dt__Q23std9exceptionFv,runtime/throw.cpp,C,exact
+0x34d3a0,136,__get_typeid,runtime/exception.cpp,C,exact
+0x34d430,96,__dt__Q23std10bad_typeidFv,runtime/exception.cpp,C,exact
+0x34d490,12,what__Q23std10bad_typeidCFv,runtime/exception.cpp,C,exact
+0x34d4a0,12,what__Q23std9exceptionCFv,runtime/throw.cpp,C,exact
+0x34d4b0,124,default_new_handler__3stdFv,runtime/exception_handler.cpp,C,exact
+0x34d530,96,__dt__Q23std9bad_allocFv,runtime/exception_handler.cpp,C,exact
+0x34d590,12,what__Q23std9bad_allocCFv,runtime/exception_handler.cpp,C,exact
+0x34d5a0,172,__nw__FUi,runtime/exception_new.cpp,C,exact
+0x34d650,612,__throw_catch_compare,runtime/runtime.cpp,C,exact
+0x34d8c0,36,unexpected__Fv,runtime/runtime.cpp,C,exact
+0x34d8f0,36,terminate__Fv,runtime/runtime.cpp,C,exact
+0x34d920,36,defaultUnexpected__Fv,runtime/runtime.cpp,C,exact
+0x34d950,28,defaultTerminate__Fv,runtime/runtime.cpp,C,exact
+0x34d970,68,__destroy_global_chain,runtime/runtime.cpp,C,exact
+0x34d9c0,36,__register_global_object,runtime/runtime.cpp,C,exact
+0x34d9f0,92,__initialize_cpp_rts,runtime/runtime.cpp,C,exact
+0x34da50,160,__DecodeUnsignedNumber__FPcPUi,runtime/throw.cpp,C,exact
+0x34daf0,160,__DecodeSignedNumber__FPcPi,runtime/throw.cpp,C,exact
+0x34db90,56,__end__catch,runtime/throw.cpp,C,exact
+0x34dbd0,396,__ThrowHandler__FP12ThrowContext,runtime/throw.cpp,C,exact
+0x34dd60,804,FindExceptionHandler__FP12ThrowContextP13ExceptionInfoPl,runtime/throw.cpp,C,exact
+0x34e090,452,__unexpected,runtime/throw.cpp,C,exact
+0x34e260,96,__dt__Q23std13bad_exceptionFv,runtime/throw.cpp,C,exact
+0x34e2c0,372,FindMostRecentException__FP12ThrowContextP13ExceptionInfo,runtime/throw.cpp,C,exact
+0x34e440,2148,UnwindStack__FP12ThrowContextP13ExceptionInfoPc,runtime/throw.cpp,C,exact
+0x34ecb0,788,NextAction__FP14ActionIterator,runtime/throw.cpp,C,exact
+0x34efd0,444,FindExceptionRecord__FPcP13ExceptionInfo,runtime/throw.cpp,C,exact
+0x34f190,12,what__Q23std13bad_exceptionCFv,runtime/throw.cpp,C,exact
+0x34f1a0,100,__TransferControl__FP12ThrowContextP13ExceptionInfoPc,runtime/throw_asm.cpp,whole function asm,exact
+0x34f210,128,__throw,runtime/throw_asm.cpp,whole function asm,exact
+0x34f290,76,__SkipUnwindInfo__FPc,runtime/throw.cpp,C,exact
+0x34f2e0,32,FindExceptionTable,runtime/throw.cpp,C,exact
+0x34f300,176,__SetupFrameInfo__FP12ThrowContextP13ExceptionInfo,runtime/throw.cpp,C,exact
+0x34f3b0,656,__PopStackFrame__FP12ThrowContextP13ExceptionInfo,runtime/throw.cpp,C,exact
+0x34f640,60,_f_ulltof,runtime/convert.cpp,C,exact
+0x34f680,32,_d_fne,runtime/convert.cpp,C,exact
+0x34f6a0,32,_d_flt,runtime/convert.cpp,C,exact
+0x34f6c0,32,_d_fgt,runtime/convert.cpp,C,exact
+0x34f6e0,400,sceGsResetGraph,libgraph/libgraph.c,C,exact
+0x34f870,12,sceGsGetGParam,libgraph/libgraph.c,C,exact
+0x34f880,104,sceGsResetPath,libgraph/libgraph.c,C with named operations,exact
+0x34f8e8,148,sceGsSyncV,libgraph/libgraph.c,C,exact
+0x34f980,112,WaitDma,libdma/libdma.c,C,exact
+0x34f9f0,132,WatchDma,libdma/libdma.c,C,exact
+0x34fa78,40,CheckAddress,libdma/libdma.c,C,exact
+0x34faa0,52,memclr,libdma/libdma.c,C,exact
+0x34fad8,40,sceDmaGetChan,libdma/libdma.c,C,exact
+0x34fb00,220,sceDmaReset,libdma/libdma.c,C,exact
+0x34fbe0,472,sceDmaPutEnv,libdma/libdma.c,C,exact
+0x34fdb8,56,sceDmaGetEnv,libdma/libdma.c,C,exact
+0x34fdf0,20,sceDmaPutStallAddr,libdma/libdma.c,C,exact
+0x34fe08,104,sceDmaSend,libdma/libdma.c,C,exact
+0x34fe70,116,sceDmaSendN,libdma/libdma.c,C,exact
+0x34fee8,116,sceDmaSendI,libdma/libdma.c,C,exact
+0x34ff60,72,sceDmaRecv,libdma/libdma.c,C,exact
+0x34ffa8,124,sceDmaRecvN,libdma/libdma.c,C,exact
+0x350028,128,sceDmaRecvI,libdma/libdma.c,C,exact
+0x3500a8,56,sceDmaSync,libdma/libdma.c,C,exact
+0x3500e0,52,sceDmaWatch,libdma/libdma.c,C,exact
+0x350118,152,sceDmaPause,libdma/libdma.c,C,exact
+0x3501b0,20,sceDmaRestart,libdma/libdma.c,C,exact
+0x3501c8,20,sceDevVu0IsBusy,libdev/libdev.c,C with named operations,exact
+0x3501e0,20,sceDevVu0Reset,libdev/libdev.c,C with named operations,exact
+0x3501f8,96,sceDevVu0Pause,libdev/libdev.c,C with named operations,exact
+0x350258,80,sceDevVu0Continue,libdev/libdev.c,C,exact
+0x3502a8,48,sceDevVu0PutDBit,libdev/libdev.c,C with named operations,exact
+0x3502d8,48,sceDevVu0PutTBit,libdev/libdev.c,C with named operations,exact
+0x350308,16,sceDevVu0GetDBit,libdev/libdev.c,C with named operations,exact
+0x350318,16,sceDevVu0GetTBit,libdev/libdev.c,C with named operations,exact
+0x350328,64,sceDevVu0Sync,libdev/libdev.c,C with named operations,exact
+0x350368,16,sceDevVu0Exec,libdev/libdev.c,C with named operations,exact
+0x350378,12,sceDevVu0GetTpc,libdev/libdev.c,C with named operations,exact
+0x350388,224,sceDevVu0GetCnd,libdev/libdev.c,C with named operations,exact
+0x350468,364,sceDevVu0PutCnd,libdev/libdev.c,instruction by instruction,exact
+0x3505d8,44,sceVuCheckBusy,libdev/libdev.c,C with named operations,exact
+0x350608,64,sceVu0MemWriteQ,libdev/libdev.c,C with named operations,exact
+0x350648,68,sceVu0MemReadQ,libdev/libdev.c,C with named operations,exact
+0x350690,20,sceDevVu1Reset,libdev/libdev.c,C with named operations,exact
+0x3506a8,96,sceDevVu1Pause,libdev/libdev.c,C with named operations,exact
+0x350708,80,sceDevVu1Continue,libdev/libdev.c,C,exact
+0x350758,48,sceDevVu1PutDBit,libdev/libdev.c,C with named operations,exact
+0x350788,48,sceDevVu1PutTBit,libdev/libdev.c,C with named operations,exact
+0x3507b8,16,sceDevVu1GetDBit,libdev/libdev.c,C with named operations,exact
+0x3507c8,16,sceDevVu1GetTBit,libdev/libdev.c,C with named operations,exact
+0x3507d8,72,sceDevVu1Sync,libdev/libdev.c,C with named operations,exact
+0x350820,16,sceDevVu1Exec,libdev/libdev.c,C with named operations,exact
+0x350830,36,sceDevVu1GetTpc,libdev/libdev.c,C,exact
+0x350858,396,sceDevVu1GetCnd,libdev/libdev.c,C,exact
+0x3509e8,328,sceDevVu1PutCnd,libdev/libdev.c,C,exact
+0x350b30,36,sceDevVif1Reset,libdev/libdev.c,C,exact
+0x350b58,104,sceDevVif1Pause,libdev/libdev.c,C,exact
+0x350bc0,60,sceDevVif1Continue,libdev/libdev.c,C,exact
+0x350c00,32,sceDevVif1PutErr,libdev/libdev.c,C,exact
+0x350c20,16,sceDevVif1GetErr,libdev/libdev.c,C,exact
+0x350c30,80,sceDevVif1Sync,libdev/libdev.c,C,exact
+0x350c80,472,sceDevVif1GetCnd,libdev/libdev.c,C,exact
+0x350e58,92,sceDevVif1PutFifo,libdev/libdev.c,C,exact
+0x350eb8,96,sceDevVif1GetFifo,libdev/libdev.c,C,exact
+0x350f18,44,sceVu0ApplyMatrix,libvu0/libvu0.c,instruction by instruction,exact
+0x350f48,68,sceVu0MulMatrix,libvu0/libvu0.c,instruction by instruction,exact
+0x350f90,28,sceVu0OuterProduct,libvu0/libvu0.c,instruction by instruction,exact
+0x350fb0,36,sceVu0InnerProduct,libvu0/libvu0.c,instruction by instruction,exact
+0x350fd8,60,sceVu0Normalize,libvu0/libvu0.c,instruction by instruction,exact
+0x351018,68,sceVu0TransposeMatrix,libvu0/libvu0.c,instruction by instruction,exact
+0x351060,108,sceVu0InversMatrix,libvu0/libvu0.c,instruction by instruction,exact
+0x3510d0,32,sceVu0DivVector,libvu0/libvu0.c,instruction by instruction,exact
+0x3510f0,32,sceVu0DivVectorXYZ,libvu0/libvu0.c,instruction by instruction,exact
+0x351110,40,sceVu0InterVector,libvu0/libvu0.c,instruction by instruction,exact
+0x351138,20,sceVu0AddVector,libvu0/libvu0.c,instruction by instruction,exact
+0x351150,20,sceVu0SubVector,libvu0/libvu0.c,instruction by instruction,exact
+0x351168,20,sceVu0MulVector,libvu0/libvu0.c,instruction by instruction,exact
+0x351180,24,sceVu0ScaleVector,libvu0/libvu0.c,instruction by instruction,exact
+0x351198,44,sceVu0TransMatrix,libvu0/libvu0.c,instruction by instruction,exact
+0x3511c8,12,sceVu0CopyVector,libvu0/libvu0.c,instruction by instruction,exact
+0x3511d8,36,sceVu0CopyMatrix,libvu0/libvu0.c,instruction by instruction,exact
+0x351200,16,sceVu0FTOI4Vector,libvu0/libvu0.c,instruction by instruction,exact
+0x351210,16,sceVu0FTOI0Vector,libvu0/libvu0.c,instruction by instruction,exact
+0x351220,16,sceVu0ITOF4Vector,libvu0/libvu0.c,instruction by instruction,exact
+0x351230,16,sceVu0ITOF0Vector,libvu0/libvu0.c,instruction by instruction,exact
+0x351240,40,sceVu0UnitMatrix,libvu0/libvu0.c,instruction by instruction,exact
+0x351268,116,_sceVu0ecossin,libvu0/libvu0.c,instruction by instruction,exact
+0x3512e0,164,sceVu0RotMatrixZ,libvu0/libvu0.c,instruction by instruction,exact
+0x351388,168,sceVu0RotMatrixX,libvu0/libvu0.c,instruction by instruction,exact
+0x351430,168,sceVu0RotMatrixY,libvu0/libvu0.c,instruction by instruction,exact
+0x3514d8,80,sceVu0RotMatrix,libvu0/libvu0.c,C,exact
+0x351528,36,sceVu0ClampVector,libvu0/libvu0.c,instruction by instruction,exact
+0x351550,176,sceVu0CameraMatrix,libvu0/libvu0.c,C,exact
+0x351600,192,sceVu0NormalLightMatrix,libvu0/libvu0.c,C,exact
+0x3516c0,104,sceVu0LightColorMatrix,libvu0/libvu0.c,C,exact
+0x351728,260,sceVu0ViewScreenMatrix,libvu0/libvu0.c,C,exact
+0x351830,400,sceVu0DropShadowMatrix,libvu0/libvu0.c,C,exact
+0x3519c0,88,sceVu0RotTransPersN,libvu0/libvu0.c,instruction by instruction,exact
+0x351a18,68,sceVu0RotTransPers,libvu0/libvu0.c,instruction by instruction,exact
+0x351a60,28,sceVu0CopyVectorXYZ,libvu0/libvu0.c,C,exact
+0x351a80,44,sceVu0InterVectorXYZ,libvu0/libvu0.c,instruction by instruction,exact
+0x351ab0,24,sceVu0ScaleVectorXYZ,libvu0/libvu0.c,instruction by instruction,exact
+0x351ac8,72,sceVu0ClipScreen,libvu0/libvu0.c,instruction by instruction,exact
+0x351b10,96,sceVu0ClipScreen3,libvu0/libvu0.c,instruction by instruction,exact
+0x351b70,140,sceVu0ClipAll,libvu0/libvu0.c,instruction by instruction,exact
+0x351c00,92,sceVpu0Reset,libdev/libdev.c,instruction by instruction,exact
+0x351c60,592,_motionComp0,libmpeg/mc.c,C,exact
+0x351eb0,1796,_getAllRefs,libmpeg/mc.c,C,exact
+0x3525b8,1052,_getRef0,libmpeg/mc.c,C,exact
+0x3529d8,540,_doMC,libmpeg/mc.c,C,exact
+0x352bf8,116,_rix_000,libmpeg/mckernel.c,instruction by instruction,exact
+0x352c70,148,_ri0_000,libmpeg/mckernel.c,instruction by instruction,exact
+0x352d08,180,_rix_001,libmpeg/mckernel.c,instruction by instruction,exact
+0x352dc0,204,_ri0_001,libmpeg/mckernel.c,instruction by instruction,exact
+0x352e90,172,_rix_010,libmpeg/mckernel.c,instruction by instruction,exact
+0x352f40,184,_ri0_010,libmpeg/mckernel.c,instruction by instruction,exact
+0x352ff8,248,_rix_011,libmpeg/mckernel.c,instruction by instruction,exact
+0x3530f0,252,_ri0_011,libmpeg/mckernel.c,instruction by instruction,exact
+0x3531f0,156,_rix_100,libmpeg/mckernel.c,instruction by instruction,exact
+0x353290,172,_ri0_100,libmpeg/mckernel.c,instruction by instruction,exact
+0x353340,220,_rix_101,libmpeg/mckernel.c,instruction by instruction,exact
+0x353420,228,_ri0_101,libmpeg/mckernel.c,instruction by instruction,exact
+0x353508,212,_rix_110,libmpeg/mckernel.c,instruction by instruction,exact
+0x3535e0,208,_ri0_110,libmpeg/mckernel.c,instruction by instruction,exact
+0x3536b0,288,_rix_111,libmpeg/mckernel.c,instruction by instruction,exact
+0x3537d0,276,_ri0_111,libmpeg/mckernel.c,instruction by instruction,exact
+0x3538e8,92,_copyAddRefImage,libmpeg/mckernel.c,instruction by instruction,exact
+0x353948,96,_copyRefImage,libmpeg/mckernel.c,instruction by instruction,exact
+0x3539a8,40,_ipuSetMPEG1,libmpeg/slice.c,C,exact
+0x3539d0,508,_waitBdecOut,libmpeg/slice.c,C,exact
+0x353bd0,28,_getDmVector,libmpeg/slice.c,C,exact
+0x353bf0,388,_dualPrimeVector,libmpeg/slice.c,C,exact
+0x353d78,272,_mbAddressIncrement,libmpeg/slice.c,C,exact
+0x353e88,264,_pictureData0,libmpeg/slice.c,C,exact
+0x353f90,300,_sliceA0,libmpeg/slice.c,C,exact
+0x3540c0,496,_slice0,libmpeg/slice.c,C,exact
+0x3542b0,188,_skipMB0,libmpeg/slice.c,C,exact
+0x354370,1192,_decMB0,libmpeg/slice.c,C,exact
+0x354818,136,_addMotionCode,libmpeg/slice.c,C,exact
+0x3548a0,412,_motionVectors,libmpeg/slice.c,C,exact
+0x354a40,332,_motionVector,libmpeg/slice.c,C,exact
+0x354b90,44,_sendIpuCommand,libmpeg/slice.c,C,exact
+0x354bc0,164,_waitIpuIdle,libmpeg/slice.c,C,exact
+0x354c68,176,_waitIpuIdle64,libmpeg/slice.c,C,exact
+0x354d18,376,_ipuVdec,libmpeg/slice.c,C,exact
+0x354e90,264,_peepBit,libmpeg/slice.c,C,exact
+0x354f98,240,_flushBuf,libmpeg/slice.c,C,exact
+0x355088,336,_nextBit,libmpeg/slice.c,C,exact
+0x3551d8,124,_nextStartCode,libmpeg/header.c,C,exact
+0x355258,100,_sliceB,libmpeg/header.c,C,exact
+0x3552c0,268,_nextHeader,libmpeg/header.c,C,exact
+0x3553d0,196,_pictureHeader,libmpeg/header.c,C,exact
+0x355498,296,_extensionAndUserData,libmpeg/header.c,C,exact
+0x3555c0,496,_pictureCodingExtension,libmpeg/header.c,C,exact
+0x3557b0,72,_extrainfo,libmpeg/header.c,C,exact
+0x3557f8,116,_updateTempTackData,libmpeg/header.c,C,exact
+0x355870,160,_groupOfPicturesHeader,libmpeg/header.c,C,exact
+0x355910,196,_quantMatrixExtension,libmpeg/header.c,C,exact
+0x3559d8,244,_pictureDisplayExtension,libmpeg/header.c,C,exact
+0x355ad0,144,_copyrightExtension,libmpeg/header.c,C,exact
+0x355b60,204,_decPicture,libmpeg/header.c,C,exact
+0x355c30,144,_outputFrame,libmpeg/header.c,C,exact
+0x355cc0,692,_updateRefImage,libmpeg/header.c,C,exact
+0x355f78,160,_isOutSizeOK,libmpeg/header.c,C,exact
+0x356018,656,_cpr8,libmpeg/output.c,C,exact
+0x3562a8,40,_markOutput,libmpeg/output.c,C,exact
+0x3562d0,396,_getPtsDtsFlags,libmpeg/output.c,C,exact
+0x356460,272,_dispRefImage,libmpeg/output.c,C,exact
+0x356570,440,_dispRefImageField,libmpeg/output.c,C,exact
+0x356728,364,dmaRefImage,libmpeg/output.c,C with named operations,exact
+0x356898,132,receiveDataFromIPU,libmpeg/output.c,C,exact
+0x356920,296,_doCSC,libmpeg/output.c,C,exact
+0x356a48,320,_ch3dmaCSC,libmpeg/output.c,C with named operations,exact
+0x356b88,448,_doCSC2,libmpeg/output.c,C,exact
+0x356d48,204,_ch4dma,libmpeg/output.c,C with named operations,exact
+0x356e18,648,_csc_storeRefImage,libmpeg/output.c,C,exact
+0x3570a0,52,_sysbitInit,libmpeg/sysbit.c,C,exact
+0x3570d8,28,_sysbitNext,libmpeg/sysbit.c,C,exact
+0x3570f8,152,_sysbitFlush,libmpeg/sysbit.c,C,exact
+0x357190,76,_sysbitGet,libmpeg/sysbit.c,C,exact
+0x3571e0,68,_sysbitMarker,libmpeg/sysbit.c,C,exact
+0x357228,84,_sysbitJump,libmpeg/sysbit.c,C,exact
+0x357280,44,_sysbitPtr,libmpeg/sysbit.c,C,exact
+0x3572b0,136,_type2id,libmpeg/sysbit.c,C,exact
+0x357338,508,_id2type,libmpeg/sysbit.c,C,exact
+0x357538,760,sceMpegDemuxPssRing,libmpeg/demux.c,C,exact
+0x357830,32,sceMpegDemuxPss,libmpeg/demux.c,C,exact
+0x357850,244,sceMpegAddStrCallback,libmpeg/demux.c,C,exact
+0x357948,336,_pack_header,libmpeg/demux.c,C,exact
+0x357a98,108,_system_header,libmpeg/demux.c,C,exact
+0x357b08,1456,_PES_packet,libmpeg/demux.c,C,exact
+0x3580b8,168,sceMpegInit,libmpeg/api.c,C,exact
+0x358160,520,sceMpegCreate,libmpeg/api.c,C,exact
+0x358368,8,sceMpegDelete,libmpeg/api.c,C,exact
+0x358370,36,sceMpegAddBs,libmpeg/api.c,C,exact
+0x358398,72,sceMpegGetPicture,libmpeg/api.c,C,exact
+0x3583e0,68,sceMpegGetPictureRAW8,libmpeg/api.c,C,exact
+0x358428,80,sceMpegGetPictureRAW8xy,libmpeg/api.c,C,exact
+0x358478,20,sceMpegSetDecodeMode,libmpeg/api.c,C,exact
+0x358490,32,sceMpegGetDecodeMode,libmpeg/api.c,C,exact
+0x3584b0,12,sceMpegIsEnd,libmpeg/api.c,C,exact
+0x3584c0,16,sceMpegIsRefBuffEmpty,libmpeg/api.c,C,exact
+0x3584d0,80,sceMpegReset,libmpeg/api.c,C,exact
+0x358520,84,sceMpegClearRefBuff,libmpeg/api.c,C,exact
+0x358578,36,sceMpegAddCallback,libmpeg/api.c,C,exact
+0x3585a0,80,_dispatchMpegCallback,libmpeg/api.c,C,exact
+0x3585f0,36,_dispatchMpegCbNodata,libmpeg/api.c,C,exact
+0x358618,20,_setPtsStep,libmpeg/api.c,C,exact
+0x358630,16,_clearPtsStep,libmpeg/api.c,C,exact
+0x358640,12,_setImage,libmpeg/api.c,C,exact
+0x358650,12,_getOutWidth,libmpeg/api.c,C,exact
+0x358660,12,_getOutHeight,libmpeg/api.c,C,exact
+0x358670,12,_getOutOffsetX,libmpeg/api.c,C,exact
+0x358680,12,_getOutOffsetY,libmpeg/api.c,C,exact
+0x358690,16,_setUsePrevRef,libmpeg/api.c,C,exact
+0x3586a0,20,_setNextPts,libmpeg/api.c,C,exact
+0x3586b8,20,_workInit,libmpeg/api.c,C,exact
+0x3586d0,12,_workMark,libmpeg/api.c,C,exact
+0x3586e0,12,_workRelease,libmpeg/api.c,C,exact
+0x3586f0,108,_workAlloc,libmpeg/api.c,C,exact
+0x358760,24,_workFree,libmpeg/api.c,C,exact
+0x358778,368,_getpic,libmpeg/api.c,C,exact
+0x3588e8,276,_decodeOrSkipFrame,libmpeg/api.c,C,exact
+0x358a00,68,_decodeOrSkip,libmpeg/api.c,C,exact
+0x358a48,348,_decodeOrSkipField,libmpeg/api.c,C,exact
+0x358ba8,104,_sceMpegFlush,libmpeg/api.c,C,exact
+0x358c10,12,_resetSequence,libmpeg/api.c,C,exact
+0x358c20,124,_lastFrame,libmpeg/api.c,C,exact
+0x358ca0,96,_clearOnce,libmpeg/api.c,C,exact
+0x358d00,200,_clearEach,libmpeg/api.c,C,exact
+0x358dc8,16,_printError,libmpeg/api.c,C,exact
+0x358dd8,52,_Error1,libmpeg/api.c,C,exact
+0x358e10,84,_Error,libmpeg/api.c,C,exact
+0x358e68,256,_sendDataToIPU,libmpeg/seq.c,C with named operations,exact
+0x358f68,32,_RefImageInit,libmpeg/seq.c,C,exact
+0x358f88,292,_sequenceHeader,libmpeg/seq.c,C,exact
+0x3590b0,680,_initSeq,libmpeg/seq.c,C,exact
+0x359358,224,_initRefImages,libmpeg/seq.c,C,exact
+0x359438,224,_setDefaultQM,libmpeg/seq.c,C,exact
+0x359518,304,_sequenceExtension,libmpeg/seq.c,C,exact
+0x359648,140,_sequenceDisplayExtension,libmpeg/seq.c,C,exact
+0x3596d8,12,_sequenceScalableExtension,libmpeg/seq.c,C,exact
+0x3596e8,12,_unknownExtension,libmpeg/seq.c,C,exact
+0x3596f8,12,_pictureSpatialScalableExtension,libmpeg/seq.c,C,exact
+0x359708,12,_pictureTemporalScalableExtension,libmpeg/seq.c,C,exact
+0x359718,12,_defStopDMA,libmpeg/seq.c,C,exact
+0x359728,12,_defRestartDMA,libmpeg/seq.c,C,exact
+0x359738,100,setD3_CHCR,libipu/ipu.c,C,exact
+0x3597a0,100,setD4_CHCR,libipu/ipu.c,C,exact
+0x359808,228,sceIpuStopDMA,libipu/ipu.c,C,exact
+0x3598f0,336,sceIpuRestartDMA,libipu/ipu.c,C,exact
+0x359a40,104,sceIpuSync,libipu/ipu.c,C,exact
+0x359aa8,100,setD4_CHCR_init,libipu/ipuinit.c,C,exact
+0x359b10,568,sceIpuInit,libipu/ipuinit.c,C,exact
+0x359d80,16,RFU000_FullReset,libkernl/syscalls.c,system call stub,exact
+0x359d90,16,ResetEE,libkernl/syscalls.c,system call stub,exact
+0x359da0,16,SetGsCrt,libkernl/syscalls.c,system call stub,exact
+0x359db0,16,RFU003,libkernl/syscalls.c,system call stub,exact
+0x359dc0,16,_Exit,libkernl/syscalls.c,system call stub,exact
+0x359dd0,16,RFU005,libkernl/syscalls.c,system call stub,exact
+0x359de0,16,_LoadExecPS2,libkernl/syscalls.c,system call stub,exact
+0x359df0,16,_ExecPS2,libkernl/syscalls.c,system call stub,exact
+0x359e00,16,RFU008,libkernl/syscalls.c,system call stub,exact
+0x359e10,16,RFU009,libkernl/syscalls.c,system call stub,exact
+0x359e20,16,AddSbusIntcHandler,libkernl/syscalls.c,system call stub,exact
+0x359e30,16,RemoveSbusIntcHandler,libkernl/syscalls.c,system call stub,exact
+0x359e40,16,Interrupt2Iop,libkernl/syscalls.c,system call stub,exact
+0x359e50,16,SetVTLBRefillHandler,libkernl/syscalls.c,system call stub,exact
+0x359e60,16,SetVCommonHandler,libkernl/syscalls.c,system call stub,exact
+0x359e70,16,SetVInterruptHandler,libkernl/syscalls.c,system call stub,exact
+0x359e80,16,AddIntcHandler,libkernl/syscalls.c,system call stub,exact
+0x359e90,16,AddIntcHandler2,libkernl/syscalls.c,system call stub,exact
+0x359ea0,16,RemoveIntcHandler,libkernl/syscalls.c,system call stub,exact
+0x359eb0,16,AddDmacHandler,libkernl/syscalls.c,system call stub,exact
+0x359ec0,16,AddDmacHandler2,libkernl/syscalls.c,system call stub,exact
+0x359ed0,16,RemoveDmacHandler,libkernl/syscalls.c,system call stub,exact
+0x359ee0,16,_EnableIntc,libkernl/syscalls.c,system call stub,exact
+0x359ef0,16,_DisableIntc,libkernl/syscalls.c,system call stub,exact
+0x359f00,16,_EnableDmac,libkernl/syscalls.c,system call stub,exact
+0x359f10,16,_DisableDmac,libkernl/syscalls.c,system call stub,exact
+0x359f20,16,SetAlarm,libkernl/syscalls.c,system call stub,exact
+0x359f30,16,ReleaseAlarm,libkernl/syscalls.c,system call stub,exact
+0x359f40,16,_iEnableIntc,libkernl/syscalls.c,system call stub,exact
+0x359f50,16,_iDisableIntc,libkernl/syscalls.c,system call stub,exact
+0x359f60,16,_iEnableDmac,libkernl/syscalls.c,system call stub,exact
+0x359f70,16,_iDisableDmac,libkernl/syscalls.c,system call stub,exact
+0x359f80,16,iSetAlarm,libkernl/syscalls.c,system call stub,exact
+0x359f90,16,iReleaseAlarm,libkernl/syscalls.c,system call stub,exact
+0x359fa0,16,CreateThread,libkernl/syscalls.c,system call stub,exact
+0x359fb0,16,DeleteThread,libkernl/syscalls.c,system call stub,exact
+0x359fc0,16,_StartThread,libkernl/syscalls.c,system call stub,exact
+0x359fd0,16,ExitThread,libkernl/syscalls.c,system call stub,exact
+0x359fe0,16,ExitDeleteThread,libkernl/syscalls.c,system call stub,exact
+0x359ff0,16,TerminateThread,libkernl/syscalls.c,system call stub,exact
+0x35a000,16,iTerminateThread,libkernl/syscalls.c,system call stub,exact
+0x35a010,16,DisableDispatchThread,libkernl/syscalls.c,system call stub,exact
+0x35a020,16,EnableDispatchThread,libkernl/syscalls.c,system call stub,exact
+0x35a030,16,ChangeThreadPriority,libkernl/syscalls.c,system call stub,exact
+0x35a040,16,iChangeThreadPriority,libkernl/syscalls.c,system call stub,exact
+0x35a050,16,RotateThreadReadyQueue,libkernl/syscalls.c,system call stub,exact
+0x35a060,16,_iRotateThreadReadyQueue,libkernl/syscalls.c,system call stub,exact
+0x35a070,16,ReleaseWaitThread,libkernl/syscalls.c,system call stub,exact
+0x35a080,16,iReleaseWaitThread,libkernl/syscalls.c,system call stub,exact
+0x35a090,16,GetThreadId,libkernl/syscalls.c,system call stub,exact
+0x35a0a0,16,ReferThreadStatus,libkernl/syscalls.c,system call stub,exact
+0x35a0b0,16,iReferThreadStatus,libkernl/syscalls.c,system call stub,exact
+0x35a0c0,16,SleepThread,libkernl/syscalls.c,system call stub,exact
+0x35a0d0,16,WakeupThread,libkernl/syscalls.c,system call stub,exact
+0x35a0e0,16,_iWakeupThread,libkernl/syscalls.c,system call stub,exact
+0x35a0f0,16,CancelWakeupThread,libkernl/syscalls.c,system call stub,exact
+0x35a100,16,iCancelWakeupThread,libkernl/syscalls.c,system call stub,exact
+0x35a110,16,SuspendThread,libkernl/syscalls.c,system call stub,exact
+0x35a120,16,_iSuspendThread,libkernl/syscalls.c,system call stub,exact
+0x35a130,16,ResumeThread,libkernl/syscalls.c,system call stub,exact
+0x35a140,16,iResumeThread,libkernl/syscalls.c,system call stub,exact
+0x35a150,16,RFU059,libkernl/syscalls.c,system call stub,exact
+0x35a160,16,RFU060,libkernl/syscalls.c,system call stub,exact
+0x35a170,16,RFU061,libkernl/syscalls.c,system call stub,exact
+0x35a180,16,EndOfHeap,libkernl/syscalls.c,system call stub,exact
+0x35a190,16,RFU063,libkernl/syscalls.c,system call stub,exact
+0x35a1a0,16,CreateSema,libkernl/syscalls.c,system call stub,exact
+0x35a1b0,16,DeleteSema,libkernl/syscalls.c,system call stub,exact
+0x35a1c0,16,SignalSema,libkernl/syscalls.c,system call stub,exact
+0x35a1d0,16,iSignalSema,libkernl/syscalls.c,system call stub,exact
+0x35a1e0,16,WaitSema,libkernl/syscalls.c,system call stub,exact
+0x35a1f0,16,PollSema,libkernl/syscalls.c,system call stub,exact
+0x35a200,16,iPollSema,libkernl/syscalls.c,system call stub,exact
+0x35a210,16,ReferSemaStatus,libkernl/syscalls.c,system call stub,exact
+0x35a220,16,iReferSemaStatus,libkernl/syscalls.c,system call stub,exact
+0x35a230,16,iDeleteSema,libkernl/syscalls.c,system call stub,exact
+0x35a240,16,SetOsdConfigParam,libkernl/syscalls.c,system call stub,exact
+0x35a250,16,GetOsdConfigParam,libkernl/syscalls.c,system call stub,exact
+0x35a260,16,GetGsHParam,libkernl/syscalls.c,system call stub,exact
+0x35a270,16,GetGsVParam,libkernl/syscalls.c,system call stub,exact
+0x35a280,16,SetGsHParam,libkernl/syscalls.c,system call stub,exact
+0x35a290,16,SetGsVParam,libkernl/syscalls.c,system call stub,exact
+0x35a2a0,16,CreateEventFlag,libkernl/syscalls.c,system call stub,exact
+0x35a2b0,16,DeleteEventFlag,libkernl/syscalls.c,system call stub,exact
+0x35a2c0,16,SetEventFlag,libkernl/syscalls.c,system call stub,exact
+0x35a2d0,16,iSetEventFlag,libkernl/syscalls.c,system call stub,exact
+0x35a2e0,16,RFU084,libkernl/syscalls.c,system call stub,exact
+0x35a2f0,16,iRFU085,libkernl/syscalls.c,system call stub,exact
+0x35a300,16,RFU086,libkernl/syscalls.c,system call stub,exact
+0x35a310,16,RFU087,libkernl/syscalls.c,system call stub,exact
+0x35a320,16,iRFU088,libkernl/syscalls.c,system call stub,exact
+0x35a330,16,RFU089,libkernl/syscalls.c,system call stub,exact
+0x35a340,16,iRFU090,libkernl/syscalls.c,system call stub,exact
+0x35a350,16,RFU091,libkernl/syscalls.c,system call stub,exact
+0x35a360,16,EnableIntcHandler,libkernl/syscalls.c,system call stub,exact
+0x35a370,16,iEnableIntcHandler,libkernl/syscalls.c,system call stub,exact
+0x35a380,16,DisableIntcHandler,libkernl/syscalls.c,system call stub,exact
+0x35a390,16,iDisableIntcHandler,libkernl/syscalls.c,system call stub,exact
+0x35a3a0,16,EnableDmacHandler,libkernl/syscalls.c,system call stub,exact
+0x35a3b0,16,iEnableDmacHandler,libkernl/syscalls.c,system call stub,exact
+0x35a3c0,16,DisableDmacHandler,libkernl/syscalls.c,system call stub,exact
+0x35a3d0,16,iDisableDmacHandler,libkernl/syscalls.c,system call stub,exact
+0x35a3e0,16,KSeg0,libkernl/syscalls.c,system call stub,exact
+0x35a3f0,16,EnableCache,libkernl/syscalls.c,system call stub,exact
+0x35a400,16,DisableCache,libkernl/syscalls.c,system call stub,exact
+0x35a410,16,GetCop0,libkernl/syscalls.c,system call stub,exact
+0x35a420,16,FlushCache,libkernl/syscalls.c,system call stub,exact
+0x35a430,16,CpuConfig,libkernl/syscalls.c,system call stub,exact
+0x35a440,16,iGetCop0,libkernl/syscalls.c,system call stub,exact
+0x35a450,16,iFlushCache,libkernl/syscalls.c,system call stub,exact
+0x35a460,16,iCpuConfig,libkernl/syscalls.c,system call stub,exact
+0x35a470,16,sceSifStopDma,libkernl/syscalls.c,system call stub,exact
+0x35a480,16,SetCPUTimerHandler,libkernl/syscalls.c,system call stub,exact
+0x35a490,16,SetCPUTimer,libkernl/syscalls.c,system call stub,exact
+0x35a4a0,16,SetOsdConfigParam2,libkernl/syscalls.c,system call stub,exact
+0x35a4b0,16,GetOsdConfigParam2,libkernl/syscalls.c,system call stub,exact
+0x35a4c0,16,GsGetIMR,libkernl/syscalls.c,system call stub,exact
+0x35a4d0,16,iGsGetIMR,libkernl/syscalls.c,system call stub,exact
+0x35a4e0,16,GsPutIMR,libkernl/syscalls.c,system call stub,exact
+0x35a4f0,16,iGsPutIMR,libkernl/syscalls.c,system call stub,exact
+0x35a500,16,SetPgifHandler,libkernl/syscalls.c,system call stub,exact
+0x35a510,16,SetVSyncFlag,libkernl/syscalls.c,system call stub,exact
+0x35a520,16,RFU116,libkernl/syscalls.c,system call stub,exact
+0x35a530,16,_print,libkernl/syscalls.c,system call stub,exact
+0x35a540,16,sceSifDmaStat,libkernl/syscalls.c,system call stub,exact
+0x35a550,16,isceSifDmaStat,libkernl/syscalls.c,system call stub,exact
+0x35a560,16,sceSifSetDma,libkernl/syscalls.c,system call stub,exact
+0x35a570,16,isceSifSetDma,libkernl/syscalls.c,system call stub,exact
+0x35a580,16,sceSifSetDChain,libkernl/syscalls.c,system call stub,exact
+0x35a590,16,isceSifSetDChain,libkernl/syscalls.c,system call stub,exact
+0x35a5a0,16,sceSifSetReg,libkernl/syscalls.c,system call stub,exact
+0x35a5b0,16,sceSifGetReg,libkernl/syscalls.c,system call stub,exact
+0x35a5c0,16,_ExecOSD,libkernl/syscalls.c,system call stub,exact
+0x35a5d0,16,Deci2Call,libkernl/syscalls.c,system call stub,exact
+0x35a5e0,16,PSMode,libkernl/syscalls.c,system call stub,exact
+0x35a5f0,16,MachineType,libkernl/syscalls.c,system call stub,exact
+0x35a600,16,GetMemorySize,libkernl/syscalls.c,system call stub,exact
+0x35a610,16,_InitTLB,libkernl/syscalls.c,system call stub,exact
+0x35a620,12,_resetTty,libkernl/glue.c,C,exact
+0x35a630,144,VSync,libkernl/vsync.c,C with named operations,exact
+0x35a6c0,164,VSync2,libkernl/vsync.c,C with named operations,exact
+0x35a768,124,_write,libkernl/glue.c,C,exact
+0x35a7e8,116,_read,libkernl/glue.c,C,exact
+0x35a860,40,_open,libkernl/glue.c,C,exact
+0x35a888,8,_close,libkernl/glue.c,C,exact
+0x35a890,8,_link,libkernl/glue.c,C,exact
+0x35a898,8,_lseek,libkernl/glue.c,C,exact
+0x35a8a0,172,_sbrk,libkernl/glue.c,C with named operations,exact
+0x35a950,8,_isatty,libkernl/glue.c,C,exact
+0x35a958,20,_fstat,libkernl/glue.c,C,exact
+0x35a970,8,_getpid,libkernl/glue.c,C,exact
+0x35a978,40,_kill,libkernl/glue.c,C,exact
+0x35a9a0,40,_stat,libkernl/glue.c,C,exact
+0x35a9c8,40,_unlink,libkernl/glue.c,C,exact
+0x35a9f0,164,_sceSDC,libkernl/cache.c,C with named operations,exact
+0x35aa98,124,SyncDCache,libkernl/cache.c,C with named operations,exact
+0x35ab18,20,iSyncDCache,libkernl/cache.c,C,exact
+0x35ab30,164,_sceIDC,libkernl/cache.c,C with named operations,exact
+0x35abd8,124,InvalidDCache,libkernl/cache.c,C with named operations,exact
+0x35ac58,20,iInvalidDCache,libkernl/cache.c,C,exact
+0x35ac70,16,_sceIntrOff,libkernl/cache.c,C with named operations,exact
+0x35ac80,104,DisableIntc,libkernl/intr.c,C with named operations,exact
+0x35ace8,104,EnableIntc,libkernl/intr.c,C with named operations,exact
+0x35ad50,104,DisableDmac,libkernl/intr.c,C with named operations,exact
+0x35adb8,104,EnableDmac,libkernl/intr.c,C with named operations,exact
+0x35ae20,32,iEnableIntc,libkernl/intr.c,C with named operations,exact
+0x35ae40,32,iDisableIntc,libkernl/intr.c,C with named operations,exact
+0x35ae60,32,iEnableDmac,libkernl/intr.c,C with named operations,exact
+0x35ae80,32,iDisableDmac,libkernl/intr.c,C with named operations,exact
+0x35aea0,216,topThread,libkernl/thread.c,C,exact
+0x35af78,212,InitThread,libkernl/thread.c,C,exact
+0x35b050,148,iWakeupThread,libkernl/thread.c,C with named operations,exact
+0x35b0e8,124,iRotateThreadReadyQueue,libkernl/thread.c,C,exact
+0x35b168,152,iSuspendThread,libkernl/thread.c,C with named operations,exact
+0x35b200,68,sceDeci2Open,libkernl/deci2.c,C,exact
+0x35b248,36,sceDeci2Close,libkernl/deci2.c,C,exact
+0x35b270,48,sceDeci2ReqSend,libkernl/deci2.c,C,exact
+0x35b2a0,36,sceDeci2Poll,libkernl/deci2.c,C,exact
+0x35b2c8,52,sceDeci2ExRecv,libkernl/deci2.c,C,exact
+0x35b300,52,sceDeci2ExSend,libkernl/deci2.c,C,exact
+0x35b338,48,sceDeci2ExReqSend,libkernl/deci2.c,C,exact
+0x35b368,36,sceDeci2ExLock,libkernl/deci2.c,C,exact
+0x35b390,36,sceDeci2ExUnLock,libkernl/deci2.c,C,exact
+0x35b3b8,36,kputs,libkernl/deci2.c,C,exact
+0x35b3e0,36,QueueInit,libkernl/tty.c,C,exact
+0x35b408,60,QueuePeekWriteDone,libkernl/tty.c,C,exact
+0x35b448,60,QueuePeekReadDone,libkernl/tty.c,C,exact
+0x35b488,404,sceTtyHandler,libkernl/tty.c,C,exact
+0x35b620,336,sceTtyWrite,libkernl/tty.c,C,exact
+0x35b770,208,sceTtyRead,libkernl/tty.c,C,exact
+0x35b840,188,sceTtyInit,libkernl/tty.c,C,exact
+0x35b900,56,kputchar,libkernl/kprintf.c,C,exact
+0x35b938,176,deci2Putchar,libkernl/kprintf.c,C,exact
+0x35b9e8,52,serialPutchar,libkernl/kprintf.c,C,exact
+0x35ba20,144,ftoi,libkernl/kprintf.c,C,exact
+0x35bab0,360,printfloat,libkernl/kprintf.c,C,exact
+0x35bc18,1516,_printf,libkernl/kprintf.c,C,exact
+0x35c208,56,kprintf,libkernl/kprintf.c,C,exact
+0x35c240,96,scePrintf,libkernl/kprintf.c,C,exact
+0x35c2a0,28,_change_sreg,libkernl/sifcmd.c,C,exact
+0x35c2c0,12,_change_addr,libkernl/sifcmd.c,C,exact
+0x35c2d0,24,sceSifGetSreg,libkernl/sifcmd.c,C,exact
+0x35c2e8,28,sceSifSetSreg,libkernl/sifcmd.c,C,exact
+0x35c308,12,sceSifGetCmdData,libkernl/sifcmd.c,C,exact
+0x35c318,640,sceSifInitCmd,libkernl/sifcmd.c,C,exact
+0x35c598,52,sceSifExitCmd,libkernl/sifcmd.c,C,exact
+0x35c5d0,24,sceSifSetCmdBuffer,libkernl/sifcmd.c,C,exact
+0x35c5e8,24,sceSifSetSysCmdBuffer,libkernl/sifcmd.c,C,exact
+0x35c600,44,sceSifAddCmdHandler,libkernl/sifcmd.c,C,exact
+0x35c630,40,sceSifRemoveCmdHandler,libkernl/sifcmd.c,C,exact
+0x35c658,308,_sceSifSendCmd,libkernl/sifcmd.c,C,exact
+0x35c790,60,sceSifSendCmd,libkernl/sifcmd.c,C,exact
+0x35c7d0,60,isceSifSendCmd,libkernl/sifcmd.c,C,exact
+0x35c810,296,_sceSifCmdIntrHdlr,libkernl/sifcmd.c,C with named operations,exact
+0x35c938,176,sceSifWriteBackDCache,libkernl/sifdc.c,whole function asm,exact
+0x35c9e8,412,sceSifInitRpc,libkernl/sifrpc.c,C,exact
+0x35cb88,36,sceSifExitRpc,libkernl/sifrpc.c,C,exact
+0x35cbb0,168,_sceRpcGetPacket,libkernl/sifrpc.c,C,exact
+0x35cc58,28,_sceRpcFreePacket,libkernl/sifrpc.c,C,exact
+0x35cc78,48,_sceRpcGetFPacket,libkernl/sifrpc.c,C,exact
+0x35cca8,64,_sceRpcGetFPacket2,libkernl/sifrpc.c,C,exact
+0x35cce8,180,_request_end,libkernl/sifrpc.c,C,exact
+0x35cda0,96,_request_rdata,libkernl/sifrpc.c,C,exact
+0x35ce00,344,sceSifGetOtherData,libkernl/sifrpc.c,C,exact
+0x35cf58,76,_search_svdata,libkernl/sifrpc.c,C,exact
+0x35cfa8,176,_request_bind,libkernl/sifrpc.c,C,exact
+0x35d058,320,sceSifBindRpc,libkernl/sifrpc.c,C,exact
+0x35d198,140,_request_call,libkernl/sifrpc.c,C,exact
+0x35d228,492,sceSifCallRpc,libkernl/sifrpc.c,C,exact
+0x35d418,60,sceSifCheckStatRpc,libkernl/sifrpc.c,C,exact
+0x35d458,148,sceSifSetRpcQueue,libkernl/sifrpc.c,C,exact
+0x35d4f0,208,sceSifRegisterRpc,libkernl/sifrpc.c,C,exact
+0x35d5c0,148,sceSifRemoveRpc,libkernl/sifrpc.c,C,exact
+0x35d658,144,sceSifRemoveRpcQueue,libkernl/sifrpc.c,C,exact
+0x35d6e8,88,sceSifGetNextRequest,libkernl/sifrpc.c,C,exact
+0x35d740,452,sceSifExecRequest,libkernl/sifrpc.c,C,exact
+0x35d908,64,sceSifRpcLoop,libkernl/sifrpc.c,C,exact
+0x35d948,92,_sceFsIobSemaMK,libkernl/fileio.c,C,exact
+0x35d9a8,136,new_iob,libkernl/fileio.c,C,exact
+0x35da30,108,get_iob,libkernl/fileio.c,C,exact
+0x35daa0,900,_sceFs_Rcv_Intr,libkernl/fileio.c,C,exact
+0x35de28,76,_sceFsSemInit,libkernl/fileio.c,C,exact
+0x35de78,44,_sceFsWaitS,libkernl/fileio.c,C,exact
+0x35dea8,12,_sceFsSigSema,libkernl/fileio.c,C,exact
+0x35deb8,152,scePowerOffHandler,libkernl/fileio.c,C,exact
+0x35df50,44,_sceFs_Poff_Intr,libkernl/fileio.c,C with named operations,exact
+0x35df80,516,sceFsInit,libkernl/fileio.c,C,exact
+0x35e188,140,_sceFsBadRev,libkernl/fileio.c,C,exact
+0x35e218,52,sceFsReset,libkernl/fileio.c,C,exact
+0x35e250,644,sceOpen,libkernl/fileio.c,C,exact
+0x35e4d8,380,sceClose,libkernl/fileio.c,C,exact
+0x35e658,568,sceLseek,libkernl/fileio.c,C,exact
+0x35e890,608,sceRead,libkernl/fileio.c,C,exact
+0x35eaf0,704,sceWrite,libkernl/fileio.c,C,exact
+0x35edb0,884,sceIoctl,libkernl/fileio.c,C,exact
+0x35f128,476,sceIoctl2,libkernl/fileio.c,C,exact
+0x35f308,420,_sceCallCode,libkernl/fileio.c,C,exact
+0x35f4b0,28,sceRemove,libkernl/fileio.c,C,exact
+0x35f4d0,428,sceMkdir,libkernl/fileio.c,C,exact
+0x35f680,28,sceRmdir,libkernl/fileio.c,C,exact
+0x35f6a0,620,sceFormat,libkernl/fileio.c,C,exact
+0x35f910,288,sceAddDrv,libkernl/fileio.c,C,exact
+0x35fa30,28,sceDelDrv,libkernl/fileio.c,C,exact
+0x35fa50,200,sceDopen,libkernl/fileio.c,C,exact
+0x35fb18,360,sceDclose,libkernl/fileio.c,C,exact
+0x35fc80,344,sceDread,libkernl/fileio.c,C,exact
+0x35fdd8,416,sceGetstat,libkernl/fileio.c,C,exact
+0x35ff78,572,sceChstat,libkernl/fileio.c,C,exact
+0x3601b8,496,sceRename,libkernl/fileio.c,C,exact
+0x3603a8,28,sceChdir,libkernl/fileio.c,C,exact
+0x3603c8,408,sceSync,libkernl/fileio.c,C,exact
+0x360560,620,sceMount,libkernl/fileio.c,C,exact
+0x3607d0,28,sceUmount,libkernl/fileio.c,C,exact
+0x3607f0,568,sceLseek64,libkernl/fileio.c,C,exact
+0x360a28,568,sceDevctl,libkernl/fileio.c,C,exact
+0x360c60,480,sceSymlink,libkernl/fileio.c,C,exact
+0x360e40,456,sceReadlink,libkernl/fileio.c,C,exact
+0x361008,136,sceSifInitIopHeap,libkernl/iopheap.c,C,exact
+0x361090,112,sceSifAllocIopHeap,libkernl/iopheap.c,C,exact
+0x361100,128,sceSifAllocSysMemory,libkernl/iopheap.c,C,exact
+0x361180,120,sceSifFreeSysMemory,libkernl/iopheap.c,C,exact
+0x3611f8,28,sceSifFreeIopHeap,libkernl/iopheap.c,C,exact
+0x361218,240,sceSifLoadIopHeap,libkernl/iopheap.c,C,exact
+0x361308,112,sceSifQueryMemSize,libkernl/iopheap.c,C,exact
+0x361378,112,sceSifQueryMaxFreeMemSize,libkernl/iopheap.c,C,exact
+0x3613e8,112,sceSifQueryTotalFreeMemSize,libkernl/iopheap.c,C,exact
+0x361458,124,sceSifQueryBlockTopAddress,libkernl/iopheap.c,C,exact
+0x3614d8,124,sceSifQueryBlockSize,libkernl/iopheap.c,C,exact
+0x361558,256,_lf_bind,libkernl/loadfile.c,C,exact
+0x361658,140,_lf_bad_rev,libkernl/loadfile.c,C,exact
+0x3616e8,56,sceSifLoadFileReset,libkernl/loadfile.c,C,exact
+0x361720,520,_sceSifLoadModuleBuffer,libkernl/loadfile.c,C,exact
+0x361928,520,sceSifStopModule,libkernl/loadfile.c,C,exact
+0x361b30,144,sceSifUnloadModule,libkernl/loadfile.c,C,exact
+0x361bc0,160,sceSifSearchModuleByName,libkernl/loadfile.c,C,exact
+0x361c60,144,sceSifSearchModuleByAddress,libkernl/loadfile.c,C,exact
+0x361cf0,28,sceSifLoadModuleBuffer,libkernl/loadfile.c,C,exact
+0x361d10,28,sceSifLoadStartModuleBuffer,libkernl/loadfile.c,C,exact
+0x361d30,548,_sceSifLoadModule,libkernl/loadfile.c,C,exact
+0x361f58,32,sceSifLoadModule,libkernl/loadfile.c,C,exact
+0x361f78,28,sceSifLoadStartModule,libkernl/loadfile.c,C,exact
+0x361f98,260,_sceSifLoadElfPart,libkernl/loadfile.c,C,exact
+0x3620a0,28,sceSifLoadElfPart,libkernl/loadfile.c,C,exact
+0x3620c0,40,sceSifLoadElf,libkernl/loadfile.c,C,exact
+0x3620e8,236,sceSifGetIopAddr,libkernl/loadfile.c,C,exact
+0x3621d8,220,sceSifSetIopAddr,libkernl/loadfile.c,C,exact
+0x3622b8,316,sceSifResetIop,libkernl/iopreset.c,C,exact
+0x3623f8,40,sceSifIsAliveIop,libkernl/iopreset.c,C,exact
+0x362420,56,sceSifSyncIop,libkernl/iopreset.c,C,exact
+0x362458,272,sceSifRebootIop,libkernl/iopreset.c,C,exact
+0x362568,96,SetTLBHandler,libkernl/tlb.c,C,exact
+0x3625c8,132,SetDebugHandler,libkernl/tlb.c,C,exact
+0x362650,16,CopyToKernel,libkernl/tlb.c,system call stub,exact
+0x362660,56,kCopy,libkernl/tlb.c,C,exact
+0x362698,16,GetEntryAddress,libkernl/tlb.c,system call stub,exact
+0x3626a8,16,SetSyscall,libkernl/tlb.c,system call stub,exact
+0x3626b8,196,InitTLBFunctions,libkernl/tlb.c,C,exact
+0x362780,16,PutTLBEntry,libkernl/tlb.c,system call stub,exact
+0x362790,16,iPutTLBEntry,libkernl/tlb.c,system call stub,exact
+0x3627a0,16,_SetTLBEntry,libkernl/tlb.c,system call stub,exact
+0x3627b0,48,SetTLBEntry,libkernl/tlb.c,C,exact
+0x3627e0,16,iSetTLBEntry,libkernl/tlb.c,system call stub,exact
+0x3627f0,16,GetTLBEntry,libkernl/tlb.c,system call stub,exact
+0x362800,16,iGetTLBEntry,libkernl/tlb.c,system call stub,exact
+0x362810,16,ProbeTLBEntry,libkernl/tlb.c,system call stub,exact
+0x362820,16,iProbeTLBEntry,libkernl/tlb.c,system call stub,exact
+0x362830,16,ExpandScratchPad,libkernl/tlb.c,system call stub,exact
+0x362840,64,InitTLB,libkernl/tlb.c,C,exact
+0x362880,500,InitTLB32MB,libkernl/tlb.c,C with named operations,exact
+0x362a80,320,_kTLBException,libkernl/tlb_handlers.c,whole function asm,exact
+0x362bc0,256,_kExitTLBHandler,libkernl/tlb_handlers.c,whole function asm,exact
+0x362cc0,288,_kDebugException,libkernl/tlb_handlers.c,whole function asm,exact
+0x362de0,72,DIntr,libkernl/tlb.c,C with named operations,exact
+0x362e28,24,EIntr,libkernl/tlb.c,C with named operations,exact
+0x362e40,72,supplement_crt0,libkernl/exec.c,C,exact
+0x362e88,16,CopyFromKernel,libkernl/exec.c,system call stub,exact
+0x362e98,56,kCopyTable,libkernl/exec.c,C,exact
+0x362ed0,64,kFindAddress,libkernl/exec.c,C,exact
+0x362f10,16,FindAddress,libkernl/exec.c,system call stub,exact
+0x362f20,52,GetSystemCallEntry,libkernl/exec.c,C,exact
+0x362f58,252,InitSystemCallTableAddress,libkernl/exec.c,C,exact
+0x363058,16,SetTableSyscall,libkernl/exec.c,system call stub,exact
+0x363068,60,_InitSys,libkernl/exec.c,C,exact
+0x3630a8,16,SetExecSyscall,libkernl/exec.c,system call stub,exact
+0x3630b8,16,CopyExecToKernel,libkernl/exec.c,system call stub,exact
+0x3630c8,56,kCopyExec,libkernl/exec.c,C,exact
+0x363100,16,GetExecEntry,libkernl/exec.c,system call stub,exact
+0x363110,104,PatchIsNeeded,libkernl/exec.c,C,exact
+0x363178,172,InitExecPS2,libkernl/exec.c,C,exact
+0x363228,16,CopyArgToKernel,libkernl/exec.c,system call stub,exact
+0x363238,48,kCopyBytes,libkernl/exec.c,C,exact
+0x363268,16,SetArgSyscall,libkernl/exec.c,system call stub,exact
+0x363278,280,SetArg,libkernl/exec.c,C,exact
+0x363390,8,ResetTLB,libkernl/exec.c,C,exact
+0x363398,112,ExecPS2,libkernl/exec.c,C,exact
+0x363408,72,LoadExecPS2,libkernl/exec.c,C,exact
+0x363450,40,Exit,libkernl/exec.c,C,exact
+0x363478,76,ExecOSD,libkernl/exec.c,C,exact
+0x3634c8,16,SetAlarmSyscall,libkernl/exec.c,system call stub,exact
+0x3634d8,16,CopyAlarmToKernel,libkernl/exec.c,system call stub,exact
+0x3634e8,56,kCopyAlarm,libkernl/exec.c,C,exact
+0x363520,16,GetAlarmEntry,libkernl/exec.c,system call stub,exact
+0x363530,212,InitAlarm,libkernl/exec.c,C,exact
+0x363608,156,GetRomName,libkernl/scf.c,C,exact
+0x3636a8,64,IsT10K,libkernl/scf.c,C,exact
+0x3636e8,96,sceScfGetLanguage,libkernl/scf.c,C,exact
+0x363748,28,sceScfSetT10kConfig,libkernl/scf.c,C,exact
+0x363768,64,sceScfGetAspect,libkernl/scf.c,C,exact
+0x3637a8,60,sceScfGetSpdif,libkernl/scf.c,C,exact
+0x3637e8,76,sceScfGetTimeZone,libkernl/scf.c,C,exact
+0x363838,100,sceScfGetDateNotation,libkernl/scf.c,C,exact
+0x3638a0,104,sceScfGetSummerTime,libkernl/scf.c,C,exact
+0x363908,104,sceScfGetTimeNotation,libkernl/scf.c,C,exact
+0x363970,44,tobcd,libkernl/scf.c,C,exact
+0x3639a0,32,frombcd,libkernl/scf.c,C,exact
+0x3639c0,104,frombcd_all,libkernl/scf.c,C,exact
+0x363a28,104,tobcd_all,libkernl/scf.c,C,exact
+0x363a90,180,adddate,libkernl/scf.c,C,exact
+0x363b48,164,subdate,libkernl/scf.c,C,exact
+0x363bf0,48,addhour,libkernl/scf.c,C,exact
+0x363c20,36,subhour,libkernl/scf.c,C,exact
+0x363c48,140,AdjustTime,libkernl/scf.c,C,exact
+0x363cd8,8,sceScfGetGMTfromRTC,libkernl/scf.c,C,exact
+0x363ce0,72,sceScfGetLocalTimefromRTC,libkernl/scf.c,C,exact
+0x363d28,196,sceSifMInitRpc,libmrpc/sifminit.c,C,exact
+0x363df0,12,sceSifMExitRpc,libmrpc/sifminit.c,C,exact
+0x363e00,168,_sceSifMGetPacket,libmrpc/sifmrpc.c,C,exact
+0x363ea8,28,_sceSifMFreePacket,libmrpc/sifmrpc.c,C,exact
+0x363ec8,264,_sceSifMEndHandler,libmrpc/sifmrpc.c,C,exact
+0x363fd0,36,sceSifMBindRpc,libmrpc/sifmrpc.c,C,exact
+0x363ff8,428,sceSifMBindRpcParam,libmrpc/sifmrpc.c,C,exact
+0x3641a8,284,sceSifMUnBindRpc,libmrpc/sifmrpc.c,C,exact
+0x3642c8,612,sceSifMCallRpc,libmrpc/sifmrpc.c,C,exact
+0x364530,1828,__ieee754_acos,newlib/math/e_acos.c,public source,exact
+0x364c58,1544,__ieee754_log,newlib/math/e_log.c,public source,exact
+0x365260,1464,__ieee754_rem_pio2,newlib/math/e_rem_pio2.c,C,exact
+0x365818,796,__ieee754_sqrt,newlib/math/e_sqrt.c,public source,exact
+0x365b38,464,__ieee754_fmodf,newlib/math/ef_fmod.c,C,exact
+0x365d08,2016,__ieee754_powf,newlib/math/ef_pow.c,C,exact
+0x3664e8,944,__ieee754_rem_pio2f,newlib/math/ef_rem_pio2.c,C,exact
+0x366898,204,__ieee754_sqrtf,newlib/math/ef_sqrt.c,C,exact
+0x366968,724,__kernel_cos,newlib/math/k_cos.c,public source,exact
+0x366c40,2892,__kernel_rem_pio2,newlib/math/k_rem_pio2.c,public source,exact
+0x367790,568,__kernel_sin,newlib/math/k_sin.c,public source,exact
+0x3679c8,336,__kernel_cosf,newlib/math/kf_cos.c,public source,exact
+0x367b18,2148,__kernel_rem_pio2f,newlib/math/kf_rem_pio2.c,public source,exact
+0x368380,260,__kernel_sinf,newlib/math/kf_sin.c,public source,exact
+0x368488,68,copysign,newlib/math/s_copysign.c,public source,exact
+0x3684d0,292,cos,newlib/math/s_cos.c,public source,exact
+0x3685f8,52,fabs,newlib/math/s_fabs.c,public source,exact
+0x368630,32,finite,newlib/math/s_finite.c,public source,exact
+0x368650,532,floor,newlib/math/s_floor.c,public source,exact
+0x368868,72,isinf,newlib/math/s_isinf.c,public source,exact
+0x3688b0,60,isnan,newlib/math/s_isnan.c,public source,exact
+0x3688f0,172,ldexp,newlib/math/s_ldexp.c,public source,exact
+0x3689a0,396,modf,newlib/math/s_modf.c,public source,exact
+0x368b30,484,scalbn,newlib/math/s_scalbn.c,public source,exact
+0x368d18,308,sin,newlib/math/s_sin.c,public source,exact
+0x368e50,652,atanf,newlib/math/sf_atan.c,C,exact
+0x3690e0,60,copysignf,newlib/math/sf_copysign.c,public source,exact
+0x369120,212,cosf,newlib/math/sf_cos.c,public source,exact
+0x3691f8,40,fabsf,newlib/math/sf_fabs.c,public source,exact
+0x369220,216,floorf,newlib/math/sf_floor.c,C,exact
+0x3692f8,200,scalbnf,newlib/math/sf_scalbn.c,C,exact
+0x3693c0,232,sinf,newlib/math/sf_sin.c,public source,exact
+0x3694a8,20,acos,newlib/math/w_acos.c,C,exact
+0x3694c0,20,log,newlib/math/w_log.c,C,exact
+0x3694d8,20,fmodf,newlib/math/wf_fmod.c,C,exact
+0x3694f0,20,powf,newlib/math/wf_pow.c,C,exact
+0x369508,24,abort,newlib/stdlib/abort.c,public source,exact
+0x369520,52,__assert,newlib/stdlib/assert.c,public source,exact
+0x369558,24,atof,newlib/stdlib/atof.c,C,exact
+0x369570,40,atoi,newlib/stdlib/atoi.c,public source,exact
+0x369598,28,atol,newlib/stdlib/atol.c,C,exact
+0x3695b8,100,calloc,newlib/stdlib/calloc.c,C,exact
+0x369620,180,_calloc_r,newlib/stdlib/callocr.c,C,exact
+0x3696d8,88,_close_r,newlib/reent/closer.c,public source,exact
+0x369730,556,quorem,newlib/stdlib/dtoa.c,public source,exact
+0x369960,4708,_dtoa_r,newlib/stdlib/dtoa.c,public source,exact
+0x36abc8,12,__errno,newlib/errno/errno.c,public source,exact
+0x36abd8,172,exit,newlib/stdlib/exit.c,public source,exact
+0x36ac88,276,fflush,newlib/stdio/fflush.c,public source,exact
+0x36ada0,92,std,newlib/stdio/findfp.c,public source,exact
+0x36ae00,120,__sfmoreglue,newlib/stdio/findfp.c,public source,exact
+0x36ae78,248,__sfp,newlib/stdio/findfp.c,public source,exact
+0x36af70,28,_cleanup_r,newlib/stdio/findfp.c,public source,exact
+0x36af90,28,_cleanup,newlib/stdio/findfp.c,public source,exact
+0x36afb0,140,__sinit,newlib/stdio/findfp.c,public source,exact
+0x36b040,84,fiprintf,newlib/stdio/fiprintf.c,public source,exact
+0x36b098,284,fread,newlib/stdio/fread.c,public source,exact
+0x36b1b8,756,_free_r,newlib/stdlib/freer.c,C,exact
+0x36b4b0,364,_malloc_trim_r,newlib/stdlib/freer.c,C,exact
+0x36b620,92,_fstat_r,newlib/reent/fstatr.c,public source,exact
+0x36b680,992,__sfvwrite,newlib/stdio/fvwrite.c,public source,exact
+0x36ba60,148,_fwalk,newlib/stdio/fwalk.c,public source,exact
+0x36baf8,140,_setlocale_r,newlib/locale/locale.c,C,exact
+0x36bb88,12,_localeconv_r,newlib/locale/locale.c,C,exact
+0x36bb98,36,setlocale,newlib/locale/locale.c,C,exact
+0x36bbc0,28,localeconv,newlib/locale/locale.c,C,exact
+0x36bbe0,96,_lseek_r,newlib/reent/lseekr.c,public source,exact
+0x36bc40,340,__smakebuf,newlib/stdio/makebuf.c,public source,exact
+0x36bd98,84,malloc,newlib/stdlib/malloc.c,C,exact
+0x36bdf0,72,free,newlib/stdlib/malloc.c,C,exact
+0x36be38,600,malloc_extend_top,newlib/stdlib/mallocr.c,C,exact
+0x36c090,1832,_malloc_r,newlib/stdlib/mallocr.c,C,exact
+0x36c7b8,52,_mbtowc_r,newlib/stdlib/mbtowc_r.c,public source,exact
+0x36c7f0,224,memchr,newlib/string/memchr.S,public assembly,exact
+0x36c8d0,148,memcmp,newlib/string/memcmp.S,public assembly,exact
+0x36c968,176,memcpy,newlib/string/memcpy.S,public assembly,exact
+0x36ca18,260,memmove,newlib/string/memmove.S,public assembly,exact
+0x36cb20,192,memset,newlib/string/memset.S,public assembly,exact
+0x36cbe0,124,__malloc_lock,newlib/stdlib/mlock.c,C,exact
+0x36cc60,76,__malloc_unlock,newlib/stdlib/mlock.c,C,exact
+0x36ccb0,164,_Balloc,newlib/stdlib/mprec.c,public source,exact
+0x36cd58,44,_Bfree,newlib/stdlib/mprec.c,public source,exact
+0x36cd88,264,_multadd,newlib/stdlib/mprec.c,public source,exact
+0x36ce90,304,_s2b,newlib/stdlib/mprec.c,public source,exact
+0x36cfc0,128,_hi0bits,newlib/stdlib/mprec.c,public source,exact
+0x36d040,188,_lo0bits,newlib/stdlib/mprec.c,public source,exact
+0x36d100,56,_i2b,newlib/stdlib/mprec.c,public source,exact
+0x36d138,524,_multiply,newlib/stdlib/mprec.c,public source,exact
+0x36d348,252,_pow5mult,newlib/stdlib/mprec.c,public source,exact
+0x36d448,344,_lshift,newlib/stdlib/mprec.c,public source,exact
+0x36d5a0,104,__mcmp,newlib/stdlib/mprec.c,public source,exact
+0x36d608,400,__mdiff,newlib/stdlib/mprec.c,public source,exact
+0x36d798,208,_ulp,newlib/stdlib/mprec.c,public source,exact
+0x36d868,408,_b2d,newlib/stdlib/mprec.c,public source,exact
+0x36da00,388,_d2b,newlib/stdlib/mprec.c,public source,exact
+0x36db88,204,_ratio,newlib/stdlib/mprec.c,public source,exact
+0x36dc58,112,_mprec_log10,newlib/stdlib/mprec.c,public source,exact
+0x36dcc8,92,_printf_r,newlib/stdio/printf.c,public source,exact
+0x36dd28,112,printf,newlib/stdio/printf.c,public source,exact
+0x36dd98,2540,qsort,newlib/stdlib/qsort.c,public source,exact
+0x36e788,24,srand,newlib/stdlib/rand.c,public source,exact
+0x36e7a0,100,rand,newlib/stdlib/rand.c,public source,exact
+0x36e808,96,_read_r,newlib/reent/readr.c,public source,exact
+0x36e868,1440,_realloc_r,newlib/stdlib/reallocr.c,C,exact
+0x36ee08,52,lflush,newlib/stdio/refill.c,public source,exact
+0x36ee40,380,__srefill,newlib/stdio/refill.c,public source,exact
+0x36efc0,88,_sbrk_r,newlib/reent/sbrkr.c,C,exact
+0x36f018,112,_init_signal_r,newlib/signal/signal.c,public source,exact
+0x36f088,128,_signal_r,newlib/signal/signal.c,public source,exact
+0x36f108,216,_raise_r,newlib/signal/signal.c,public source,exact
+0x36f1e0,152,__sigtramp_r,newlib/signal/signal.c,public source,exact
+0x36f278,32,raise,newlib/signal/signal.c,public source,exact
+0x36f298,36,signal,newlib/signal/signal.c,public source,exact
+0x36f2c0,28,_init_signal,newlib/signal/signal.c,public source,exact
+0x36f2e0,32,__sigtramp,newlib/signal/signal.c,public source,exact
+0x36f300,92,_kill_r,newlib/reent/killr.c,C,exact
+0x36f360,20,_getpid_r,newlib/reent/killr.c,C,exact
+0x36f378,136,_sprintf_r,newlib/stdio/sprintf.c,C,exact
+0x36f400,144,sprintf,newlib/stdio/sprintf.c,C,exact
+0x36f490,8,eofread,newlib/stdio/sscanf.c,C,exact
+0x36f498,168,sscanf,newlib/stdio/sscanf.c,C,exact
+0x36f540,100,__sread,newlib/stdio/stdio.c,C,exact
+0x36f5a8,128,__swrite,newlib/stdio/stdio.c,C,exact
+0x36f628,100,__sseek,newlib/stdio/stdio.c,C,exact
+0x36f690,28,__sclose,newlib/stdio/stdio.c,C,exact
+0x36f6b0,216,strcasecmp,newlib/string/strcasecmp.c,public source,exact
+0x36f788,300,strcat,newlib/string/strcat.S,public assembly,exact
+0x36f8b8,324,strcmp,newlib/string/strcmp.S,public assembly,exact
+0x36fa00,276,strcpy,newlib/string/strcpy.S,public assembly,exact
+0x36fb18,124,strcspn,newlib/string/strcspn.c,public source,exact
+0x36fb98,312,strlen,newlib/string/strlen.S,public assembly,exact
+0x36fcd0,76,strlwr,newlib/string/strlwr.c,public source,exact
+0x36fd20,216,strncasecmp,newlib/string/strncasecmp.c,public source,exact
+0x36fdf8,428,strncat,newlib/string/strncat.S,public assembly,exact
+0x36ffa8,440,strncmp,newlib/string/strncmp.S,public assembly,exact
+0x370160,444,strncpy,newlib/string/strncpy.S,public assembly,exact
+0x370320,132,strpbrk,newlib/string/strpbrk.c,public source,exact
+0x3703a8,132,strstr,newlib/string/strstr.c,public source,exact
+0x370430,3860,_strtod_r,newlib/stdlib/strtod.c,C,exact
+0x371348,36,strtod,newlib/stdlib/strtod.c,C,exact
+0x371370,40,strtodf,newlib/stdlib/strtod.c,C,exact
+0x371398,32,strtok,newlib/string/strtok.c,public source,exact
+0x3713b8,200,strtok_r,newlib/string/strtok_r.c,public source,exact
+0x371480,568,_strtol_r,newlib/stdlib/strtol.c,public source,exact
+0x3716b8,44,strtol,newlib/stdlib/strtol.c,public source,exact
+0x3716e8,556,_strtoul_r,newlib/stdlib/strtoul.c,public source,exact
+0x371918,44,strtoul,newlib/stdlib/strtoul.c,public source,exact
+0x371948,76,strupr,newlib/string/strupr.c,public source,exact
+0x371998,32,tolower,newlib/ctype/tolower.c,public source,exact
+0x3719b8,32,toupper,newlib/ctype/toupper.c,public source,exact
+0x3719d8,232,__submore,newlib/stdio/ungetc.c,public source,exact
+0x371ac0,392,ungetc,newlib/stdio/ungetc.c,public source,exact
+0x371c48,72,__sprint,newlib/stdio/vfiprintf.c,C,exact
+0x371c90,180,__sbprintf,newlib/stdio/vfiprintf.c,C,exact
+0x371d48,116,vfiprintf,newlib/stdio/vfiprintf.c,C,exact
+0x371dc0,3064,_vfiprintf_r,newlib/stdio/vfiprintf.c,C,exact
+0x3729b8,72,__sprint,newlib/stdio/vfprintf.c,C,exact
+0x372a00,180,__sbprintf,newlib/stdio/vfprintf.c,C,exact
+0x372ab8,116,vfprintf,newlib/stdio/vfprintf.c,C,exact
+0x372b30,5744,_vfprintf_r,newlib/stdio/vfprintf.c,C,exact
+0x3741a0,448,cvt,newlib/stdio/vfprintf.c,C,exact
+0x374360,220,exponent,newlib/stdio/vfprintf.c,C,exact
+0x374440,3212,__svfscanf,newlib/stdio/vfscanf.c,C,exact
+0x3750d0,256,__sccl,newlib/stdio/vfscanf.c,C,exact
+0x3751d0,96,_write_r,newlib/reent/writer.c,C,exact
+0x375230,268,__swsetup,newlib/stdio/wsetup.c,public source,exact
+0x375340,36,CdDelayAlarm,libcdvd/cdvd.c,C with named operations,exact
+0x375368,104,sceCdDelayThread,libcdvd/cdvd.c,C,exact
+0x3753d0,92,sceCdCallback,libcdvd/cdvd.c,C,exact
+0x375430,160,_sceCd_ncmd_end,libcdvd/cdvd.c,C,exact
+0x3754d0,188,_Cdvd_cbLoop,libcdvd/cdvd.c,C,exact
+0x375590,212,sceCdInitEeCB,libcdvd/cdvd.c,C,exact
+0x375668,160,_sceCd_cd_read_intr,libcdvd/cdvd.c,C,exact
+0x375708,148,cmd_sem_init,libcdvd/cdvd.c,C,exact
+0x3757a0,148,cdvd_exit,libcdvd/cdvd.c,C,exact
+0x375838,116,sceCdPOffCallback,libcdvd/cdvd.c,C,exact
+0x3758b0,60,_sceCd_Poff_Intr,libcdvd/cdvd.c,C,exact
+0x3758f0,120,PowerOffCB,libcdvd/cdvd.c,C,exact
+0x375968,788,sceCdLayerSearchFile,libcdvd/cdvd.c,C,exact
+0x375c80,28,sceCdSearchFile,libcdvd/cdvd.c,C,exact
+0x375ca0,368,_sceCd_ncmd_prechk,libcdvd/cdvd.c,C,exact
+0x375e10,152,sceCdNcmdDiskReady,libcdvd/cdvd.c,C,exact
+0x375ea8,160,sceCdSync,libcdvd/cdvd.c,C,exact
+0x375f48,108,sceCdSyncS,libcdvd/cdvd.c,C,exact
+0x375fb8,368,_sceCd_scmd_prechk,libcdvd/cdvd.c,C,exact
+0x376128,736,sceCdInit,libcdvd/cdvd.c,C,exact
+0x376408,504,sceCdDiskReady,libcdvd/cdvd.c,C,exact
+0x376600,196,sceCdMmode,libcdvd/cdvd.c,C,exact
+0x3766c8,48,sceCdGetReadPos,libcdvd/cdvd.c,C,exact
+0x3766f8,480,sceCdRead,libcdvd/cdvd.c,C,exact
+0x3768d8,152,sceCdGetDiskType,libcdvd/cdvd.c,C,exact
+0x376970,152,sceCdGetError,libcdvd/cdvd.c,C,exact
+0x376a08,184,sceCdStatus,libcdvd/cdvd.c,C,exact
+0x376ac0,184,sceCdBreak,libcdvd/cdvd.c,C,exact
+0x376b78,180,sceCdPowerOff,libcdvd/cdvd.c,C,exact
+0x376c30,248,sceCdReadClock,libcdvd/cdvd.c,C,exact
+0x376d28,44,sceCdStInit,libcdvd/cdstream.c,C,exact
+0x376d58,52,sceCdStStart,libcdvd/cdstream.c,C,exact
+0x376d90,44,sceCdStSeekF,libcdvd/cdstream.c,C,exact
+0x376dc0,44,sceCdStSeek,libcdvd/cdstream.c,C,exact
+0x376df0,56,sceCdStStop,libcdvd/cdstream.c,C,exact
+0x376e28,392,sceCdStRead,libcdvd/cdstream.c,C,exact
+0x376fb0,80,sceCdStPause,libcdvd/cdstream.c,C,exact
+0x377000,84,sceCdStResume,libcdvd/cdstream.c,C,exact
+0x377058,72,sceCdStStat,libcdvd/cdstream.c,C,exact
+0x3770a0,360,sceCdStream,libcdvd/cdstream.c,C,exact
+0x377208,276,_send_to_iop,libpad/libpad.c,C,exact
+0x377320,320,scePadInit,libpad/libpad.c,C,exact
+0x377460,156,scePadInit2,libpad/libpad.c,C,exact
+0x377500,128,scePadEnd,libpad/libpad.c,C,exact
+0x377580,484,scePadPortOpen,libpad/libpad.c,C,exact
+0x377768,184,scePadPortClose,libpad/libpad.c,C,exact
+0x377820,96,scePadGetDmaStr,libpad/libpad.c,C,exact
+0x377880,80,scePadGetFrameCount,libpad/libpad.c,C,exact
+0x3778d0,124,scePadRead,libpad/libpad.c,C,exact
+0x377950,120,scePadGetState,libpad/libpad.c,C,exact
+0x3779c8,52,scePadStateIntToStr,libpad/libpad.c,C,exact
+0x377a00,100,scePadSetReqState,libpad/libpad.c,C,exact
+0x377a68,80,scePadGetReqState,libpad/libpad.c,C,exact
+0x377ab8,52,scePadReqIntToStr,libpad/libpad.c,C,exact
+0x377af0,288,scePadInfoAct,libpad/libpad.c,C,exact
+0x377c10,284,scePadInfoComb,libpad/libpad.c,C,exact
+0x377d30,312,scePadInfoMode,libpad/libpad.c,C,exact
+0x377e68,180,scePadSetMainMode,libpad/libpad.c,C,exact
+0x377f20,192,scePadSetActDirect,libpad/libpad.c,C,exact
+0x377fe0,216,scePadSetActAlign,libpad/libpad.c,C,exact
+0x3780b8,180,scePadGetButtonMask,libpad/libpad.c,C,exact
+0x378170,176,scePadSetButtonInfo,libpad/libpad.c,C,exact
+0x378220,92,scePadInfoPressMode,libpad/libpad.c,C,exact
+0x378280,84,scePadEnterPressMode,libpad/libpad.c,C,exact
+0x3782d8,84,scePadExitPressMode,libpad/libpad.c,C,exact
+0x378330,204,scePadSetVrefParam,libpad/libpad.c,C,exact
+0x378400,100,scePadGetPortMax,libpad/libpad.c,C,exact
+0x378468,104,scePadGetSlotMax,libpad/libpad.c,C,exact
+0x3784d0,100,scePadGetModVersion,libpad/libpad.c,C,exact
+0x378538,104,scePadSetWarningLevel,libpad/libpad.c,C,exact
+0x3785a0,40,mtap_printf,libmtap/libmtap.c,C,exact
+0x3785c8,640,sceMtapInit,libmtap/libmtap.c,C,exact
+0x378848,108,sceMtapPortOpen,libmtap/libmtap.c,C,exact
+0x3788b8,108,sceMtapPortClose,libmtap/libmtap.c,C,exact
+0x378928,108,sceMtapGetConnection,libmtap/libmtap.c,C,exact
+0x378998,112,sceMtapChangeThreadPriority,libmtap/libmtap.c,C,exact
+0x378a08,100,sceMtapGetModVersion,libmtap/libmtap.c,C,exact
+0x378a70,436,sceMcInit,libmc/libmc.c,C,exact
+0x378c28,64,sceMcEnd,libmc/libmc.c,C,exact
+0x378c68,48,_lmcGetClientPtr,libmc/libmc.c,C,exact
+0x378c98,184,sceMcChangeThreadPriority,libmc/libmc.c,C,exact
+0x378d50,196,sceMcGetSlotMax,libmc/libmc.c,C,exact
+0x378e18,292,sceMcOpen,libmc/libmc.c,C,exact
+0x378f40,52,sceMcMkdir,libmc/libmc.c,C,exact
+0x378f78,184,sceMcClose,libmc/libmc.c,C,exact
+0x379030,216,sceMcSeek,libmc/libmc.c,C,exact
+0x379108,144,mceIntrReadFixAlign,libmc/libmc.c,C,exact
+0x379198,276,sceMcRead,libmc/libmc.c,C,exact
+0x3792b0,372,sceMcWrite,libmc/libmc.c,C,exact
+0x379428,36,McDelayAlarm,libmc/libmc.c,C with named operations,exact
+0x379450,68,mcDelayThread,libmc/libmc.c,C,exact
+0x379498,224,sceMcSync,libmc/libmc.c,C,exact
+0x379578,84,mceGetInfoApdx,libmc/libmc.c,C,exact
+0x3795d0,380,sceMcGetInfo,libmc/libmc.c,C,exact
+0x379750,108,sceMcUdCheckNewCard,libmc/libmc.c,C,exact
+0x3797c0,328,sceMcGetDir,libmc/libmc.c,C,exact
+0x379908,132,mceStorePwd,libmc/libmc.c,C,exact
+0x379990,320,sceMcChdir,libmc/libmc.c,C,exact
+0x379ad0,204,sceMcFormat,libmc/libmc.c,C,exact
+0x379ba0,280,sceMcDelete,libmc/libmc.c,C,exact
+0x379cb8,184,sceMcFlush,libmc/libmc.c,C,exact
+0x379d70,456,sceMcSetFileInfo,libmc/libmc.c,C,exact
+0x379f38,344,sceMcRename,libmc/libmc.c,C,exact
+0x37a090,204,sceMcUnformat,libmc/libmc.c,C,exact
+0x37a160,264,sceMcGetEntSpace,libmc/libmc.c,C,exact
+0x37a268,124,CallRpc,scert/net/libnet.c,C,exact
+0x37a2e8,88,PutData,scert/net/libnet.c,C,exact
+0x37a340,88,GetData,scert/net/libnet.c,C,exact
+0x37a398,140,PutString,scert/net/libnet.c,C,exact
+0x37a428,56,GetString,scert/net/libnet.c,C,exact
+0x37a460,168,sceInetName2Address,scert/net/libnet.c,C,exact
+0x37a508,164,sceInetAddress2String,scert/net/libnet.c,C,exact
+0x37a5b0,172,sceInetAddress2Name,scert/net/libnet.c,C,exact
+0x37a660,116,sceInetCreate,scert/net/libnet.c,C,exact
+0x37a6d8,72,sceInetOpen,scert/net/libnet.c,C,exact
+0x37a720,72,sceInetClose,scert/net/libnet.c,C,exact
+0x37a768,200,sceInetRecv,scert/net/libnet.c,C,exact
+0x37a830,272,sceInetRecvFrom,scert/net/libnet.c,C,exact
+0x37a940,168,sceInetSend,scert/net/libnet.c,C,exact
+0x37a9e8,228,sceInetSendTo,scert/net/libnet.c,C,exact
+0x37aad0,72,sceInetAbort,scert/net/libnet.c,C,exact
+0x37ab18,176,sceInetControl,scert/net/libnet.c,C,exact
+0x37abc8,144,sceInetGetInterfaceList,scert/net/libnet.c,C,exact
+0x37ac58,176,sceInetInterfaceControl,scert/net/libnet.c,C,exact
+0x37ad08,160,sceInetGetRoutingTable,scert/net/libnet.c,C,exact
+0x37ada8,144,sceInetGetNameServers,scert/net/libnet.c,C,exact
+0x37ae38,68,sceInetCommand12,scert/net/libnet.c,C,exact
+0x37ae80,148,sceInetGetLog,scert/net/libnet.c,C,exact
+0x37af18,64,sceInetCommand16,scert/net/libnet.c,C,exact
+0x37af58,68,sceInetCommand50,scert/net/libnet.c,C,exact
+0x37afa0,68,sceInetCommand51,scert/net/libnet.c,C,exact
+0x37afe8,68,sceInetCommand52,scert/net/libnet.c,C,exact
+0x37b030,192,sceLibnetInitialize,scert/net/libnet.c,C,exact
+0x37b0f0,124,sceLibnetTerminate,scert/net/libnet.c,C,exact
+0x37b170,64,sceInetRegisterNetBuf,scert/net/libnet.c,C,exact
+0x37b1b0,64,sceInetUnregisterNetBuf,scert/net/libnet.c,C,exact
+0x37b1f0,68,sceInetCommand32,scert/net/libnet.c,C,exact
+0x37b238,136,CallForWords,scert/net/libnet.c,C,exact
+0x37b2c0,24,sceInetWaitInterface33,scert/net/libnet.c,C,exact
+0x37b2d8,24,sceInetWaitInterface34,scert/net/libnet.c,C,exact
+0x37b2f0,220,FindInterface,scert/net/libnet.c,C,exact
+0x37b3d0,32,GetAddress,scert/net/libnet.c,C,exact
+0x37b3f0,148,WaitGetAddressUp,scert/net/libnet.c,C,exact
+0x37b488,104,WaitGetAddress,scert/net/libnet.c,C,exact
+0x37b4f0,124,sceLibnetWaitInterface,scert/net/libnet.c,C,exact
+0x37b570,52,sceLibnetWaitGetAddress,scert/net/libnet.c,C,exact
+0x37b5a8,12,inetsockGetVersionText,scert/net/inetsock.c,C,exact
+0x37b5b8,340,inetsockGetVersion,scert/net/inetsock.c,C,exact
+0x37b710,284,inetsockCreate,scert/net/inetsock.c,C,exact
+0x37b830,280,inetsockOpen,scert/net/inetsock.c,C,exact
+0x37b948,152,inetsockClose,scert/net/inetsock.c,C,exact
+0x37b9e0,280,inetsockRecv,scert/net/inetsock.c,C,exact
+0x37baf8,140,inetsockRecvFrom,scert/net/inetsock.c,C,exact
+0x37bb88,100,inetsockRecvShort,scert/net/inetsock.c,C,exact
+0x37bbf0,308,inetsockSend,scert/net/inetsock.c,C,exact
+0x37bd28,148,inetsockSendTo,scert/net/inetsock.c,C,exact
+0x37bdc0,100,inetsockSendShort,scert/net/inetsock.c,C,exact
+0x37be28,44,inetsockControl,scert/net/inetsock.c,C,exact
+0x37be58,168,inetsockPoll,scert/net/inetsock.c,C,exact
+0x37bf00,152,inetsockTextToAddress,scert/net/inetsock.c,C,exact
+0x37bf98,80,inetsockAddressToText,scert/net/inetsock.c,C,exact
+0x37bfe8,80,inetsockReset,scert/net/inetsock.c,C,exact
+0x37c038,148,bufDma,scert/net/inetbuf.c,C,exact
+0x37c0d0,552,bufRecvPacket,scert/net/inetbuf.c,C,exact
+0x37c2f8,140,bufRecvShort,scert/net/inetbuf.c,C,exact
+0x37c388,528,bufSendPacket,scert/net/inetbuf.c,C,exact
+0x37c598,128,bufSendShort,scert/net/inetbuf.c,C,exact
+0x37c618,108,sockAllocBuffers,scert/net/inetbuf.c,C,exact
+0x37c688,84,sockFreeBuffers,scert/net/inetbuf.c,C,exact
+0x37c6e0,168,bufRegisterRecv,scert/net/inetbuf.c,C,exact
+0x37c788,168,bufRegisterSend,scert/net/inetbuf.c,C,exact
+0x37c830,184,bufHasData,scert/net/inetbuf.c,C,exact
+0x37c8e8,64,bufInitRing,scert/net/inetbuf.c,C,exact
+0x37c928,156,bufCountFree,scert/net/inetbuf.c,C,exact
+0x37c9c8,552,bufReserve,scert/net/inetbuf.c,C,exact
+0x37cbf0,192,bufFindPacket,scert/net/inetbuf.c,C,exact
+0x37ccb0,116,memAlloc,scert/net/mem.c,C,exact
+0x37cd28,112,memAllocClear,scert/net/mem.c,C,exact
+0x37cd98,88,memFree,scert/net/mem.c,C,exact
+0x37cdf0,144,memAllocAlignedRaw,scert/net/mem.c,C,exact
+0x37ce80,112,memAllocAligned,scert/net/mem.c,C,exact
+0x37cef0,80,memFreeAligned,scert/net/mem.c,C,exact
+0x37cf40,24,memSetCallbacks,scert/net/mem.c,C,exact
+0x37cf58,72,memAlignAddress,scert/net/mem.c,C,exact
+0x37cfa0,12,keysGetVersion,scert/crypto/keys.c,C,exact
+0x37cfac,280,keysGetDefault,scert/crypto/keys.c,C,exact
+0x37d0c8,12,netGetVersionText,scert/net/net.c,C,exact
+0x37d0d8,344,netGetVersion,scert/net/net.c,C,exact
+0x37d230,92,netInit,scert/net/net.c,C,exact
+0x37d290,72,netShutdown,scert/net/net.c,C,exact
+0x37d2d8,240,netOpen,scert/net/net.c,C,exact
+0x37d3c8,100,netClose,scert/net/net.c,C,exact
+0x37d430,164,netSend,scert/net/net.c,C,exact
+0x37d4d8,200,netSendTo,scert/net/net.c,C,exact
+0x37d5a0,164,netSendShort,scert/net/net.c,C,exact
+0x37d648,164,netRecv,scert/net/net.c,C,exact
+0x37d6f0,200,netRecvFrom,scert/net/net.c,C,exact
+0x37d7b8,200,netRecvShort,scert/net/net.c,C,exact
+0x37d880,88,netPending,scert/net/net.c,C,exact
+0x37d8d8,20,netGetLocalAddress,scert/net/net.c,C,exact
+0x37d8f0,20,netGetGateway,scert/net/net.c,C,exact
+0x37d908,20,netResolve,scert/net/net.c,C,exact
+0x37d920,108,netGetPeer,scert/net/net.c,C,exact
+0x37d990,176,netGetStats,scert/net/net.c,C,exact
+0x37da40,20,netReset,scert/net/net.c,C,exact
+0x37da58,92,netGetDevice,scert/net/net.c,C,exact
+0x37dab8,108,netAllocSocket,scert/net/net.c,C,exact
+0x37db28,44,netFreeSocket,scert/net/net.c,C,exact
+0x37db58,24,netFromHandle,scert/net/net.c,C,exact
+0x37db70,76,netGetSocket,scert/net/net.c,C,exact
+0x37dbc0,48,netIsOpen,scert/net/net.c,C,exact
+0x37dbf0,24,netDefaultType,scert/net/net.c,C,exact
+0x37dc08,132,statsStart,scert/net/stats.c,C,exact
+0x37dc90,116,statsAdd,scert/net/stats.c,C,exact
+0x37dd08,168,statsUpdate,scert/net/stats.c,C,exact
+0x37ddb0,172,rateUpdate,scert/net/stats.c,C,exact
+0x37de60,312,statsPrint,scert/net/stats.c,C,exact
+0x37df98,20,devInit,scert/net/dev.c,C,exact
+0x37dfb0,20,devShutdown,scert/net/dev.c,C,exact
+0x37dfc8,24,devOpen,scert/net/dev.c,C,exact
+0x37dfe0,20,devClose,scert/net/dev.c,C,exact
+0x37dff8,24,devSend,scert/net/dev.c,C,exact
+0x37e010,28,devSendTo,scert/net/dev.c,C,exact
+0x37e030,24,devSendShort,scert/net/dev.c,C,exact
+0x37e048,24,devRecv,scert/net/dev.c,C,exact
+0x37e060,24,devRecvFrom,scert/net/dev.c,C,exact
+0x37e078,20,devRecvShort,scert/net/dev.c,C,exact
+0x37e090,20,devPending,scert/net/dev.c,C,exact
+0x37e0a8,20,devGetLocalAddress,scert/net/dev.c,C,exact
+0x37e0c0,20,devGetGateway,scert/net/dev.c,C,exact
+0x37e0d8,20,devResolve,scert/net/dev.c,C,exact
+0x37e0f0,20,devGetPeer,scert/net/dev.c,C,exact
+0x37e108,20,devReset,scert/net/dev.c,C,exact
+0x37e120,196,inetInit,scert/net/dev.c,C,exact
+0x37e1e8,128,inetShutdown,scert/net/dev.c,C,exact
+0x37e268,692,inetOpen,scert/net/dev.c,C,exact
+0x37e520,80,inetClose,scert/net/dev.c,C,exact
+0x37e570,148,inetSend,scert/net/dev.c,C,exact
+0x37e608,240,inetSendTo,scert/net/dev.c,C,exact
+0x37e6f8,192,inetSendShort,scert/net/dev.c,C,exact
+0x37e7b8,172,inetRecv,scert/net/dev.c,C,exact
+0x37e868,264,inetRecvFrom,scert/net/dev.c,C,exact
+0x37e970,208,inetRecvShort,scert/net/dev.c,C,exact
+0x37ea40,148,inetPending,scert/net/dev.c,C,exact
+0x37ead8,68,inetGetLocalAddress,scert/net/dev.c,C,exact
+0x37eb20,68,inetGetGateway,scert/net/dev.c,C,exact
+0x37eb68,172,inetResolve,scert/net/dev.c,C,exact
+0x37ec18,176,inetGetPeer,scert/net/dev.c,C,exact
+0x37ecc8,56,inetReset,scert/net/dev.c,C,exact
+0x37ed00,348,inetWaitInterface,scert/net/dev.c,C,exact
+0x37ee60,124,inetReadLocalAddress,scert/net/dev.c,C,exact
+0x37eee0,152,inetReadGateway,scert/net/dev.c,C,exact
+0x37ef78,20,timeGetMs,scert/net/time.c,C,exact
+0x37ef90,72,timeNowMs,scert/net/time.c,C,exact
+0x37efd8,72,timeNowSec,scert/net/time.c,C,exact
+0x37f020,20,timeStart,scert/net/time.c,C,exact
+0x37f038,20,timeNow,scert/net/time.c,C,exact
+0x37f050,20,timeElapsed,scert/net/time.c,C,exact
+0x37f068,76,timeElapsedSec,scert/net/time.c,C,exact
+0x37f0b8,76,timeElapsedMs,scert/net/time.c,C,exact
+0x37f108,76,timeElapsedUs,scert/net/time.c,C,exact
+0x37f158,92,timeDelay,scert/net/time.c,C,exact
+0x37f1b8,80,timeSetBase,scert/net/time.c,C,exact
+0x37f208,212,timeDiff,scert/net/time.c,C,exact
+0x37f2e0,76,timeToSec,scert/net/time.c,C,exact
+0x37f330,108,timeToMs,scert/net/time.c,C,exact
+0x37f3a0,68,timeToUs,scert/net/time.c,C,exact
+0x37f3e8,88,timeSinceBase,scert/net/time.c,C,exact
+0x37f440,92,timeSince,scert/net/time.c,C,exact
+0x37f4a0,20,timeSleep,scert/net/time.c,C,exact
+0x37f4b8,20,timeGetText,scert/net/time.c,C,exact
+0x37f4d0,76,timeText,scert/net/time.c,C,exact
+0x37f520,88,timeRead,scert/net/time.c,C,exact
+0x37f578,268,timeSleepTicks,scert/net/time.c,C,exact
+0x37f688,592,timeFormat,scert/net/time.c,C,exact
+0x37f8d8,20,timeSecondsSince,scert/net/time.c,C,exact
+0x37f8f0,20,timeMillisecondsSince,scert/net/time.c,C,exact
+0x37f908,16,tickCount,scert/net/time.c,C with named operations,exact
+0x37f918,92,tickInit,scert/net/time.c,C,exact
+0x37f978,272,tickUpdate,scert/net/time.c,C,exact
+0x37fa88,24,timeWakeup,scert/net/time.c,C,exact
+0x37faa0,188,lintSet,scert/crypto/largeint.c,C,exact
+0x37fb5c,16,lintIsEven,scert/crypto/largeint.c,C,exact
+0x37fb6c,56,lintIsZero,scert/crypto/largeint.c,C,exact
+0x37fba4,72,lintIsOne,scert/crypto/largeint.c,C,exact
+0x37fbec,64,lintIsEqual,scert/crypto/largeint.c,C,exact
+0x37fc2c,36,lintGetBit,scert/crypto/largeint.c,C,exact
+0x37fc50,36,lintSetBit,scert/crypto/largeint.c,C,exact
+0x37fc74,40,lintClearBit,scert/crypto/largeint.c,C,exact
+0x37fc9c,88,lintAddWord,scert/crypto/largeint.c,C,exact
+0x37fcf4,140,lintSubWord,scert/crypto/largeint.c,C,exact
+0x37fd80,380,lintAdd,scert/crypto/largeint.c,C,exact
+0x37fefc,380,lintSub,scert/crypto/largeint.c,C,exact
+0x380078,380,lintMod,scert/crypto/largeint.c,C,exact
+0x3801f4,764,lintDiv,scert/crypto/largeint.c,C,exact
+0x3804f0,592,lintDivMod,scert/crypto/largeint.c,C,exact
+0x380740,788,lintGcd,scert/crypto/largeint.c,C,exact
+0x380a54,648,lintPowModSlow,scert/crypto/largeint.c,C,exact
+0x380cdc,504,lintTestMillerRabin,scert/crypto/largeint.c,C,exact
+0x380ed4,336,lintTestNonResidue,scert/crypto/largeint.c,C,exact
+0x381024,224,lintRandom,scert/crypto/largeint.c,C,exact
+0x381104,660,lintRandomPrime,scert/crypto/largeint.c,C,exact
+0x381398,80,lintTruncate,scert/crypto/largeint.c,C,exact
+0x3813e8,1844,lintPowMod,scert/crypto/largeint.c,C,exact
+0x381b20,144,lintGetBits,scert/crypto/largeint_asm.c,instruction by instruction,exact
+0x381bb0,116,lintGreater,scert/crypto/largeint_asm.c,C with named operations,exact
+0x381c24,116,lintLess,scert/crypto/largeint_asm.c,C with named operations,exact
+0x381c98,128,lintLessEqual,scert/crypto/largeint_asm.c,C with named operations,exact
+0x381d18,128,lintGreaterEqual,scert/crypto/largeint_asm.c,C with named operations,exact
+0x381d98,312,lintShiftRight,scert/crypto/largeint_asm.c,instruction by instruction,exact
+0x381ed0,332,lintShiftLeft,scert/crypto/largeint_asm.c,instruction by instruction,exact
+0x38201c,132,lintAddTo,scert/crypto/largeint_asm.c,instruction by instruction,exact
+0x3820a0,156,lintAddToBits,scert/crypto/largeint_asm.c,instruction by instruction,exact
+0x38213c,132,lintSubFrom,scert/crypto/largeint_asm.c,instruction by instruction,exact
+0x3821c0,156,lintSubFromBits,scert/crypto/largeint_asm.c,instruction by instruction,exact
+0x38225c,1068,lintModBy,scert/crypto/largeint_asm.c,instruction by instruction,exact
+0x382688,456,lintMul,scert/crypto/largeint_asm.c,instruction by instruction,exact
+0x382850,476,lintMulMod,scert/crypto/largeint_asm.c,instruction by instruction,exact
+0x382a30,448,primeFromTable,scert/crypto/prime.c,C,exact
+0x382bf0,144,cipherSetKey,scert/crypto/rc4.c,C,exact
+0x382c80,232,cipherSetKeyAndSeed,scert/crypto/rc4.c,C,exact
+0x382d68,168,cipherEncrypt,scert/crypto/rc4.c,C,exact
+0x382e10,168,cipherDecrypt,scert/crypto/rc4.c,C,exact
+0x382eb8,1100,rsaMakeKeys,scert/crypto/rsa.c,C,exact
+0x383304,1088,rsaMakeKeysFromTable,scert/crypto/rsa.c,C,exact
+0x383744,44,rsaEncrypt,scert/crypto/rsa.c,C,exact
+0x383770,664,rsaApply,scert/crypto/rsa.c,C,exact
+0x383a08,52,rsaEncryptBlocks,scert/crypto/rsa.c,C,exact
+0x383a3c,148,rsaApplyBlocks,scert/crypto/rsa.c,C,exact
+0x383ad0,156,ringInit,scert/net/ring.c,C,exact
+0x383b70,80,ringFree,scert/net/ring.c,C,exact
+0x383bc0,32,ringReset,scert/net/ring.c,C,exact
+0x383be0,164,ringSkip,scert/net/ring.c,C,exact
+0x383c88,164,ringAdvance,scert/net/ring.c,C,exact
+0x383d30,272,ringPut,scert/net/ring.c,C,exact
+0x383e40,224,ringPeek,scert/net/ring.c,C,exact
+0x383f20,76,ringAlign,scert/net/ring.c,C,exact
+0x383f70,208,ringAlignWith,scert/net/ring.c,C,exact
+0x384040,36,ringGetUsed,scert/net/ring.c,C,exact
+0x384068,84,ringGetUsedRun,scert/net/ring.c,C,exact
+0x3840c0,48,ringGetFree,scert/net/ring.c,C,exact
+0x3840f0,80,ringGetFreeRun,scert/net/ring.c,C,exact
+0x384140,112,ringGetReadPointer,scert/net/ring.c,C,exact
+0x3841b0,112,ringGetWritePointer,scert/net/ring.c,C,exact
+0x384220,76,ringIsWrapped,scert/net/ring.c,C,exact
+0x384270,64,keyIsZero,scert/crypto/crypt.c,C,exact
+0x3842b0,64,sessionKeyIsZero,scert/crypto/crypt.c,C,exact
+0x3842f0,72,cryptFind,scert/crypto/crypt.c,C,exact
+0x384338,100,peerNew,scert/crypto/crypt.c,C,exact
+0x38439c,128,peerFree,scert/crypto/crypt.c,C,exact
+0x38441c,56,peerAppend,scert/crypto/crypt.c,C,exact
+0x384454,52,peerFind,scert/crypto/crypt.c,C,exact
+0x384488,72,peerUnlink,scert/crypto/crypt.c,C,exact
+0x3844d0,60,cryptSeed,scert/crypto/crypt.c,C,exact
+0x38450c,108,cryptHash,scert/crypto/crypt.c,C,exact
+0x384578,12,cryptGetVersion,scert/crypto/crypt.c,C,exact
+0x384584,444,cryptSetDefaultKeys,scert/crypto/crypt.c,C,exact
+0x384740,312,cryptAdd,scert/crypto/crypt.c,C,exact
+0x384878,44,cryptSetSelf,scert/crypto/crypt.c,C,exact
+0x3848a4,340,cryptSetPeerKey,scert/crypto/crypt.c,C,exact
+0x3849f8,252,cryptGetPeerKey,scert/crypto/crypt.c,C,exact
+0x384af4,448,cryptSetKeys,scert/crypto/crypt.c,C,exact
+0x384cb4,408,cryptGetDefaultKey,scert/crypto/crypt.c,C,exact
+0x384e4c,356,cryptSetSessionKey,scert/crypto/crypt.c,C,exact
+0x384fb0,228,cryptGetSessionKey,scert/crypto/crypt.c,C,exact
+0x385094,376,cryptSetPeerSessionKey,scert/crypto/crypt.c,C,exact
+0x38520c,632,cryptCopyPeer,scert/crypto/crypt.c,C,exact
+0x385484,224,cryptSignSession,scert/crypto/crypt.c,C,exact
+0x385564,244,cryptVerifySession,scert/crypto/crypt.c,C,exact
+0x385658,92,cryptRemovePeer,scert/crypto/crypt.c,C,exact
+0x3856b4,304,cryptRemove,scert/crypto/crypt.c,C,exact
+0x3857e4,188,cryptRemoveAll,scert/crypto/crypt.c,C,exact
+0x3858a0,60,cryptMakeKeys,scert/crypto/crypt.c,C,exact
+0x3858dc,60,cryptMakeKeysFromTable,scert/crypto/crypt.c,C,exact
+0x385918,84,cryptMakeSessionKey,scert/crypto/crypt.c,C,exact
+0x38596c,516,cryptEncrypt,scert/crypto/crypt.c,C,exact
+0x385b70,432,cryptEncryptFor,scert/crypto/crypt.c,C,exact
+0x385d20,576,cryptDecrypt,scert/crypto/crypt.c,C,exact
+0x385f60,556,cryptDecryptFor,scert/crypto/crypt.c,C,exact
+0x386190,84,dmeGetCryptMode,scert/rt/rt_net.c,C,exact
+0x3861e8,12,dmeGetVersionText,scert/rt/rt_net.c,C,exact
+0x3861f8,344,dmeGetVersion,scert/rt/rt_net.c,C,exact
+0x386350,152,addressParse,scert/rt/rt_net.c,C,exact
+0x3863e8,204,dmeInit,scert/rt/rt_net.c,C,exact
+0x3864b8,176,dmeShutdown,scert/rt/rt_net.c,C,exact
+0x386568,120,RtStopTries,scert/rt/rt_net.c,C,exact
+0x3865e0,140,RtStartDirect,scert/rt/rt_net.c,C,exact
+0x386670,140,RtSetTryCallback,scert/rt/rt_net.c,C,exact
+0x386700,160,RtConnect,scert/rt/rt_net.c,C,exact
+0x3867a0,140,RtDisconnect,scert/rt/rt_net.c,C,exact
+0x386830,120,RtDisconnectAll,scert/rt/rt_net.c,C,exact
+0x3868a8,160,RtUpdateConnection,scert/rt/rt_net.c,C,exact
+0x386948,140,RtUpdateDirect,scert/rt/rt_net.c,C,exact
+0x3869d8,120,RtUpdateTries,scert/rt/rt_net.c,C,exact
+0x386a50,140,RtFlush,scert/rt/rt_net.c,C,exact
+0x386ae0,204,RtSendMessage,scert/rt/rt_net.c,C,exact
+0x386bb0,236,RtUnsupported,scert/rt/rt_net.c,C,exact
+0x386ca0,204,RtSendTo,scert/rt/rt_net.c,C,exact
+0x386d70,172,RtTryAddress,scert/rt/rt_net.c,C,exact
+0x386e20,204,RtGetUsage,scert/rt/rt_net.c,C,exact
+0x386ef0,192,RtGetDirectUsage,scert/rt/rt_net.c,C,exact
+0x386fb0,140,RtGetLocalIp,scert/rt/rt_net.c,C,exact
+0x387040,140,RtGetGatewayIp,scert/rt/rt_net.c,C,exact
+0x3870d0,160,RtResolve,scert/rt/rt_net.c,C,exact
+0x387170,160,RtGetServerIp,scert/rt/rt_net.c,C,exact
+0x387210,160,RtSetReady,scert/rt/rt_net.c,C,exact
+0x3872b0,160,RtGetStats,scert/rt/rt_net.c,C,exact
+0x387350,160,RtSetFlushInterval,scert/rt/rt_net.c,C,exact
+0x3873f0,160,RtSetMode,scert/rt/rt_net.c,C,exact
+0x387490,140,RtSetDirectInterval,scert/rt/rt_net.c,C,exact
+0x387520,140,RtInitConnectParams,scert/rt/rt_net.c,C,exact
+0x3875b0,140,RtInitDirectParams,scert/rt/rt_net.c,C,exact
+0x387640,140,RtInitTryParams,scert/rt/rt_net.c,C,exact
+0x3876d0,120,RtResetStats,scert/rt/rt_net.c,C,exact
+0x387748,160,RtForgetAddress,scert/rt/rt_net.c,C,exact
+0x3877e8,172,RtRequestNat,scert/rt/rt_net.c,C,exact
+0x387898,160,RtResolveNat,scert/rt/rt_net.c,C,exact
+0x387938,120,RtCancelNat,scert/rt/rt_net.c,C,exact
+0x3879b0,160,RtGetSocketAddress,scert/rt/rt_net.c,C,exact
+0x387a50,140,RtResetDirect,scert/rt/rt_net.c,C,exact
+0x387ae0,416,dmeFinish,scert/rt/rt_net.c,C,exact
+0x387c80,68,dmeCloseBroadcast,scert/rt/rt_net.c,C,exact
+0x387cc8,452,dmeOpenSession,scert/rt/rt_net.c,C,exact
+0x387e90,156,dmeOpenBroadcast,scert/rt/rt_net.c,C,exact
+0x387f30,1220,dmeConnect,scert/rt/rt_net.c,C,exact
+0x3883f8,352,NetDisconnect,scert/rt/rt_net.c,C,exact
+0x388558,156,NetDisconnectAll,scert/rt/rt_net.c,C,exact
+0x3885f8,32,NetUpdateConnection,scert/rt/rt_net.c,C,exact
+0x388618,248,NetUpdate,scert/rt/rt_net.c,C,exact
+0x388710,256,NetSend,scert/rt/rt_net.c,C,exact
+0x388810,8,NetUnsupported,scert/rt/rt_net.c,C,exact
+0x388818,248,NetSessionSend,scert/rt/rt_net.c,C,exact
+0x388910,172,NetBroadcastSend,scert/rt/rt_net.c,C,exact
+0x3889c0,476,NetGetUsage,scert/rt/rt_net.c,C,exact
+0x388ba0,228,NetSessionUsage,scert/rt/rt_net.c,C,exact
+0x388c88,68,NetGetHost,scert/rt/rt_net.c,C,exact
+0x388cd0,68,NetGetAddress,scert/rt/rt_net.c,C,exact
+0x388d18,80,NetResolve,scert/rt/rt_net.c,C,exact
+0x388d68,116,NetGetExternalAddress,scert/rt/rt_net.c,C,exact
+0x388de0,164,NetSetReceive,scert/rt/rt_net.c,C,exact
+0x388e88,208,NetGetStats,scert/rt/rt_net.c,C,exact
+0x388f58,136,NetSetFlushInterval,scert/rt/rt_net.c,C,exact
+0x388fe0,140,NetSendMode,scert/rt/rt_net.c,C,exact
+0x389070,60,NetSessionSetEvent,scert/rt/rt_net.c,C,exact
+0x3890b0,116,NetConnectDefaults,scert/rt/rt_net.c,C,exact
+0x389128,100,NetSessionDefaults,scert/rt/rt_net.c,C,exact
+0x389190,24,NetBroadcastDefaults,scert/rt/rt_net.c,C,exact
+0x3891a8,56,NetResetStats,scert/rt/rt_net.c,C,exact
+0x3891e0,152,NetSessionConnect,scert/rt/rt_net.c,C,exact
+0x389278,120,NetSessionLookup,scert/rt/rt_net.c,C,exact
+0x3892f0,72,OnLookup,scert/rt/rt_net.c,C,exact
+0x389338,100,NetSessionResolve,scert/rt/rt_net.c,C,exact
+0x3893a0,80,NetSessionCancel,scert/rt/rt_net.c,C,exact
+0x3893f0,92,NetGetSocketAddress,scert/rt/rt_net.c,C,exact
+0x389450,48,NetSessionReset,scert/rt/rt_net.c,C,exact
+0x389480,44,NetSessionState,scert/rt/rt_net.c,C,exact
+0x3894b0,124,NetSessionClose,scert/rt/rt_net.c,C,exact
+0x389530,204,NetPumpConnection,scert/rt/rt_net.c,C,exact
+0x389600,336,ConnUpdate,scert/rt/rt_net.c,C,exact
+0x389750,668,ConnReceive,scert/rt/rt_net.c,C,exact
+0x3899f0,212,ConnDispatch,scert/rt/rt_net.c,C,exact
+0x389ac8,236,SessionUpdate,scert/rt/rt_net.c,C,exact
+0x389bb8,212,BroadcastUpdate,scert/rt/rt_net.c,C,exact
+0x389c90,836,ConnAlloc,scert/rt/rt_net.c,C,exact
+0x389fd8,372,ConnFree,scert/rt/rt_net.c,C,exact
+0x38a150,160,ConnIsValid,scert/rt/rt_net.c,C,exact
+0x38a1f0,76,NetIsValid,scert/rt/rt_net.c,C,exact
+0x38a240,80,NetFind,scert/rt/rt_net.c,C,exact
+0x38a290,80,NetGet,scert/rt/rt_net.c,C,exact
+0x38a2e0,40,StreamIsValid,scert/rt/rt_net.c,C,exact
+0x38a308,128,StreamSendKey,scert/rt/rt_net.c,C,exact
+0x38a388,304,StreamSendConnect,scert/rt/rt_net.c,C,exact
+0x38a4b8,476,BuildConnect,scert/rt/rt_net.c,C,exact
+0x38a698,32,ConnectSize,scert/rt/rt_net.c,C,exact
+0x38a6b8,28,ClockSize,scert/rt/rt_net.c,C,exact
+0x38a6d8,132,StreamBye,scert/rt/rt_net.c,C,exact
+0x38a760,196,StreamSendPeer,scert/rt/rt_net.c,C,exact
+0x38a828,480,StreamSendClock,scert/rt/rt_net.c,C,exact
+0x38aa08,456,StreamSend,scert/rt/rt_net.c,C,exact
+0x38abd0,232,StreamReserve,scert/rt/rt_net.c,C,exact
+0x38acb8,460,StreamParse,scert/rt/rt_net.c,C,exact
+0x38ae88,816,ConnHandle,scert/rt/rt_net.c,C,exact
+0x38b1b8,824,OnConnectReply,scert/rt/rt_net.c,C,exact
+0x38b4f0,552,OnSecondReply,scert/rt/rt_net.c,C,exact
+0x38b718,268,OnReady,scert/rt/rt_net.c,C,exact
+0x38b828,484,OnPeer,scert/rt/rt_net.c,C,exact
+0x38ba10,256,OnData,scert/rt/rt_net.c,C,exact
+0x38bb10,224,OnMode,scert/rt/rt_net.c,C,exact
+0x38bbf0,104,ConnSendKey,scert/rt/rt_net.c,C,exact
+0x38bc58,232,NetOnKey,scert/rt/rt_net.c,C,exact
+0x38bd40,284,OnSecondStream,scert/rt/rt_net.c,C,exact
+0x38be60,144,WriteHeader,scert/rt/rt_net.c,C,exact
+0x38bef0,144,ReadHeader,scert/rt/rt_net.c,C,exact
+0x38bf80,236,StreamFlush,scert/rt/rt_net.c,C,exact
+0x38c070,396,StreamTransmit,scert/rt/rt_net.c,C,exact
+0x38c200,536,StreamReceive,scert/rt/rt_net.c,C,exact
+0x38c418,172,CheckMessageType,scert/rt/rt_net.c,C,exact
+0x38c4c8,36,ConnSetState,scert/rt/rt_net.c,C,exact
+0x38c4f0,104,StateIsOpen,scert/rt/rt_net.c,C,exact
+0x38c558,12,InetError,scert/rt/rt_net.c,C,exact
+0x38c568,180,ReasonOf,scert/rt/rt_net.c,C,exact
+0x38c620,140,ModeOf,scert/rt/rt_net.c,C,exact
+0x38c6b0,140,ScratchReserve,scert/rt/rt_net.c,C,exact
+0x38c740,32,NetGetSession,scert/rt/rt_net.c,C,exact
+0x38c760,616,StreamSendBatch,scert/rt/rt_net.c,C,exact
+0x38c9c8,240,PacketFit,scert/rt/rt_net.c,C,exact
+0x38cab8,264,StreamWrite,scert/rt/rt_net.c,C,exact
+0x38cbc0,68,CryptKeyOf,scert/rt/rt_net.c,C,exact
+0x38cc08,84,CryptTypeOf,scert/rt/rt_net.c,C,exact
+0x38cc60,96,CheckVersion,scert/rt/rt_net.c,C,exact
+0x38ccc0,92,VersionOf,scert/rt/rt_net.c,C,exact
+0x38cd20,44,VersionWaits,scert/rt/rt_net.c,C,exact
+0x38cd50,32,PackChar,scert/rt/pack.c,C,exact
+0x38cd70,36,UnpackChar,scert/rt/pack.c,C,exact
+0x38cd98,28,PackByte,scert/rt/pack.c,C,exact
+0x38cdb8,36,UnpackByte,scert/rt/pack.c,C,exact
+0x38cde0,40,PackSignedShort,scert/rt/pack.c,C,exact
+0x38ce08,56,UnpackSignedShort,scert/rt/pack.c,C,exact
+0x38ce40,36,PackShort,scert/rt/pack.c,C,exact
+0x38ce68,56,UnpackShort,scert/rt/pack.c,C,exact
+0x38cea0,56,PackSignedInt,scert/rt/pack.c,C,exact
+0x38ced8,96,UnpackSignedInt,scert/rt/pack.c,C,exact
+0x38cf38,56,PackInt,scert/rt/pack.c,C,exact
+0x38cf70,96,UnpackInt,scert/rt/pack.c,C,exact
+0x38cfd0,72,RandomSeed,scert/rt/mt19937.c,C,exact
+0x38d018,100,RandomSeedWords,scert/rt/mt19937.c,C,exact
+0x38d07c,380,RandomReload,scert/rt/mt19937.c,C,exact
+0x38d1f8,136,RandomNext,scert/rt/mt19937.c,C,exact
+0x38d280,152,RandomText,scert/rt/rand_lock.c,C,exact
+0x38d318,32,RandomStart,scert/rt/rand_lock.c,C,exact
+0x38d338,152,RandomSeedLong,scert/rt/rand_lock.c,C,exact
+0x38d3d0,76,LockCreate,scert/rt/rand_lock.c,C,exact
+0x38d41c,80,LockDestroy,scert/rt/rand_lock.c,C,exact
+0x38d46c,168,LockEnter,scert/rt/rand_lock.c,C,exact
+0x38d514,204,LockTryEnter,scert/rt/rand_lock.c,C,exact
+0x38d5e0,168,LockLeave,scert/rt/rand_lock.c,C,exact
+0x38d688,28,CriticalEnter,scert/rt/rand_lock.c,C,exact
+0x38d6a4,28,CriticalLeave,scert/rt/rand_lock.c,C,exact
+0x38d6c0,88,LockSemaCreate,scert/rt/rand_lock.c,C,exact
+0x38d718,44,LockSemaDelete,scert/rt/rand_lock.c,C,exact
+0x38d744,44,LockSemaWait,scert/rt/rand_lock.c,C,exact
+0x38d770,100,LockSemaPoll,scert/rt/rand_lock.c,C,exact
+0x38d7d4,44,LockSemaSignal,scert/rt/rand_lock.c,C,exact
+0x38d800,56,ThreadSelf,scert/rt/rand_lock.c,C,exact
+0x38d838,40,IntrDisable,scert/rt/rand_lock.c,C,exact
+0x38d860,40,IntrEnable,scert/rt/rand_lock.c,C,exact
+0x38d888,64,ProbeInit,scert/rt/rt_udp.c,C,exact
+0x38d8c8,224,ProbeAnswer,scert/rt/rt_udp.c,C,exact
+0x38d9a8,364,ProbeUpdate,scert/rt/rt_udp.c,C,exact
+0x38db18,328,SocketDrain,scert/rt/rt_udp.c,C,exact
+0x38dc60,348,CommDiscard,scert/rt/rt_udp.c,C,exact
+0x38ddc0,388,CommRead,scert/rt/rt_udp.c,C,exact
+0x38df48,36,QueueRoom,scert/rt/rt_udp.c,C,exact
+0x38df70,700,QueueAdd,scert/rt/rt_udp.c,C,exact
+0x38e230,140,QueueRemove,scert/rt/rt_udp.c,C,exact
+0x38e2c0,320,QueueFlush,scert/rt/rt_udp.c,C,exact
+0x38e400,156,QueueSend,scert/rt/rt_udp.c,C,exact
+0x38e4a0,120,PacketAdd,scert/rt/rt_udp.c,C,exact
+0x38e518,76,PacketSend,scert/rt/rt_udp.c,C,exact
+0x38e568,36,SeqNext,scert/rt/rt_udp.c,C,exact
+0x38e590,44,SeqIsAfter,scert/rt/rt_udp.c,C,exact
+0x38e5c0,196,IpParse,scert/rt/rt_udp.c,C,exact
+0x38e688,68,IpFormat,scert/rt/rt_udp.c,C,exact
+0x38e6d0,348,CommVersion,scert/rt/rt_udp.c,C,exact
+0x38e830,44,CommInit,scert/rt/rt_udp.c,C,exact
+0x38e860,32,CommShutdown,scert/rt/rt_udp.c,C,exact
+0x38e880,612,CommOpen,scert/rt/rt_udp.c,C,exact
+0x38eae8,36,CommSetInterval,scert/rt/rt_udp.c,C,exact
+0x38eb10,420,CommClose,scert/rt/rt_udp.c,C,exact
+0x38ecb8,136,ReceiveStoreRemove,scert/rt/rt_udp.c,C,exact
+0x38ed40,20,SendStoreRoom,scert/rt/rt_udp.c,C,exact
+0x38ed58,156,SendStoreRemove,scert/rt/rt_udp.c,C,exact
+0x38edf8,132,SendStoreAdd,scert/rt/rt_udp.c,C,exact
+0x38ee80,128,ReceiveStoreAdd,scert/rt/rt_udp.c,C,exact
+0x38ef00,120,WindowFind,scert/rt/rt_udp.c,C,exact
+0x38ef78,56,WindowAt,scert/rt/rt_udp.c,C,exact
+0x38efb0,244,WindowNew,scert/rt/rt_udp.c,C,exact
+0x38f0a8,128,WindowGet,scert/rt/rt_udp.c,C,exact
+0x38f128,124,SequenceFind,scert/rt/rt_udp.c,C,exact
+0x38f1a8,136,SequenceForget,scert/rt/rt_udp.c,C,exact
+0x38f230,96,SequencesClear,scert/rt/rt_udp.c,C,exact
+0x38f290,52,SequenceAt,scert/rt/rt_udp.c,C,exact
+0x38f2c8,252,SequenceNew,scert/rt/rt_udp.c,C,exact
+0x38f3c8,128,SequenceGet,scert/rt/rt_udp.c,C,exact
+0x38f448,240,WindowFreeReceived,scert/rt/rt_udp.c,C,exact
+0x38f538,224,WindowFreeSent,scert/rt/rt_udp.c,C,exact
+0x38f618,224,WindowRemove,scert/rt/rt_udp.c,C,exact
+0x38f6f8,92,WindowLowest,scert/rt/rt_udp.c,C,exact
+0x38f758,104,WindowOldest,scert/rt/rt_udp.c,C,exact
+0x38f7c0,284,WindowAdd,scert/rt/rt_udp.c,C,exact
+0x38f8e0,244,WindowsOldest,scert/rt/rt_udp.c,C,exact
+0x38f9d8,160,WindowDeleteReceived,scert/rt/rt_udp.c,C,exact
+0x38fa78,136,WindowDeleteSent,scert/rt/rt_udp.c,C,exact
+0x38fb00,420,WindowsReport,scert/rt/rt_udp.c,C,exact
+0x38fca8,208,PeerFind,scert/rt/rt_udp.c,C,exact
+0x38fd78,124,PeerForget,scert/rt/rt_udp.c,C,exact
+0x38fdf8,220,PeerAdd,scert/rt/rt_udp.c,C,exact
+0x38fed8,120,PeerSeen,scert/rt/rt_udp.c,C,exact
+0x38ff50,232,PeersCheck,scert/rt/rt_udp.c,C,exact
+0x390038,164,CommUpdate,scert/rt/rt_udp.c,C,exact
+0x3900e0,280,CommForget,scert/rt/rt_udp.c,C,exact
+0x3901f8,428,SendReliable,scert/rt/rt_udp.c,C,exact
+0x3903a8,308,SendSequenced,scert/rt/rt_udp.c,C,exact
+0x3904e0,224,SendPlain,scert/rt/rt_udp.c,C,exact
+0x3905c0,396,CommSend,scert/rt/rt_udp.c,C,exact
+0x390750,288,PeerDeliver,scert/rt/rt_udp.c,C,exact
+0x390870,260,PeersDeliver,scert/rt/rt_udp.c,C,exact
+0x390978,280,ReadPlain,scert/rt/rt_udp.c,C,exact
+0x390a90,440,ReadNumbered,scert/rt/rt_udp.c,C,exact
+0x390c48,644,ReadReliable,scert/rt/rt_udp.c,C,exact
+0x390ed0,276,KeepEarly,scert/rt/rt_udp.c,C,exact
+0x390fe8,208,ReadSequenced,scert/rt/rt_udp.c,C,exact
+0x3910b8,420,ReadReceived,scert/rt/rt_udp.c,C,exact
+0x391260,784,ReadHeld,scert/rt/rt_udp.c,C,exact
+0x391570,452,ReadRequest,scert/rt/rt_udp.c,C,exact
+0x391738,704,CommReceive,scert/rt/rt_udp.c,C,exact
+0x3919f8,240,CommLookup,scert/rt/rt_udp.c,C,exact
+0x391ae8,104,CommLookupResult,scert/rt/rt_udp.c,C,exact
+0x391b50,36,CommLookupStop,scert/rt/rt_udp.c,C,exact
+0x391b78,312,CommStats,scert/rt/rt_udp.c,C,exact
+0x391cb0,160,StatsReset,scert/rt/rt_udp.c,C,exact
+0x391d50,208,StatsAdd,scert/rt/rt_udp.c,C,exact
+0x391e20,272,StatsUpdate,scert/rt/rt_udp.c,C,exact
+0x391f30,172,MeterUpdate,scert/rt/rt_udp.c,C,exact
+0x391fe0,124,CommSendUsage,scert/rt/rt_udp.c,C,exact
+0x392060,124,CommReceiveUsage,scert/rt/rt_udp.c,C,exact
+0x3920e0,44,CommAddress,scert/rt/rt_udp.c,C,exact
+0x392110,84,ShaInit,scert/crypto/sha.c,C,exact
+0x392164,516,ShaUpdate,scert/crypto/sha.c,C,exact
+0x392368,448,ShaFinal,scert/crypto/sha.c,C,exact
+0x392528,84,ShaTestEndian,scert/crypto/sha.c,C,exact
+0x392580,10428,ShaTransform,scert/crypto/sha.c,C,exact
+0x394e3c,204,ShaSwapWords,scert/crypto/sha.c,C,exact
+0x394f08,272,ShaToBytes,scert/crypto/sha.c,C,exact
+0x395018,68,InitRanges,scert/dme/dme_ranges.c,C,exact
+0x395060,100,FindRange,scert/dme/dme_ranges.c,C,exact
+0x3950c8,220,GetClientObjects,scert/dme/dme_ranges.c,C,exact
+0x3951a8,172,CreateRange,scert/dme/dme_ranges.c,C,exact
+0x395258,104,DeleteRange,scert/dme/dme_ranges.c,C,exact
+0x3952c0,100,DeleteRanges,scert/dme/dme_ranges.c,C,exact
+0x395328,76,DeleteAllRanges,scert/dme/dme_ranges.c,C,exact
+0x395378,48,FreeRangeTable,scert/dme/dme_ranges.c,C,exact
+0x3953a8,220,MarkRange,scert/dme/dme_ranges.c,C,exact
+0x395488,312,SendRange,scert/dme/dme_ranges.c,C,exact
+0x3955c0,152,StartRange,scert/dme/dme_ranges.c,C,exact
+0x395658,240,ReceiveRange,scert/dme/dme_ranges.c,C,exact
+0x395748,196,SetNextObject,scert/dme/dme_ranges.c,C,exact
+0x395810,760,FreeRange,scert/dme/dme_ranges.c,C,exact
+0x395b08,312,ChooseMaster,scert/dme/dme_ranges.c,C,exact
+0x395c40,388,SendState,scert/dme/dme_ranges.c,C,exact
+0x395dc8,244,CountObjects,scert/dme/dme_ranges.c,C,exact
+0x395ec0,356,NatResult,scert/dme/dme_main.c,C,exact
+0x396028,32,GetConnectionHandle,scert/dme/dme_main.c,C,exact
+0x396048,16,HandleToConnection,scert/dme/dme_main.c,C,exact
+0x396058,24,SetBufferSizes,scert/dme/dme_main.c,C,exact
+0x396070,1060,FindSender,scert/dme/dme_main.c,C,exact
+0x396498,216,GetMedianTime,scert/dme/dme_main.c,C,exact
+0x396570,284,GetShortTime,scert/dme/dme_main.c,C,exact
+0x396690,244,GetUsage,scert/dme/dme_main.c,C,exact
+0x396788,196,SetSendMode,scert/dme/dme_main.c,C,exact
+0x396850,136,GetRates,scert/dme/dme_main.c,C,exact
+0x3968d8,200,SendStatus,scert/dme/dme_main.c,C,exact
+0x3969a0,116,GetMyIndex,scert/dme/dme_main.c,C,exact
+0x396a18,132,GetCurrentMaster,scert/dme/dme_main.c,C,exact
+0x396aa0,16,SetOnNewMaster,scert/dme/dme_main.c,C,exact
+0x396ab0,88,GetContext,scert/dme/dme_main.c,C,exact
+0x396b08,12,SetTime,scert/dme/dme_main.c,C,exact
+0x396b18,64,RtMalloc,scert/dme/dme_main.c,C,exact
+0x396b58,68,RtFree,scert/dme/dme_main.c,C,exact
+0x396ba0,40,StartRandom,scert/dme/dme_main.c,C,exact
+0x396bc8,192,StringToIp,scert/dme/dme_main.c,C,exact
+0x396c88,72,IpToString,scert/dme/dme_main.c,C,exact
+0x396cd0,96,GetOutsideIp,scert/dme/dme_main.c,C,exact
+0x396d30,292,GetIpOfClient,scert/dme/dme_main.c,C,exact
+0x396e58,784,ClientJoined,scert/dme/dme_main.c,C,exact
+0x397168,156,ResetClient,scert/dme/dme_main.c,C,exact
+0x397208,44,GetSenderIp,scert/dme/dme_main.c,C,exact
+0x397238,52,GetMsgInfo,scert/dme/dme_main.c,C,exact
+0x397270,68,GetObject,scert/dme/dme_main.c,C,exact
+0x3972b8,68,FindPoolItem,scert/dme/dme_main.c,C,exact
+0x397300,204,GetPoolItem,scert/dme/dme_main.c,C,exact
+0x3973d0,64,GetRtTime,scert/dme/dme_main.c,C,exact
+0x397410,36,GetTime,scert/dme/dme_main.c,C,exact
+0x397438,100,GetMaster,scert/dme/dme_main.c,C,exact
+0x3974a0,104,GetConnection430,scert/dme/dme_main.c,C,exact
+0x397508,160,CountClients,scert/dme/dme_main.c,C,exact
+0x3975a8,300,GetBuildTime,scert/dme/dme_main.c,C,exact
+0x3976d8,72,GetVersion,scert/dme/dme_main.c,C,exact
+0x397720,124,GetConnectionName,scert/dme/dme_main.c,C,exact
+0x3977a0,92,AddToSet,scert/dme/dme_main.c,C,exact
+0x397800,296,BuildSet,scert/dme/dme_main.c,C,exact
+0x397928,160,SendPacket,scert/dme/dme_main.c,C,exact
+0x3979c8,328,SendToAddress,scert/dme/dme_main.c,C,exact
+0x397b10,144,SendToIp,scert/dme/dme_main.c,C,exact
+0x397ba0,424,SendToAllPeers,scert/dme/dme_main.c,C,exact
+0x397d48,428,SendDirect,scert/dme/dme_main.c,C,exact
+0x397ef8,276,SendRelayed,scert/dme/dme_main.c,C,exact
+0x398010,560,SendMessage,scert/dme/dme_main.c,C,exact
+0x398240,376,SendToSet,scert/dme/dme_main.c,C,exact
+0x3983b8,180,SendFiltered,scert/dme/dme_main.c,C,exact
+0x398470,84,SendAppMessage,scert/dme/dme_main.c,C,exact
+0x3984c8,84,SendDmeMessage,scert/dme/dme_main.c,C,exact
+0x398520,120,CallCreate,scert/dme/dme_main.c,C,exact
+0x398598,156,CallUpdate,scert/dme/dme_main.c,C,exact
+0x398638,120,CallDelete,scert/dme/dme_main.c,C,exact
+0x3986b0,324,RemoveObject,scert/dme/dme_main.c,C,exact
+0x3987f8,124,DeleteOwnObject,scert/dme/dme_main.c,C,exact
+0x398878,192,DeleteObject,scert/dme/dme_main.c,C,exact
+0x398938,268,FindObjectByName,scert/dme/dme_main.c,C,exact
+0x398a48,216,FindFreeObject,scert/dme/dme_main.c,C,exact
+0x398b20,416,DispatchMessages,scert/dme/dme_main.c,C,exact
+0x398cc0,348,ReceiveDirect,scert/dme/dme_main.c,C,exact
+0x398e20,784,ClientLeft,scert/dme/dme_main.c,C,exact
+0x399130,496,SendClientLeft,scert/dme/dme_main.c,C,exact
+0x399320,188,ServerClientEvent,scert/dme/dme_main.c,C,exact
+0x3993e0,176,DirectTimeout,scert/dme/dme_main.c,C,exact
+0x399490,72,InitInitParams,scert/dme/dme_main.c,C,exact
+0x3994d8,804,Init,scert/dme/dme_main.c,C,exact
+0x399800,100,SetServer,scert/dme/dme_main.c,C,exact
+0x399868,188,StartDirect,scert/dme/dme_main.c,C,exact
+0x399928,192,AskGateway,scert/dme/dme_main.c,C,exact
+0x3999e8,112,RemoveAllObjects,scert/dme/dme_main.c,C,exact
+0x399a58,160,ReceiveFromServer,scert/dme/dme_main.c,C,exact
+0x399af8,220,ConvertConnectEvent,scert/dme/dme_main.c,C,exact
+0x399bd8,372,ConnectDone,scert/dme/dme_main.c,C,exact
+0x399d50,632,ServerConnectDone,scert/dme/dme_main.c,C,exact
+0x399fc8,116,ServerDisconnected,scert/dme/dme_main.c,C,exact
+0x39a040,92,InitConnectParams,scert/dme/dme_main.c,C,exact
+0x39a0a0,236,Connect,scert/dme/dme_main.c,C,exact
+0x39a190,1088,ConnectToServer,scert/dme/dme_main.c,C,exact
+0x39a5d0,920,ConnectToPeers,scert/dme/dme_main.c,C,exact
+0x39a968,84,InitHostParams,scert/dme/dme_main.c,C,exact
+0x39a9c0,696,Host,scert/dme/dme_main.c,C,exact
+0x39ac78,76,SetNatServer,scert/dme/dme_main.c,C,exact
+0x39acc8,64,InitNatParams,scert/dme/dme_main.c,C,exact
+0x39ad08,304,RequestNat,scert/dme/dme_main.c,C,exact
+0x39ae38,64,InitPeerParams,scert/dme/dme_main.c,C,exact
+0x39ae78,236,AcceptPeer,scert/dme/dme_main.c,C,exact
+0x39af68,896,AddPeer,scert/dme/dme_main.c,C,exact
+0x39b2e8,308,SetReady,scert/dme/dme_main.c,C,exact
+0x39b420,1056,JoinObjects,scert/dme/dme_main.c,C,exact
+0x39b840,336,LeaveObjects,scert/dme/dme_main.c,C,exact
+0x39b990,72,FindFreePing,scert/dme/dme_main.c,C,exact
+0x39b9d8,400,PingAnswer,scert/dme/dme_main.c,C,exact
+0x39bb68,360,PingClient,scert/dme/dme_main.c,C,exact
+0x39bcd0,504,Ping,scert/dme/dme_main.c,C,exact
+0x39bec8,448,TryAddress,scert/dme/dme_main.c,C,exact
+0x39c088,512,CreateRemoteObject,scert/dme/dme_main.c,C,exact
+0x39c288,900,CreateObject,scert/dme/dme_main.c,C,exact
+0x39c610,708,OpenStream,scert/dme/dme_main.c,C,exact
+0x39c8d8,156,CloseStream,scert/dme/dme_main.c,C,exact
+0x39c978,296,TakeObject,scert/dme/dme_main.c,C,exact
+0x39caa0,224,ReleaseObject,scert/dme/dme_main.c,C,exact
+0x39cb80,352,FilterClients,scert/dme/dme_main.c,C,exact
+0x39cce0,532,PackFields,scert/dme/dme_main.c,C,exact
+0x39cef8,288,SendFields,scert/dme/dme_main.c,C,exact
+0x39d018,892,SendObject,scert/dme/dme_main.c,C,exact
+0x39d398,280,WriteStream,scert/dme/dme_main.c,C,exact
+0x39d4b0,1272,FieldExceeds,scert/dme/dme_main.c,C,exact
+0x39d9a8,252,FieldChanged,scert/dme/dme_main.c,C,exact
+0x39daa8,344,PackStream,scert/dme/dme_main.c,C,exact
+0x39dc00,280,SendStreamClosed,scert/dme/dme_main.c,C,exact
+0x39dd18,152,GetStreamSpace,scert/dme/dme_main.c,C,exact
+0x39ddb0,820,UpdateStreams,scert/dme/dme_main.c,C,exact
+0x39e0e8,564,UpdateObjects,scert/dme/dme_main.c,C,exact
+0x39e320,644,SendAddresses,scert/dme/dme_main.c,C,exact
+0x39e5a8,416,UpdateLinks,scert/dme/dme_main.c,C,exact
+0x39e748,44,Receive,scert/dme/dme_main.c,C,exact
+0x39e778,600,UpdateNetwork,scert/dme/dme_main.c,C,exact
+0x39e9d0,96,GetLinkStatus,scert/dme/dme_main.c,C,exact
+0x39ea30,524,Disconnect,scert/dme/dme_main.c,C,exact
+0x39ec40,400,Shutdown,scert/dme/dme_main.c,C,exact
+0x39edd0,188,CheckRtError,scert/dme/dme_main.c,C,exact
+0x39ee90,128,GetClientPath,scert/dme/dme_main.c,C,exact
+0x39ef10,136,SetClientPath,scert/dme/dme_main.c,C,exact
+0x39ef98,164,GetClientIp,scert/dme/dme_main.c,C,exact
+0x39f040,180,SetClientIp,scert/dme/dme_main.c,C,exact
+0x39f0f8,160,GetClientAddressKind,scert/dme/dme_main.c,C,exact
+0x39f198,164,SetClientAddressKind,scert/dme/dme_main.c,C,exact
+0x39f240,164,SetClientPort,scert/dme/dme_main.c,C,exact
+0x39f2e8,168,GetClientPort,scert/dme/dme_main.c,C,exact
+0x39f390,144,GetBlock,scert/dme/dme_main.c,C,exact
+0x39f420,96,FreeBlocks,scert/dme/dme_main.c,C,exact
+0x39f480,56,GetConnection,scert/dme/dme_main.c,C,exact
+0x39f4b8,144,CreateConnection,scert/dme/dme_main.c,C,exact
+0x39f548,84,FreeConnection,scert/dme/dme_main.c,C,exact
+0x39f5a0,136,GetClient,scert/dme/dme_main.c,C,exact
+0x39f628,188,CreateClient,scert/dme/dme_main.c,C,exact
+0x39f6e8,128,FreeClient,scert/dme/dme_main.c,C,exact
+0x39f768,68,GetConnectionIp,scert/dme/dme_main.c,C,exact
+0x39f7b0,100,SetConnectionIp,scert/dme/dme_main.c,C,exact
+0x39f818,156,GetClientStatus,scert/dme/dme_main.c,C,exact
+0x39f8b8,148,SetClientStatus,scert/dme/dme_main.c,C,exact
+0x39f950,80,SetMaster,scert/dme/dme_main.c,C,exact
+0x39f9a0,156,CheckPreviousClient,scert/dme/dme_main.c,C,exact
+0x39fa40,296,GetPreviousClient,scert/dme/dme_main.c,C,exact
+0x39fb68,216,CheckClientTimeout,scert/dme/dme_main.c,C,exact
+0x39fc40,304,CheckPingTimeouts,scert/dme/dme_main.c,C,exact
+0x39fd70,16,KeepAliveCallback,scert/dme/dme_main.c,C,exact
+0x39fd80,500,SendKeepAlives,scert/dme/dme_main.c,C,exact
+0x39ff78,140,IsMaster,scert/dme/dme_main.c,C,exact
+0x3a0008,240,DirectAnswer,scert/dme/dme_main.c,C,exact
+0x3a00f8,584,UpdateTries,scert/dme/dme_main.c,C,exact
+0x3a0340,256,FindFreeTry,scert/dme/dme_main.c,C,exact
+0x3a0440,280,StopTries,scert/dme/dme_main.c,C,exact
+0x3a0558,372,CheckJoin,scert/dme/dme_main.c,C,exact
+0x3a06d0,356,ActivateClients,scert/dme/dme_main.c,C,exact
+0x3a0838,260,ClientLeftWhileJoining,scert/dme/dme_main.c,C,exact
+0x3a0940,416,GetClientState,scert/dme/dme_main.c,C,exact
+0x3a0ae0,480,ForgetClient,scert/dme/dme_main.c,C,exact
+0x3a0cc0,336,CheckObjectsReady,scert/dme/dme_main.c,C,exact
+0x3a0e10,164,FreePool,scert/dme/dme_main.c,C,exact
+0x3a0eb8,120,CloseFailedConnections,scert/dme/dme_main.c,C,exact
+0x3a0f30,8,IsClientIndex,scert/dme/dme_main.c,C,exact
+0x3a0f38,8,ClientIndexByte,scert/dme/dme_main.c,C,exact
+0x3a0f40,8,IsConnectionIndex,scert/dme/dme_main.c,C,exact
+0x3a0f48,32,GetNatServer,scert/dme/dme_main.c,C,exact
+0x3a0f68,244,ReserveObjects,scert/dme/dme_main.c,C,exact
+0x3a1060,236,FindFreePoolItems,scert/dme/messages.c,C,exact
+0x3a1150,188,OnStatus,scert/dme/messages.c,C,exact
+0x3a1210,320,OnKey,scert/dme/messages.c,C,exact
+0x3a1350,280,OnDisconnect,scert/dme/messages.c,C,exact
+0x3a1468,112,OnName,scert/dme/messages.c,C,exact
+0x3a14d8,72,OnLeave,scert/dme/messages.c,C,exact
+0x3a1520,336,OnRange,scert/dme/messages.c,C,exact
+0x3a1670,100,OnTime,scert/dme/messages.c,C,exact
+0x3a16d8,408,OnGateway,scert/dme/messages.c,C,exact
+0x3a1870,100,OnGatewayAnswer,scert/dme/messages.c,C,exact
+0x3a18d8,8,OnServerKey,scert/dme/messages.c,C,exact
+0x3a18e0,52,OnAskJoin,scert/dme/messages.c,C,exact
+0x3a1918,436,OnWelcome,scert/dme/messages.c,C,exact
+0x3a1ad0,532,OnPing,scert/dme/messages.c,C,exact
+0x3a1ce8,400,OnFragment,scert/dme/messages.c,C,exact
+0x3a1e78,40,OnDeleteObject,scert/dme/messages.c,C,exact
+0x3a1ea0,288,OnAskOwner,scert/dme/messages.c,C,exact
+0x3a1fc0,100,OnObjectOwner,scert/dme/messages.c,C,exact
+0x3a2028,96,OnFreeOwner,scert/dme/messages.c,C,exact
+0x3a2088,1060,OnCreateObject,scert/dme/messages.c,C,exact
+0x3a24b0,476,OnUpdateObject,scert/dme/messages.c,C,exact
+0x3a2690,772,OnStream,scert/dme/messages.c,C,exact
+0x3a2998,344,OnCloseStream,scert/dme/messages.c,C,exact
+0x3a2af0,1512,OnClientAddress,scert/dme/messages.c,C,exact
+0x3a30d8,1184,OnAddress,scert/dme/messages.c,C,exact
+0x3a3578,376,OnRefused,scert/dme/messages.c,C,exact
+0x3a36f0,392,OnClientLeft,scert/dme/messages.c,C,exact
+0x3a3878,260,OnJoin,scert/dme/messages.c,C,exact
+0x3a3980,396,OnState,scert/dme/messages.c,C,exact
+0x3a3b10,236,OnJoinOrder,scert/dme/messages.c,C,exact
+0x3a3c00,636,SetClientState,scert/dme/messages.c,C,exact
+0x3a3e80,2904,RegisterMessages,scert/dme/messages.c,C,exact
+0x3a49d8,492,ClientWelcome,medius/dme.c,C,exact
+0x3a4bc8,196,NextJoinTime,medius/dme.c,C,exact
+0x3a4c90,324,SetPathOfSender,medius/dme.c,C,exact
+0x3a4dd8,296,ConnectBack,medius/dme.c,C,exact
+0x3a4f00,296,ClientGetFullAddress,medius/dme.c,C,exact
+0x3a5028,756,ReassemblyFind,medius/table.c,C,exact
+0x3a5320,236,ReassemblyUpdate,medius/table.c,C,exact
+0x3a5410,44,ReassemblyClear,medius/table.c,C,exact
+0x3a5440,36,MsgTypeBegin,medius/msgtype.c,C,exact
+0x3a5468,120,MsgTypeAddField,medius/msgtype.c,C,exact
+0x3a54e0,36,ObjectTypeBegin,medius/msgtype.c,C,exact
+0x3a5508,224,ObjectTypeAddField,medius/msgtype.c,C,exact
+0x3a55e8,268,ObjectTypeAppend,medius/msgtype.c,C,exact
+0x3a56f8,444,ObjectTypeEnd,medius/msgtype.c,C,exact
+0x3a58b8,132,StreamKindAdd,medius/msgtype.c,C,exact
+0x3a5940,88,ObjectFilterAdd,medius/msgtype.c,C,exact
+0x3a5998,220,MsgTypeEnd,medius/msgtype.c,C,exact
+0x3a5a78,28,AppMsgTypeEnd,medius/msgtype.c,C,exact
+0x3a5a98,80,SetObjectCallbacks,medius/msgtype.c,C,exact
+0x3a5ae8,20632,MediusRegisterMessages,medius/messages.c,C,exact
+0x3aab80,8,Unused1,medius/messages.c,C,exact
+0x3aab88,8,Unused2,medius/messages.c,C,exact
+0x3aab90,8,Unused3,medius/messages.c,C,exact
+0x3aab98,8,Unused4,medius/messages.c,C,exact
+0x3aaba0,8,Unused5,medius/messages.c,C,exact
+0x3aaba8,8,Unused6,medius/messages.c,C,exact
+0x3aabb0,44,OnSystemMessage,medius/messages.c,C,exact
+0x3aabe0,8,OnWorldReport,medius/messages.c,C,exact
+0x3aabe8,8,OnPlayerReport,medius/messages.c,C,exact
+0x3aabf0,8,OnEndGameReport,medius/messages.c,C,exact
+0x3aabf8,8,OnSessionBeginRequest,medius/messages.c,C,exact
+0x3aac00,132,OnSessionBeginResponse,medius/messages.c,C,exact
+0x3aac88,8,OnSessionEndRequest,medius/messages.c,C,exact
+0x3aac90,68,OnSessionEndResponse,medius/messages.c,C,exact
+0x3aacd8,8,OnAccountLoginRequest,medius/messages.c,C,exact
+0x3aace0,124,OnAccountLoginResponse,medius/messages.c,C,exact
+0x3aad60,8,OnAccountLogoutRequest,medius/messages.c,C,exact
+0x3aad68,44,OnAccountLogoutResponse,medius/messages.c,C,exact
+0x3aad98,8,OnAccountRegistrationRequest,medius/messages.c,C,exact
+0x3aada0,44,OnAccountRegistrationResponse,medius/messages.c,C,exact
+0x3aadd0,8,OnAccountGetProfileRequest,medius/messages.c,C,exact
+0x3aadd8,44,OnAccountGetProfileResponse,medius/messages.c,C,exact
+0x3aae08,8,OnAccountUpdateProfileRequest,medius/messages.c,C,exact
+0x3aae10,44,OnAccountUpdateProfileResponse,medius/messages.c,C,exact
+0x3aae40,8,OnAccountUpdatePasswordRequest,medius/messages.c,C,exact
+0x3aae48,44,OnAccountUpdatePasswordResponse,medius/messages.c,C,exact
+0x3aae78,8,OnAccountUpdateStatsRequest,medius/messages.c,C,exact
+0x3aae80,44,OnAccountUpdateStatsResponse,medius/messages.c,C,exact
+0x3aaeb0,8,OnAnonymousLoginRequest,medius/messages.c,C,exact
+0x3aaeb8,44,OnAnonymousLoginResponse,medius/messages.c,C,exact
+0x3aaee8,8,OnCreateChannelRequest,medius/messages.c,C,exact
+0x3aaef0,44,OnCreateChannelResponse,medius/messages.c,C,exact
+0x3aaf20,8,OnCreateGameRequest,medius/messages.c,C,exact
+0x3aaf28,44,OnCreateGameResponse,medius/messages.c,C,exact
+0x3aaf58,8,OnCreateWorldRequest,medius/messages.c,C,exact
+0x3aaf60,44,OnCreateWorldResponse,medius/messages.c,C,exact
+0x3aaf90,8,OnJoinGameRequest,medius/messages.c,C,exact
+0x3aaf98,44,OnJoinGameResponse,medius/messages.c,C,exact
+0x3aafc8,8,OnJoinChannelRequest,medius/messages.c,C,exact
+0x3aafd0,44,OnJoinChannelResponse,medius/messages.c,C,exact
+0x3ab000,8,OnGetWorldsRequest,medius/messages.c,C,exact
+0x3ab008,8,OnSwitchSessionRequest,medius/messages.c,C,exact
+0x3ab010,8,OnGameListRequest,medius/messages.c,C,exact
+0x3ab018,44,OnGameListResponse,medius/messages.c,C,exact
+0x3ab048,8,OnChannelListRequest,medius/messages.c,C,exact
+0x3ab050,44,OnChannelListResponse,medius/messages.c,C,exact
+0x3ab080,8,OnChannelPlayerListRequest,medius/messages.c,C,exact
+0x3ab088,44,OnChannelPlayerListResponse,medius/messages.c,C,exact
+0x3ab0b8,8,OnGamePlayerListRequest,medius/messages.c,C,exact
+0x3ab0c0,44,OnGamePlayerListResponse,medius/messages.c,C,exact
+0x3ab0f0,8,OnPlayerInfoRequest,medius/messages.c,C,exact
+0x3ab0f8,44,OnPlayerInfoResponse,medius/messages.c,C,exact
+0x3ab128,8,OnGameInfoRequest,medius/messages.c,C,exact
+0x3ab130,44,OnGameInfoResponse,medius/messages.c,C,exact
+0x3ab160,8,OnChannelInfoRequest,medius/messages.c,C,exact
+0x3ab168,44,OnChannelInfoResponse,medius/messages.c,C,exact
+0x3ab198,8,OnFindWorldByNameRequest,medius/messages.c,C,exact
+0x3ab1a0,44,OnFindWorldByNameResponse,medius/messages.c,C,exact
+0x3ab1d0,8,OnFindPlayerRequest,medius/messages.c,C,exact
+0x3ab1d8,44,OnFindPlayerResponse,medius/messages.c,C,exact
+0x3ab208,8,SizeOfMessage116,medius/messages.c,C,exact
+0x3ab210,8,SizeOfMessage28,medius/messages.c,C,exact
+0x3ab218,8,OnChatMessage,medius/messages.c,C,exact
+0x3ab220,44,OnChatForwardMessage,medius/messages.c,C,exact
+0x3ab250,8,OnBuddyListRequest,medius/messages.c,C,exact
+0x3ab258,44,OnBuddyListResponse,medius/messages.c,C,exact
+0x3ab288,8,OnBuddyAddRequest,medius/messages.c,C,exact
+0x3ab290,44,OnBuddyAddResponse,medius/messages.c,C,exact
+0x3ab2c0,8,OnBuddyRemoveRequest,medius/messages.c,C,exact
+0x3ab2c8,44,OnBuddyRemoveResponse,medius/messages.c,C,exact
+0x3ab2f8,8,OnBuddyAddConfirmRequest,medius/messages.c,C,exact
+0x3ab300,44,OnBuddyAddConfirmResponse,medius/messages.c,C,exact
+0x3ab330,44,OnBuddyAddForwardRequest,medius/messages.c,C,exact
+0x3ab360,8,OnBuddyAddForwardResponse,medius/messages.c,C,exact
+0x3ab368,8,OnPolicyRequest,medius/messages.c,C,exact
+0x3ab370,44,OnPolicyResponse,medius/messages.c,C,exact
+0x3ab3a0,8,OnUserStateUpdate,medius/messages.c,C,exact
+0x3ab3a8,8,OnAnnouncementRequest,medius/messages.c,C,exact
+0x3ab3b0,8,OnAllAnnouncementsRequest,medius/messages.c,C,exact
+0x3ab3b8,44,OnAnnouncementResponse,medius/messages.c,C,exact
+0x3ab3e8,8,OnSetGameListFilterRequest,medius/messages.c,C,exact
+0x3ab3f0,44,OnSetGameListFilterResponse,medius/messages.c,C,exact
+0x3ab420,8,OnClearGameListFilterRequest,medius/messages.c,C,exact
+0x3ab428,44,OnClearGameListFilterResponse,medius/messages.c,C,exact
+0x3ab458,8,OnGetGameListFilterRequest,medius/messages.c,C,exact
+0x3ab460,44,OnGetGameListFilterResponse,medius/messages.c,C,exact
+0x3ab490,8,OnCreateClanRequest,medius/messages.c,C,exact
+0x3ab498,44,OnCreateClanResponse,medius/messages.c,C,exact
+0x3ab4c8,8,OnDisbandClanRequest,medius/messages.c,C,exact
+0x3ab4d0,44,OnDisbandClanResponse,medius/messages.c,C,exact
+0x3ab500,8,OnGetClanByIDRequest,medius/messages.c,C,exact
+0x3ab508,44,OnGetClanByIDResponse,medius/messages.c,C,exact
+0x3ab538,8,OnGetClanByNameRequest,medius/messages.c,C,exact
+0x3ab540,44,OnGetClanByNameResponse,medius/messages.c,C,exact
+0x3ab570,8,OnTransferClanLeadershipRequest,medius/messages.c,C,exact
+0x3ab578,44,OnTransferClanLeadershipResponse,medius/messages.c,C,exact
+0x3ab5a8,8,OnInviteToClanRequest,medius/messages.c,C,exact
+0x3ab5b0,44,OnInviteToClanResponse,medius/messages.c,C,exact
+0x3ab5e0,8,OnRemoveFromClanRequest,medius/messages.c,C,exact
+0x3ab5e8,44,OnRemoveFromClanResponse,medius/messages.c,C,exact
+0x3ab618,8,OnAnswerClanInvitationRequest,medius/messages.c,C,exact
+0x3ab620,44,OnAnswerClanInvitationResponse,medius/messages.c,C,exact
+0x3ab650,8,OnCheckClanInvitationsRequest,medius/messages.c,C,exact
+0x3ab658,44,OnCheckClanInvitationsResponse,medius/messages.c,C,exact
+0x3ab688,8,OnClanInvitationsSentRequest,medius/messages.c,C,exact
+0x3ab690,44,OnClanInvitationsSentResponse,medius/messages.c,C,exact
+0x3ab6c0,8,OnRespondToClanInvitationRequest,medius/messages.c,C,exact
+0x3ab6c8,44,OnRespondToClanInvitationResponse,medius/messages.c,C,exact
+0x3ab6f8,8,OnRevokeClanInvitationRequest,medius/messages.c,C,exact
+0x3ab700,44,OnRevokeClanInvitationResponse,medius/messages.c,C,exact
+0x3ab730,8,OnSendClanMessageRequest,medius/messages.c,C,exact
+0x3ab738,44,OnSendClanMessageResponse,medius/messages.c,C,exact
+0x3ab768,8,OnGetClanMessagesRequest,medius/messages.c,C,exact
+0x3ab770,44,OnGetClanMessagesResponse,medius/messages.c,C,exact
+0x3ab7a0,8,OnModifyClanMessageRequest,medius/messages.c,C,exact
+0x3ab7a8,44,OnModifyClanMessageResponse,medius/messages.c,C,exact
+0x3ab7d8,8,OnAnswerClanChallengeRequest,medius/messages.c,C,exact
+0x3ab7e0,44,OnAnswerClanChallengeResponse,medius/messages.c,C,exact
+0x3ab810,8,OnRevokeClanChallengeRequest,medius/messages.c,C,exact
+0x3ab818,44,OnRevokeClanChallengeResponse,medius/messages.c,C,exact
+0x3ab848,8,OnRequestClanChallengeRequest,medius/messages.c,C,exact
+0x3ab850,44,OnRequestClanChallengeResponse,medius/messages.c,C,exact
+0x3ab880,8,OnConfirmClanChallengeRequest,medius/messages.c,C,exact
+0x3ab888,44,OnConfirmClanChallengeResponse,medius/messages.c,C,exact
+0x3ab8b8,8,OnMyClansRequest,medius/messages.c,C,exact
+0x3ab8c0,44,OnMyClansResponse,medius/messages.c,C,exact
+0x3ab8f0,8,OnClanChallengesRequest,medius/messages.c,C,exact
+0x3ab8f8,44,OnClanChallengesResponse,medius/messages.c,C,exact
+0x3ab928,8,OnDeleteClanMessageRequest,medius/messages.c,C,exact
+0x3ab930,44,OnDeleteClanMessageResponse,medius/messages.c,C,exact
+0x3ab960,8,OnMyClanMessagesRequest,medius/messages.c,C,exact
+0x3ab968,44,OnMyClanMessagesResponse,medius/messages.c,C,exact
+0x3ab998,8,OnUpdateClanLadderRequest,medius/messages.c,C,exact
+0x3ab9a0,44,OnUpdateClanLadderResponse,medius/messages.c,C,exact
+0x3ab9d0,8,OnUpdateClanStatsRequest,medius/messages.c,C,exact
+0x3ab9d8,44,OnUpdateClanStatsResponse,medius/messages.c,C,exact
+0x3aba08,8,OnGetMyIPRequest,medius/messages.c,C,exact
+0x3aba10,44,OnGetMyIPResponse,medius/messages.c,C,exact
+0x3aba40,8,OnVersionServerRequest,medius/messages.c,C,exact
+0x3aba48,44,OnVersionServerResponse,medius/messages.c,C,exact
+0x3aba78,8,OnGetWorldSecurityLevelRequest,medius/messages.c,C,exact
+0x3aba80,44,OnGetWorldSecurityLevelResponse,medius/messages.c,C,exact
+0x3abab0,8,OnSetLobbyFilterRequest,medius/messages.c,C,exact
+0x3abab8,44,OnSetLobbyFilterResponse,medius/messages.c,C,exact
+0x3abae8,8,OnAccountDeleteRequest,medius/messages.c,C,exact
+0x3abaf0,44,OnAccountDeleteResponse,medius/messages.c,C,exact
+0x3abb20,8,OnAccountGetIDRequest,medius/messages.c,C,exact
+0x3abb28,44,OnAccountGetIDResponse,medius/messages.c,C,exact
+0x3abb58,8,OnLocationsRequest,medius/messages.c,C,exact
+0x3abb60,44,OnLocationsResponse,medius/messages.c,C,exact
+0x3abb90,8,OnPickLocationRequest,medius/messages.c,C,exact
+0x3abb98,44,OnPickLocationResponse,medius/messages.c,C,exact
+0x3abbc8,8,OnIgnoreListRequest,medius/messages.c,C,exact
+0x3abbd0,44,OnIgnoreListResponse,medius/messages.c,C,exact
+0x3abc00,8,OnLadderPositionRequest,medius/messages.c,C,exact
+0x3abc08,44,OnLadderPositionResponse,medius/messages.c,C,exact
+0x3abc38,8,OnLadderListRequest,medius/messages.c,C,exact
+0x3abc40,44,OnLadderListResponse,medius/messages.c,C,exact
+0x3abc70,8,OnIgnoreAddRequest,medius/messages.c,C,exact
+0x3abc78,44,OnIgnoreAddResponse,medius/messages.c,C,exact
+0x3abca8,8,OnKeyLookupRequest,medius/messages.c,C,exact
+0x3abcb0,44,OnKeyLookupResponse,medius/messages.c,C,exact
+0x3abce0,44,OnServerNotice,medius/messages.c,C,exact
+0x3abd10,8,OnTotalUsersRequest,medius/messages.c,C,exact
+0x3abd18,44,OnTotalUsersResponse,medius/messages.c,C,exact
+0x3abd48,8,OnTotalGamesRequest,medius/messages.c,C,exact
+0x3abd50,44,OnTotalGamesResponse,medius/messages.c,C,exact
+0x3abd80,8,OnUniverseListRequest,medius/messages.c,C,exact
+0x3abd88,44,OnUniverseListResponse,medius/messages.c,C,exact
+0x3abdb8,8,OnTotalRankingsRequest,medius/messages.c,C,exact
+0x3abdc0,44,OnTotalRankingsResponse,medius/messages.c,C,exact
+0x3abdf0,36,MediusTerminateString,medius/msgid.c,C,exact
+0x3abe18,48,MakeMessageID,medius/msgid.c,C,exact
+0x3abe48,172,ParseMessageID,medius/msgid.c,C,exact
+0x3abef8,116,MediusSetServerAddress,medius/client.c,C,exact
+0x3abf70,60,MediusGetServerAddress,medius/client.c,C,exact
+0x3abfb0,12,MediusSetNatState,medius/client.c,C,exact
+0x3abfc0,12,MediusGetNatState,medius/client.c,C,exact
+0x3abfd0,212,MediusSetOurAddress,medius/client.c,C,exact
+0x3ac0a8,108,MediusGetOurAddress,medius/client.c,C,exact
+0x3ac118,88,MediusOnNatAnswer,medius/client.c,C,exact
+0x3ac170,416,MediusSetPending,medius/client.c,C,exact
+0x3ac310,16,MediusGetPendingType,medius/client.c,C,exact
+0x3ac320,416,MediusGetPending,medius/client.c,C,exact
+0x3ac4c0,280,MediusSendPending,medius/client.c,C,exact
+0x3ac5d8,68,MediusOnConnect,medius/client.c,C,exact
+0x3ac620,12,MediusSetConnectCallback,medius/client.c,C,exact
+0x3ac630,12,MediusGetConnectCallback,medius/client.c,C,exact
+0x3ac640,12,ClearConnectCallback,medius/client.c,C,exact
+0x3ac650,264,MediusInitialize,medius/client.c,C,exact
+0x3ac758,216,MediusInitializeOnly,medius/client.c,C,exact
+0x3ac830,292,MediusGetBuildTimeStamp,medius/client.c,C,exact
+0x3ac958,40,MediusGetVersion,medius/client.c,C,exact
+0x3ac980,116,MediusVersionServer,medius/client.c,C,exact
+0x3ac9f8,92,MediusGetSessionKey,medius/client.c,C,exact
+0x3aca58,96,MediusClose,medius/client.c,C,exact
+0x3acab8,40,MediusCloseOnly,medius/client.c,C,exact
+0x3acae0,516,MediusConnect,medius/client.c,C,exact
+0x3acce8,100,MediusDisconnect,medius/client.c,C,exact
+0x3acd50,160,MediusUpdate,medius/client.c,C,exact
+0x3acdf0,136,MediusUpdateOnly,medius/client.c,C,exact
+0x3ace78,136,MediusUserStateUpdate,medius/client.c,C,exact
+0x3acf00,156,MediusSessionBegin,medius/client.c,C,exact
+0x3acfa0,172,MediusSessionEnd,medius/client.c,C,exact
+0x3ad050,180,MediusAccountLogin,medius/client.c,C,exact
+0x3ad108,156,MediusAccountLogout,medius/client.c,C,exact
+0x3ad1a8,156,MediusAccountGetProfile,medius/client.c,C,exact
+0x3ad248,180,MediusAccountRegistration,medius/client.c,C,exact
+0x3ad300,180,MediusAccountUpdatePassword,medius/client.c,C,exact
+0x3ad3b8,168,MediusAccountUpdateStats,medius/client.c,C,exact
+0x3ad460,300,MediusAccountUpdateProfile,medius/client.c,C,exact
+0x3ad590,116,MediusAccountDelete,medius/client.c,C,exact
+0x3ad608,180,MediusAnonymousLogin,medius/client.c,C,exact
+0x3ad6c0,180,MediusCreateChannel,medius/client.c,C,exact
+0x3ad778,168,MediusKeyLookup,medius/client.c,C,exact
+0x3ad820,284,MediusCreateGame,medius/client.c,C,exact
+0x3ad940,180,MediusCreateWorld,medius/client.c,C,exact
+0x3ad9f8,268,MediusJoinGame,medius/client.c,C,exact
+0x3adb08,168,MediusJoinChannel,medius/client.c,C,exact
+0x3adbb0,156,MediusGameList,medius/client.c,C,exact
+0x3adc50,156,MediusChannelList,medius/client.c,C,exact
+0x3adcf0,156,MediusChannelPlayerList,medius/client.c,C,exact
+0x3add90,156,MediusGamePlayerList,medius/client.c,C,exact
+0x3ade30,156,MediusPlayerInfo,medius/client.c,C,exact
+0x3aded0,156,MediusGameInfo,medius/client.c,C,exact
+0x3adf70,156,MediusChannelInfo,medius/client.c,C,exact
+0x3ae010,168,MediusFindPlayer,medius/client.c,C,exact
+0x3ae0b8,168,MediusFindWorldByName,medius/client.c,C,exact
+0x3ae160,148,MediusChatMessage,medius/client.c,C,exact
+0x3ae1f8,156,MediusBuddyList,medius/client.c,C,exact
+0x3ae298,156,MediusBuddyAdd,medius/client.c,C,exact
+0x3ae338,156,MediusBuddyRemove,medius/client.c,C,exact
+0x3ae3d8,156,MediusBuddyAddConfirm,medius/client.c,C,exact
+0x3ae478,136,MediusBuddyAddForwardResponse,medius/client.c,C,exact
+0x3ae500,156,MediusPolicy,medius/client.c,C,exact
+0x3ae5a0,136,MediusPlayerReport,medius/client.c,C,exact
+0x3ae628,148,MediusWorldReport,medius/client.c,C,exact
+0x3ae6c0,148,MediusEndGameReport,medius/client.c,C,exact
+0x3ae758,156,MediusAnnouncement,medius/client.c,C,exact
+0x3ae7f8,156,MediusAllAnnouncements,medius/client.c,C,exact
+0x3ae898,156,MediusSetGameListFilter,medius/client.c,C,exact
+0x3ae938,156,MediusClearGameListFilter,medius/client.c,C,exact
+0x3ae9d8,156,MediusGetGameListFilter,medius/client.c,C,exact
+0x3aea78,144,MediusMakeMessageID,medius/client.c,C,exact
+0x3aeb08,40,MediusSetChatCallback,medius/client.c,C,exact
+0x3aeb30,40,MediusSetBuddyCallback,medius/client.c,C,exact
+0x3aeb58,40,MediusSetSystemMessageCallback,medius/client.c,C,exact
+0x3aeb80,156,MediusGetMyIP,medius/client.c,C,exact
+0x3aec20,156,MediusGetWorldSecurityLevel,medius/client.c,C,exact
+0x3aecc0,156,MediusSetLobbyFilter,medius/client.c,C,exact
+0x3aed60,156,MediusAccountGetID,medius/client.c,C,exact
+0x3aee00,156,MediusLocations,medius/client.c,C,exact
+0x3aeea0,156,MediusPickLocation,medius/client.c,C,exact
+0x3aef40,12,MediusGetNetError,medius/client.c,C,exact
+0x3aef50,156,MediusLadderPosition,medius/client.c,C,exact
+0x3aeff0,156,MediusLadderList,medius/client.c,C,exact
+0x3af090,156,MediusIgnoreAdd,medius/client.c,C,exact
+0x3af130,828,MediusStatusName,medius/client.c,C,exact
+0x3af470,340,MediusErrorName,medius/client.c,C,exact
+0x3af5c8,196,MediusFillConnectInfo,medius/client.c,C,exact
+0x3af690,156,MediusTotalUsers,medius/client.c,C,exact
+0x3af730,156,MediusTotalGames,medius/client.c,C,exact
+0x3af7d0,156,MediusUniverseList,medius/client.c,C,exact
+0x3af870,156,MediusTotalRankings,medius/client.c,C,exact
+0x3af910,12,ReportSetNatState,medius/report.c,C,exact
+0x3af920,12,ReportGetNatState,medius/report.c,C,exact
+0x3af930,212,ReportSetOurAddress,medius/report.c,C,exact
+0x3afa08,108,ReportGetOurAddress,medius/report.c,C,exact
+0x3afa78,88,ReportOnNatAnswer,medius/report.c,C,exact
+0x3afad0,220,ReportSetPending,medius/report.c,C,exact
+0x3afbb0,220,ReportGetPending,medius/report.c,C,exact
+0x3afc90,16,ReportGetPendingType,medius/report.c,C,exact
+0x3afca0,196,ReportSendPending,medius/report.c,C,exact
+0x3afd68,12,ReportSetConnectCallback,medius/report.c,C,exact
+0x3afd78,12,ReportGetConnectCallback,medius/report.c,C,exact
+0x3afd88,12,GetServerType,medius/report.c,C,exact
+0x3afd98,12,SetServerType,medius/report.c,C,exact
+0x3afda8,12,GetServerPort,medius/report.c,C,exact
+0x3afdb8,12,SetServerPort,medius/report.c,C,exact
+0x3afdc8,52,GetSessionKey,medius/report.c,C,exact
+0x3afe00,52,SetSessionKey,medius/report.c,C,exact
+0x3afe38,60,ReportGetServerAddress,medius/report.c,C,exact
+0x3afe78,116,ReportSetServerAddress,medius/report.c,C,exact
+0x3afef0,44,OnServerCreateGameRequest,medius/report.c,C,exact
+0x3aff20,44,OnServerCreateGameOnMeResponse,medius/report.c,C,exact
+0x3aff50,44,OnServerEndGameOnMeResponse,medius/report.c,C,exact
+0x3aff80,44,OnServerWorldStatusRequest,medius/report.c,C,exact
+0x3affb0,200,OnServerJoinGameRequest,medius/report.c,C,exact
+0x3b0078,44,OnServerEndGameRequest,medius/report.c,C,exact
+0x3b00a8,44,OnServerAuthenticationResponse,medius/report.c,C,exact
+0x3b00d8,132,OnServerSessionBeginResponse,medius/report.c,C,exact
+0x3b0160,44,OnServerSessionEndResponse,medius/report.c,C,exact
+0x3b0190,44,OnServerMoveGameOnMeResponse,medius/report.c,C,exact
+0x3b01c0,312,MGCLServerAuthenticate,medius/report.c,C,exact
+0x3b02f8,240,MGCLSessionBegin,medius/report.c,C,exact
+0x3b03e8,132,MGCLSessionEnd,medius/report.c,C,exact
+0x3b0470,92,MGCLUpdate,medius/report.c,C,exact
+0x3b04d0,116,MGCLClose,medius/report.c,C,exact
+0x3b0548,448,MGCLConnect,medius/report.c,C,exact
+0x3b0708,100,MGCLDisconnect,medius/report.c,C,exact
+0x3b0770,3860,MGCLInitialize,medius/report.c,C,exact
+0x3b1688,192,MGCLSendServerReport,medius/report.c,C,exact
+0x3b1748,32,MGCLGetTime,medius/report.c,C,exact
+0x3b1768,208,MGCLParseAddress,medius/report.c,C,exact
+0x3b1838,292,MGCLGetBuildTimeStamp,medius/report.c,C,exact
+0x3b1960,40,MGCLGetVersion,medius/report.c,C,exact
+0x3b1988,92,MGCLSendCreateGameResponse,medius/report.c,C,exact
+0x3b19e8,124,MGCLSendJoinGameResponse,medius/report.c,C,exact
+0x3b1a68,92,MGCLSendEndGameResponse,medius/report.c,C,exact
+0x3b1ac8,124,MGCLSendWorldStatusResponse,medius/report.c,C,exact
+0x3b1b48,268,MGCLCreateGameOnMe,medius/report.c,C,exact
+0x3b1c58,132,MGCLEndGameOnMe,medius/report.c,C,exact
+0x3b1ce0,148,MGCLSendWorldReportOnMe,medius/report.c,C,exact
+0x3b1d78,228,MGCLMoveGameOnMe,medius/report.c,C,exact
+0x3b1e60,64,MGCLClearConnectParams,medius/report.c,C,exact
+0x3b1ea0,120,MGCLFillConnectParams,medius/report.c,C,exact
+0x3b1f18,132,ReportOnConnect,medius/report.c,C,exact
+0x3b1fa0,36,ReportTerminateString,medius/report.c,C,exact
+0x3b1fc8,200,ezNetCnfInit,libeznet/eznetcnf.c,C,exact
+0x3b2090,136,ezNetCnfEnd,libeznet/eznetcnf.c,C,exact
+0x3b2118,188,ezNetCnfGetCount,libeznet/eznetcnf.c,C,exact
+0x3b21d8,188,ezNetCnfGetCombinationList,libeznet/eznetcnf.c,C,exact
+0x3b2298,124,ezNetCnfGetCombination,libeznet/eznetcnf.c,C,exact
+0x3b2318,124,ezNetCnfGetDefault,libeznet/eznetcnf.c,C,exact
+0x3b2398,196,ezNetCnfSetDefault,libeznet/eznetcnf.c,C,exact
+0x3b2460,212,ezNetCnfGetNetcnfifData,libeznet/eznetcnf.c,C,exact
+0x3b2538,200,ezNetCtlInit,libeznet/eznetctl.c,C,exact
+0x3b2600,136,ezNetCtlEnd,libeznet/eznetctl.c,C,exact
+0x3b2688,288,ezNetCtlSetProperties,libeznet/eznetctl.c,C,exact
+0x3b27a8,196,ezNetCtlSetCombination,libeznet/eznetctl.c,C,exact
+0x3b2870,160,ezNetCtlGetStatus,libeznet/eznetctl.c,C,exact
+0x3b2910,116,ezNetCtlCommand4,libeznet/eznetctl.c,C,exact
+0x3b2988,116,ezNetCtlCommand5,libeznet/eznetctl.c,C,exact
+0x3b2a00,116,ezNetCtlCommand6,libeznet/eznetctl.c,C,exact
+0x3b2a78,172,SendToIop,libeznet/eznetctl.c,C,exact
+0x3b2b28,116,__muldi3,libgcc/gcc-a/libgcc2.c,C with named operations,exact
+0x3b2ba0,1684,__divdi3,libgcc/gcc-b/libgcc2.c,C with named operations,exact
+0x3b3238,1680,__moddi3,libgcc/gcc-b/libgcc2.c,C with named operations,exact
+0x3b38c8,1404,__udivdi3,libgcc/gcc-b/libgcc2.c,C with named operations,exact
+0x3b3e48,1384,__umoddi3,libgcc/gcc-b/libgcc2.c,C with named operations,exact
+0x3b43b0,168,__floatdidf,libgcc/gcc-a/libgcc2.c,public source,exact
+0x3b4458,232,__floatdisf,libgcc/gcc-b/libgcc2.c,public source,exact
+0x3b4540,280,__fixunsdfdi,libgcc/gcc-a/libgcc2.c,public source,exact
+0x3b4658,120,__fixdfdi,libgcc/gcc-a/libgcc2.c,public source,exact
+0x3b46d0,296,__fixunssfdi,libgcc/gcc-a/libgcc2.c,public source,exact
+0x3b47f8,60,__fixsfdi,libgcc/gcc-a/libgcc2.c,public source,exact
+0x3b4838,180,__pack_f,libgcc/pack_sf.c,C,exact
+0x3b48f0,92,__unpack_f,libgcc/unpack_sf.c,C,exact
+0x3b4950,44,__make_fp,libgcc/gcc-a/fp-bit.c,public source,exact
+0x3b4980,60,__extendsfdf2,libgcc/sf_to_df.c,C,exact
+0x3b49c0,216,__pack_d,libgcc/pack_df.c,C,exact
+0x3b4a98,188,__unpack_d,libgcc/unpack_df.c,C,exact
+0x3b4b58,604,_fpadd_parts,libgcc/gcc-b/fp-bit.c,public source,exact
+0x3b4db8,88,__adddf3,libgcc/gcc-a/fp-bit.c,public source,exact
+0x3b4e10,100,__subdf3,libgcc/gcc-a/fp-bit.c,public source,exact
+0x3b4e78,644,__muldf3,libgcc/mul_df.c,C,exact
+0x3b5100,320,__divdf3,libgcc/div_df.c,C,exact
+0x3b5240,288,__fpcmp_parts_d,libgcc/gcc-a/fp-bit.c,public source,exact
+0x3b5360,76,__cmpdf2,libgcc/gcc-a/fp-bit.c,public source,exact
+0x3b53b0,184,__floatsidf,libgcc/gcc-a/fp-bit.c,public source,exact
+0x3b5468,156,__fixdfsi,libgcc/gcc-a/fp-bit.c,public source,exact
+0x3b5508,44,__make_dp,libgcc/gcc-a/fp-bit.c,public source,exact
+0x3b5538,84,__truncdfsf2,libgcc/df_to_sf.c,C,exact
+0x3b5590,160,__fixunsdfsi,libgcc/df_to_usi.c,C,exact
+0x410ba8,56,GetEntryAddress,libkernl/kernel_tlb.c,C,exact
+0x410be0,144,PutTLBEntry,libkernl/kernel_tlb.c,C with named operations,exact
+0x410c70,60,SetTLBEntry,libkernl/kernel_tlb.c,C with named operations,exact
+0x410cb0,76,GetTLBEntry,libkernl/kernel_tlb.c,C with named operations,exact
+0x410d00,76,ProbeTLBEntry,libkernl/kernel_tlb.c,C with named operations,exact
+0x410d50,304,ExpandScratchPad,libkernl/kernel_tlb.c,C with named operations,exact
+0x411218,132,GetEntryAddress,libkernl/kernel_exec.c,C,exact
+0x4112a0,172,GetOsdConfigParam,libkernl/kernel_exec.c,C,exact
+0x411350,172,SetOsdConfigParam,libkernl/kernel_exec.c,C,exact
+0x411400,192,ReadBootConfig,libkernl/kernel_exec.c,C,exact
+0x4114c0,164,GetOsdConfigParam2,libkernl/kernel_exec.c,C,exact
+0x411568,116,SetOsdConfigParam2,libkernl/kernel_exec.c,C,exact
+0x4115e0,208,ResetHardware,libkernl/kernel_exec.c,C,exact
+0x4116b0,484,kExecPS2,libkernl/kernel_exec.c,C,exact
+0x4119e0,56,GetEntryAddress,libkernl/kernel_alarm.c,C,exact
+0x411a18,28,After,libkernl/kernel_alarm.c,C,exact
+0x411a38,260,InsertAlarm,libkernl/kernel_alarm.c,C,exact
+0x411b40,316,SetAlarm,libkernl/kernel_alarm.c,C with named operations,exact
+0x411c80,416,ReleaseAlarm,libkernl/kernel_alarm.c,C with named operations,exact
+0x411e20,32,iSetAlarm,libkernl/kernel_alarm.c,C with named operations,exact
+0x411e40,36,SetCompare,libkernl/kernel_alarm.c,C with named operations,exact
+0x411e68,480,AlarmHandler,libkernl/kernel_alarm.c,C with named operations,exact
+0x412060,64,CallUser,libkernl/kernel_alarm.c,whole function asm,exact
+0x4120a0,40,ReturnFromUser,libkernl/kernel_alarm.c,instruction by instruction,exact
+0x412120,40,RunAlarm,libkernl/kernel_alarm2.c,whole function asm,exact

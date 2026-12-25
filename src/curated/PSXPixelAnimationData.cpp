@@ -107,8 +107,8 @@ typedef struct RenderableObject {
 
 /* ---------------------------------------------------------------- externs */
 
-extern float      g_lodLevelScale;              /* DAT_00408350 */
-extern float      g_lodSizeScale;               /* DAT_00408358 */
+float g_lodLevelScale = 1.0f;                       /* 0x00408350 */
+float g_lodSizeScale = 1.0f;                        /* 0x00408358 */
 extern NamedTable *g_vuConstantTable;           /* DAT_00408340: name -> VU1 address */
 extern PSXShaderParams *g_defaultShaderParams;  /* DAT_00408368 */
 extern s32        g_lodBiasEnabled;             /* 0x004973d0 */
@@ -1848,6 +1848,8 @@ void SoultreeObject_DeactivateThunk(struct GameObject *);
 void SoultreeObject_Load(struct SoultreeNode *, long long);
 void SoultreeObject_Reset(struct SoultreeNode *);
 void SoultreeObject_UpdateBounds(struct SoultreeNode *);
+void *RenderableObject_vtable[] = {           /* 0x00454840 */
+    (void *)RenderableObject_typeinfo, 0 };
 void *RenderableObject_vtable_8[] = {         /* 0x00454848 */
     (void *)RenderableObject_typeinfo, (void *)-8, (void *)RenderableObject_dtorThunk,
     (void *)BaseObject_AddRef, (void *)GameObject_Release, (void *)BaseObject_RefCount,

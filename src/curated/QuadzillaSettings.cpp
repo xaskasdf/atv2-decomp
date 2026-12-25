@@ -963,6 +963,9 @@ int QuadzillaSettings_IsPro(QuadzillaSettings *self)
     return 0;
 }
 
+char g_portNames[10][4] = {                     /* 0x004084b0 the memory card slots */
+    "1", "2", "1-A", "1-B", "1-C", "1-D", "2-A", "2-B", "2-C", "2-D" };
+
 /* 0x004084e0: the compiler's initializer of LoadRiderTextures' pool[4] = { 1, 2, 3, 4 } */
 
 /* 0x0021db50 (1204 B) the riders' clothes ("RiderTex.txt"): each part's

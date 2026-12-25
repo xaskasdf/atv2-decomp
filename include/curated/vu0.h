@@ -20,15 +20,21 @@
 /* *p = (0, 0, 0, 1): VU0's vf0 stored (sqc2 vf0). The original's vector
    default constructor: an inline function (inlined, its asm pads a short
    loop around it as the original's does; asm written straight in the loop
-   does not) */
+   does not). VU0_STORE_DEFAULT is the statement alone, for a pointer that
+   keeps its register */
 #ifdef __MWERKS__
+#define VU0_STORE_DEFAULT(p)    __asm__ __volatile__("sqc2 $vf0, 0(%0)" : : "r"(p) : "memory")
+/* the same into the variable v itself, a memory operand */
+#define VU0_STORE_DEFAULT_M(v)  __asm__ __volatile__("sqc2 $vf0, %0\n" : "=m"(v))
 static inline void VU0_SetDefault(void *p)
 {
-    __asm__ __volatile__("sqc2 $vf0, 0(%0)" : : "r"(p) : "memory");
+    VU0_STORE_DEFAULT(p);
 }
 #define VU0_SET_DEFAULT(p)      VU0_SetDefault(p)
 #else
 #define VU0_SET_DEFAULT(p)      do { (p)->x = 0.0f; (p)->y = 0.0f; (p)->z = 0.0f; (p)->w = 1.0f; } while (0)
+#define VU0_STORE_DEFAULT(p)    VU0_SET_DEFAULT(p)
+#define VU0_STORE_DEFAULT_M(v)  VU0_SET_DEFAULT(&(v))
 #endif
 
 /* *dst = *src, a vector assigned as the original's 16-byte class: through
@@ -47,7 +53,8 @@ static inline void VU0_SetDefault(void *p)
     "sqc2 $vf3, 32(%0)\n" \
     "sqc2 $vf4, 48(%0)\n" \
     : : "r"(dst), "r"(src) : "memory")
-/* the same copy with the source operand first (the original's register choice at some sites) */
+/* the same copy with the source operand first: the registers are taken in the operands' order, and the sites that
+   use this form have the source in the lower one (VU0_MATCOPY there swaps the two) */
 #define VU0_MATCOPY_S(dst, src) \
     __asm__ __volatile__( \
     "lqc2 $vf1, 0(%0)\n" \
@@ -205,7 +212,7 @@ static inline void VU0_Transform4(void *out, const void *v, const void *m)
 {
     VU0_TRANSFORM4(out, v, m);
 }
-/* the same without the nop before the store */
+/* the same without the nop before the store: the original has both forms */
 #define VU0_TRANSFORM4N(out, v, m) \
     __asm__ __volatile__( \
     "lqc2 $vf4, 0(%2)\n" \
@@ -259,7 +266,7 @@ static inline void VU0_Cross(void *out, const void *a, const void *b)
     VU0_CROSS(out, a, b);
 }
 
-/* the same with the w cleared last */
+/* the same with the w cleared last: the original has both orders, and MWCC does not reorder this asm */
 #define VU0_CROSS2(out, a, b) \
     __asm__ __volatile__( \
     "lqc2 $vf4, 0(%1)\n" \
@@ -346,7 +353,7 @@ static inline float VU0_MaxDist(const void *a, const void *b)
     "sqc2 $vf23, 32(%0)\n" \
     "sqc2 $vf24, 48(%0)\n" \
         : : "r"(out), "r"(a), "r"(b) : "memory")
-/* VU0_MATMUL with the inputs first */
+/* VU0_MATMUL with the inputs first: MWCC takes the operands' registers in the order listed, and the original has both */
 #define VU0_MATMUL_S(out, a, b) \
     __asm__ __volatile__( \
     "lqc2 $vf1, 0(%0)\n" \
@@ -652,7 +659,7 @@ static inline void VU0_Identity(void *m)
     "sqc2 $vf23, 32(%0)\n" \
     "sqc2 $vf24, 48(%0)\n" \
         : : "r"(out), "r"(a), "r"(b) : "memory")
-/* VU0_MATMUL_RIGID with the inputs first */
+/* VU0_MATMUL_RIGID with the inputs first: as VU0_MATMUL_S */
 #define VU0_MATMUL_RIGID_S(out, a, b) \
     __asm__ __volatile__( \
     "lqc2 $vf1, 0(%0)\n" \
@@ -718,72 +725,6 @@ static inline void VU0_Identity(void *m)
 #else
 #define VEC4_COPY_ASM(dst, src) (*(dst) = *(src))
 #endif
-/* a copy constructor whose load MWCC schedules (even into the prologue) and
-   whose store the original makes through `this` in a register: the copy is
-   then not forwarded, the target is read back from memory. Not volatile:
-   the scheduler moves other code across it (FirstPersonCamera_Init) */
-#ifdef __MWERKS__
-#define VEC4_COPY_SQ(dst, src) \
-    { \
-        typedef unsigned int Q_ __attribute__((mode(TI))); \
-        Q_ q_ = *(const Q_ *)(src); \
-        __asm__("sq %0, 0(%1)" : : "r"(q_), "r"(dst) : "memory"); \
-    }
-#else
-#define VEC4_COPY_SQ(dst, src) (*(dst) = *(src))
-#endif
-/* VEC4_COPY_SQ with `this` taken before the load (the data's register is
-   created first): the address stays in its own register and is passed on
-   from there (`move $a1, $v1`; Wrecker_AddPoint) */
-#ifdef __MWERKS__
-#define VEC4_COPY_SQD(dst, src)     {         typedef unsigned int Q_ __attribute__((mode(TI)));         Q_ q_;         Vec4 *d_ = (dst);         q_ = *(const Q_ *)(src);         __asm__("sq %0, 0(%1)" : : "r"(q_), "r"(d_) : "memory");     }
-#else
-#define VEC4_COPY_SQD(dst, src) (*(dst) = *(src))
-#endif
-/* VEC4_COPY_SQD for 2-4 vectors in a row: the `this` pointers taken last
-   first, the copies made in order (SpringCollisionModel_AddContact) */
-#ifdef __MWERKS__
-#define VEC4_COPY_SQD2(d1, s1, d2, s2) \
-    { \
-        typedef unsigned int Q_ __attribute__((mode(TI))); \
-        Q_ q1_, q2_; \
-        Vec4 *d2_ = (d2), *d1_ = (d1); \
-        q1_ = *(const Q_ *)(s1); \
-        __asm__("sq %0, 0(%1)" : : "r"(q1_), "r"(d1_) : "memory"); \
-        q2_ = *(const Q_ *)(s2); \
-        __asm__("sq %0, 0(%1)" : : "r"(q2_), "r"(d2_) : "memory"); \
-    }
-#define VEC4_COPY_SQD3(d1, s1, d2, s2, d3, s3) \
-    { \
-        typedef unsigned int Q_ __attribute__((mode(TI))); \
-        Q_ q1_, q2_, q3_; \
-        Vec4 *d3_ = (d3), *d2_ = (d2), *d1_ = (d1); \
-        q1_ = *(const Q_ *)(s1); \
-        __asm__("sq %0, 0(%1)" : : "r"(q1_), "r"(d1_) : "memory"); \
-        q2_ = *(const Q_ *)(s2); \
-        __asm__("sq %0, 0(%1)" : : "r"(q2_), "r"(d2_) : "memory"); \
-        q3_ = *(const Q_ *)(s3); \
-        __asm__("sq %0, 0(%1)" : : "r"(q3_), "r"(d3_) : "memory"); \
-    }
-#define VEC4_COPY_SQD4(d1, s1, d2, s2, d3, s3, d4, s4) \
-    { \
-        typedef unsigned int Q_ __attribute__((mode(TI))); \
-        Q_ q1_, q2_, q3_, q4_; \
-        Vec4 *d4_ = (d4), *d3_ = (d3), *d2_ = (d2), *d1_ = (d1); \
-        q1_ = *(const Q_ *)(s1); \
-        __asm__("sq %0, 0(%1)" : : "r"(q1_), "r"(d1_) : "memory"); \
-        q2_ = *(const Q_ *)(s2); \
-        __asm__("sq %0, 0(%1)" : : "r"(q2_), "r"(d2_) : "memory"); \
-        q3_ = *(const Q_ *)(s3); \
-        __asm__("sq %0, 0(%1)" : : "r"(q3_), "r"(d3_) : "memory"); \
-        q4_ = *(const Q_ *)(s4); \
-        __asm__("sq %0, 0(%1)" : : "r"(q4_), "r"(d4_) : "memory"); \
-    }
-#else
-#define VEC4_COPY_SQD2(d1, s1, d2, s2) do { *(d1) = *(s1); *(d2) = *(s2); } while (0)
-#define VEC4_COPY_SQD3(d1, s1, d2, s2, d3, s3) do { *(d1) = *(s1); *(d2) = *(s2); *(d3) = *(s3); } while (0)
-#define VEC4_COPY_SQD4(d1, s1, d2, s2, d3, s3, d4, s4) do { *(d1) = *(s1); *(d2) = *(s2); *(d3) = *(s3); *(d4) = *(s4); } while (0)
-#endif
 #define VEC4_COPY_CTOR(dst, src) do { Vec4 *self_ = (dst); *self_ = *(src); } while (0)
 /* two vectors copy-constructed in a row: their `this` pointers are taken
    last first, the copies made in order */
@@ -806,8 +747,8 @@ static inline void VU0_Identity(void *m)
     "lqc2 $vf3, 32(%0)\n" \
     "lqc2 $vf4, 48(%0)\n" \
         : : "r"(m) : "memory")
-/* out = v (w taken as 1) through the matrix in vf1-vf4 */
-#define VU0_XFORM_LOADED(out, v) \
+/* out = v (w taken as 1) through the matrix in vf1-vf4 (m: the same one, for the C branch) */
+#define VU0_XFORM_LOADED(out, m, v) \
     __asm__ __volatile__( \
     "lqc2 $vf5, 0(%1)\n" \
     "vaddx.w $vf5, $vf0, $vf0x\n" \
@@ -974,6 +915,7 @@ static inline void VU0_MatMul_(void *out, const void *a, const void *b, int rigi
     for (i = 0; i < 4; i++)
         VU0V(out)[i] = o[i];
 }
+#define VU0_MatMul(out, a, b)           VU0_MatMul_((out), (a), (b), 0)
 #define VU0_MATMUL(out, a, b)           VU0_MatMul_((out), (a), (b), 0)
 #define VU0_MATMUL_S(out, a, b)         VU0_MatMul_((out), (a), (b), 0)
 #define VU0_MATMUL_RIGID(out, a, b)     VU0_MatMul_((out), (a), (b), 1)
@@ -997,6 +939,92 @@ static inline void VU0_InvertRigid_(void *out, const void *in)
 }
 #define VU0_INVERT_RIGID(out, m)        VU0_InvertRigid_((out), (m))
 #define VU0_TRANSLATE(m, v) ( VU0V(m)[3].x += VU0CV(v)->x, VU0V(m)[3].y += VU0CV(v)->y, VU0V(m)[3].z += VU0CV(v)->z )
+static inline float VU0_Dot3(const void *a, const void *b)
+{
+    const VU0V_ *p = VU0CV(a), *q = VU0CV(b);
+
+    return (p->x * q->x + p->y * q->y) + p->z * q->z;
+}
+#define VU0_DOT3_TO(r, a, b)    ((r) = VU0_Dot3((a), (b)))
+#define VU0_DOT4_TO(r, a, b)    ((r) = VU0_Dot4((a), (b)))
+#define VU0_MAXDIST_TO(r, a, b) ((r) = VU0_MaxDist((a), (b)))
+static inline float VU0_LenSq(const void *v)
+{
+    return VU0_Dot3(v, v);
+}
+static inline void VU0_ToLocalDir(void *out, const void *v, const void *m)
+{
+    const VU0V_ *r = VU0CV(m);
+    VU0V_ o;
+
+    o.x = VU0_Dot3(v, &r[0]); o.y = VU0_Dot3(v, &r[1]); o.z = VU0_Dot3(v, &r[2]); o.w = 1.0f;
+    *VU0V(out) = o;
+}
+#define VU0_TOLOCALDIR(out, v, m)   VU0_ToLocalDir((out), (v), (m))
+static inline void VU0_ToLocal(void *out, const void *p, const void *m)
+{
+    const VU0V_ *a = VU0CV(p), *t = VU0CV(m) + 3;
+    VU0V_ d;
+
+    d.x = a->x - t->x; d.y = a->y - t->y; d.z = a->z - t->z; d.w = 1.0f;
+    VU0_ToLocalDir(out, &d, m);
+}
+#define VU0_TOLOCAL(out, p, m)  VU0_ToLocal((out), (p), (m))
+#define VU0_LOADMAT(m)          ((void)0)
+static inline void VU0_XformLoaded_(void *out, const void *m, const void *v)
+{
+    VU0V_ p = *VU0CV(v);
+
+    p.w = 1.0f;
+    VU0_Transform4(out, &p, m);
+}
+#define VU0_XFORM_LOADED(out, m, v)     VU0_XformLoaded_((out), (m), (v))
+static inline void VU0_QuatToRot_(void *m, const void *q)
+{
+    const float *c = (const float *)q;                      /* c[0] the scalar part */
+    float s = 2.0f / (c[0] * c[0] + c[1] * c[1] + c[2] * c[2] + c[3] * c[3]);
+    float a = c[0] * s, x = c[1] * s, y = c[2] * s, z = c[3] * s;
+    float x1 = c[1], y1 = c[2], z1 = c[3];
+    VU0V_ *r = VU0V(m);
+
+    r[0].x = 1.0f - (y * y1 + z * z1); r[0].y = x * y1 + a * z1; r[0].z = x * z1 - a * y1; r[0].w = 0.0f;
+    r[1].x = x * y1 - a * z1; r[1].y = 1.0f - (x * x1 + z * z1); r[1].z = y * z1 + a * x1; r[1].w = 0.0f;
+    r[2].x = x * z1 + a * y1; r[2].y = y * z1 - a * x1; r[2].z = 1.0f - (x * x1 + y * y1); r[2].w = 0.0f;
+}
+#define VU0_QUAT_TO_ROT(m, q)   VU0_QuatToRot_((m), (q))
+static inline void VU0_MatScale(void *m, float k)
+{
+    int i;
+
+    for (i = 0; i < 16; i++)
+        ((float *)m)[i] *= k;
+}
+#define VU0_MATSCALE(m, s)      VU0_MatScale((m), *(s))
+/* vclipw.xyz: p outside its w on +x, -x, +y, -y, +z, -z (bits 0 .. 5) */
+static inline unsigned int VU0_ClipFlags(const void *v)
+{
+    const VU0V_ *p = VU0CV(v);
+    float w = __builtin_fabsf(p->w);
+
+    return (p->x > w) | (p->x < -w) << 1 | (p->y > w) << 2 | (p->y < -w) << 3 | (p->z > w) << 4 | (p->z < -w) << 5;
+}
+static inline unsigned int VU0_ProjectClip_(const void *m, const void *p, void *out)
+{
+    VU0V_ v;
+    unsigned int f;
+    float k;
+
+    VU0_Transform4(&v, p, m);
+    f = VU0_ClipFlags(&v);
+    if (out) {
+        k = 1.0f / v.w;
+        v.x *= k; v.y *= k; v.z *= k; v.w *= k;
+        *VU0V(out) = v;
+    }
+    return f;
+}
+#define VU0_PROJECT_CLIP(flags, m, p)           (*(flags) = VU0_ProjectClip_((m), (p), 0))
+#define VU0_PROJECT_CLIP_DIV(flags, m, p, out)  (*(flags) = VU0_ProjectClip_((m), (p), (out)))
 /* the basis builders: [up x fwd, up, fwd] with w 0, the position (w 1) */
 static inline void VU0_Basis_(void *out, const void *fwd, const void *up, const void *pos, int mode, int keep,
                               int exact)
@@ -1041,6 +1069,7 @@ static inline void VU0_Basis_(void *out, const void *fwd, const void *up, const 
 typedef struct { VU0Qword q[4]; } VU0Mat;
 #define VU0_MATASSIGN(dst, src)  (*(VU0Mat *)(dst) = *(const VU0Mat *)(src))
 #else
+typedef struct { VU0V_ q[4]; } VU0Mat;
 #define VU0_MATZERO(m)           __builtin_memset((m), 0, 64)
 #define VU0_MATASSIGN(dst, src)  __builtin_memcpy((dst), (src), 64)
 #endif

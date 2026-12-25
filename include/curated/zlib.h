@@ -1,9 +1,8 @@
-/* zlib.h - the zlib the game links (version "1.0", the 1.0.4-era code; our
- * curated copies of its modules adler32.cpp .. zutil.cpp, 0x3458f0-0x34cfbf,
- * linked in alphabetical order; the functions no one calls - deflateInit2_
- * (inlined into deflateInit_), deflateSetDictionary, deflateParams,
- * deflateCopy, inflateSetDictionary, inflateSync, zlibVersion, zError -
- * were dropped by the linker). This compiler's long is 64 bits, so uLong
+/* zlib.h - what the game uses of the zlib it links (version 1.0, the ten
+ * files of src/zlib, 0x3458f0-0x34cfbf, linked in alphabetical order; the
+ * functions no one calls - deflateSetDictionary, deflateParams, deflateCopy,
+ * inflateSetDictionary, inflateSync, z_error - were dropped by the linker).
+ * This compiler's long is 64 bits, so uLong
  * is and the z_stream is 0x48 bytes. Used by ZLibCompression.cpp and
  * DataAccess.cpp (the archives' blocks).
  */

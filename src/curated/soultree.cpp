@@ -25,6 +25,7 @@
 #include "curated/psx_render.h"                /* Mem_*, strlen, stricmp, Stream_Read */
 #include "curated/vec4_make.h"
 #include "curated/v4.h"                 /* V4: the vector class */
+#include "curated/vu0_ops.h"
 
 /* the vector header's per-TU block (unused here; dynamically initialised: the original's __sinit) */
 static V4 s_origin = V4(0.0f, 0.0f, 0.0f, 1.0f);     /* 0x00489080 (not used) */
@@ -106,46 +107,14 @@ static inline void Mat_Copy(Vec4 *out, const Vec4 *m)
    read), row 3 a point; out may be a or b */
 static inline void Mat_Mul(Vec4 *out, const Vec4 *a, const Vec4 *b)
 {
-#ifdef __MWERKS__
     VU0_MATMUL_RIGID(out, a, b);
-#else
-    Vec4 r[4];
-    s32  i;
-
-    for (i = 0; i < 4; i++) {
-        {
-            Vec4 t_;
-            VEC4_SET(&t_, a[i].x * b[0].x + a[i].y * b[1].x + a[i].z * b[2].x, a[i].x * b[0].y + a[i].y * b[1].y + a[i].z * b[2].y, a[i].x * b[0].z + a[i].y * b[1].z + a[i].z * b[2].z, a[i].x * b[0].w + a[i].y * b[1].w + a[i].z * b[2].w);
-            r[i] = t_;
-        }
-    }
-    r[3].x += a[3].w * b[3].x;
-    r[3].y += a[3].w * b[3].y;
-    r[3].z += a[3].w * b[3].z;
-    r[3].w += a[3].w * b[3].w;
-    Mat_Copy(out, r);
-#endif
 }
 
 /* the inverse of a rigid transform: the rotation transposed (the rows'
    w kept), the position -p R^T */
 static inline void Mat_InvertRigid(Vec4 *out, const Vec4 *m)
 {
-#ifdef __MWERKS__
     VU0_INVERT_RIGID(out, m);
-#else
-    Vec4 r[4];
-
-    r[0].x = m[0].x; r[0].y = m[1].x; r[0].z = m[2].x; r[0].w = m[0].w;
-    r[1].x = m[0].y; r[1].y = m[1].y; r[1].z = m[2].y; r[1].w = m[1].w;
-    r[2].x = m[0].z; r[2].y = m[1].z; r[2].z = m[2].z; r[2].w = m[2].w;
-    {
-        Vec4 t_;
-        VEC4_SET(&t_, -(m[3].x * r[0].x + m[3].y * r[1].x + m[3].z * r[2].x), -(m[3].x * r[0].y + m[3].y * r[1].y + m[3].z * r[2].y), -(m[3].x * r[0].z + m[3].y * r[1].z + m[3].z * r[2].z), m[3].w);
-        r[3] = t_;
-    }
-    Mat_Copy(out, r);
-#endif
 }
 
 static inline void Vec3_Cross(Vec4 *out, const Vec4 *a, const Vec4 *b)
@@ -465,25 +434,7 @@ void SoultreeObject_GetLocalAxes(SoultreeObject *self, Vec4 *fwd, Vec4 *up)
    the way; its scalar part is x (vector y, z, w). The position is kept. */
 void SoultreeObject_SetRotation(SoultreeObject *self, const Vec4 *q)
 {
-#ifdef __MWERKS__
     VU0_QUAT_TO_ROT(self->local, q);
-#else
-    float s = 2.0f / (q->x * q->x + q->y * q->y + q->z * q->z + q->w * q->w);
-    float x = q->x * s, y = q->y * s, z = q->z * s, w = q->w * s;
-    Vec4 *r = self->local;
-    r[0].x = 1.0f - (z * q->z + w * q->w);
-    r[0].y = z * q->y + x * q->w;
-    r[0].z = w * q->y - x * q->z;
-    r[0].w = 0.0f;
-    r[1].x = z * q->y - x * q->w;
-    r[1].y = 1.0f - (y * q->y + w * q->w);
-    r[1].z = x * q->y + w * q->z;
-    r[1].w = 0.0f;
-    r[2].x = x * q->z + w * q->y;
-    r[2].y = w * q->z - x * q->y;
-    r[2].z = 1.0f - (y * q->y + z * q->z);
-    r[2].w = 0.0f;
-#endif
     SoultreeObject_Invalidate(self);
 }
 
@@ -590,11 +541,9 @@ void SoultreeObject_SetPositionXYZ(SoultreeObject *self, float x, float y, float
 }
 
 /* 0x001657c0 (60 B) the local position (p passed by value) */
-void SoultreeObject_SetPositionVal(SoultreeObject *self, const Vec4 *p)
+void SoultreeObject_SetPositionVal(SoultreeObject *self, Vec4Arg v)
 {
-    Vec4 v;
 
-    VEC4_COPY_ASM(&v, p);
 
     self->local[3].x = v.x;
     self->local[3].y = v.y;
@@ -846,66 +795,6 @@ static inline void Mat_AxisRotation(Vec4 *r, float x, float y, float z, float c,
 static Vec4 s_rotAxis = { 0.0f, 0.0f, 0.0f, 0.0f };      /* 0x004890c0 */
 static Vec4 s_rotCS = { 0.0f, 0.0f, 0.0f, 0.0f };        /* 0x004890d0 */
 
-#ifdef __MWERKS__
-/* m (its rotation rows) turned about the unit of axis.xyz by cs = (cos, sin, 1 - cos):
-   the rotation built in r, then each row of m through it; m[3] kept */
-#define VU0_ROTATE_LOCAL(m, axis, cs, r) \
-    __asm__ __volatile__( \
-    "lqc2 $vf20, 48(%1)\n" \
-    "lqc2 $vf1, 0(%2)\n" \
-    "lqc2 $vf30, 0(%3)\n" \
-    "vmul.xyz $vf2, $vf1, $vf1\n" \
-    "vaddy.x $vf2, $vf2, $vf2y\n" \
-    "vaddz.x $vf2, $vf2, $vf2z\n" \
-    "vrsqrt $Q, $vf0w, $vf2x\n" \
-    "vsub.wxyz $vf3, $vf0, $vf0\n" \
-    "vaddw.wxyz $vf3, $vf3, $vf1w\n" \
-    "vwaitq\n" \
-    "vmulq.xyz $vf3, $vf1, $Q\n" \
-    "vmuly.xyz $vf4, $vf3, $vf30y\n" \
-    "vmulx.xyz $vf11, $vf3, $vf3x\n" \
-    "vmulz.xyz $vf11, $vf11, $vf30z\n" \
-    "vaddx.x $vf11, $vf11, $vf30x\n" \
-    "vaddz.y $vf11, $vf11, $vf4z\n" \
-    "vsuby.z $vf11, $vf11, $vf4y\n" \
-    "vsub.w $vf11, $vf11, $vf11\n" \
-    "vmuly.xyz $vf12, $vf3, $vf3y\n" \
-    "vmulz.xyz $vf12, $vf12, $vf30z\n" \
-    "vsubz.x $vf12, $vf12, $vf4z\n" \
-    "vaddx.y $vf12, $vf12, $vf30x\n" \
-    "vaddx.z $vf12, $vf12, $vf4x\n" \
-    "vsub.w $vf12, $vf12, $vf12\n" \
-    "vmulz.xyz $vf13, $vf3, $vf3z\n" \
-    "vmulz.xyz $vf13, $vf13, $vf30z\n" \
-    "vaddy.x $vf13, $vf13, $vf4y\n" \
-    "vsubx.y $vf13, $vf13, $vf4x\n" \
-    "vaddx.z $vf13, $vf13, $vf30x\n" \
-    "vsub.w $vf13, $vf13, $vf13\n" \
-    "sqc2 $vf11, 0(%0)\n" \
-    "sqc2 $vf12, 16(%0)\n" \
-    "sqc2 $vf13, 32(%0)\n" \
-    "sqc2 $vf0, 48(%0)\n" \
-    "lqc2 $vf4, 0(%1)\n" \
-    "lqc2 $vf5, 16(%1)\n" \
-    "lqc2 $vf6, 32(%1)\n" \
-    "lqc2 $vf7, 48(%1)\n" \
-    "addi $8, %1, 0\n" \
-    "addi $9, %0, 0\n" \
-    "addi $10, $0, 4\n" \
-    "brotl_loop:\n" \
-    "lqc2 $vf8, 0($9)\n" \
-    "vmulax.wxyz $ACC, $vf4, $vf8x\n" \
-    "vmadday.wxyz $ACC, $vf5, $vf8y\n" \
-    "vmaddaz.wxyz $ACC, $vf6, $vf8z\n" \
-    "vmaddw.wxyz $vf9, $vf7, $vf8w\n" \
-    "sqc2 $vf9, 0($8)\n" \
-    "addi $10, $10, -1\n" \
-    "addi $9, $9, 16\n" \
-    "addi $8, $8, 16\n" \
-    "bne $0, $10, brotl_loop\n" \
-    "sqc2 $vf20, 48(%1)\n" \
-        : : "r"(r), "r"(m), "r"(axis), "r"(cs) : "$8", "$9", "$10", "memory")
-#endif
 static inline void RotateLocal(SoultreeObject *self, const Vec4 *axis, float y, float z, float c, float s)
 {
     Vec4 r[4], ax = s_rotAxis;                  /* (the statics' w unused) */
@@ -918,29 +807,7 @@ static inline void RotateLocal(SoultreeObject *self, const Vec4 *axis, float y, 
     cs.x = c;
     cs.y = s;
     cs.z = 1.0f - c;
-#ifdef __MWERKS__
     VU0_ROTATE_LOCAL(self->local, &ax, &cs, r);
-#else
-    {
-        Vec4 pos = self->local[3], a, row;
-        float t = cs.z;
-        s32 i;
-
-        VU0_Normalize(&a, &ax);
-        r[0].x = a.x * a.x * t + cs.x; r[0].y = a.y * t * a.x + a.z * cs.y; r[0].z = a.z * a.x * t - a.y * cs.y; r[0].w = 0.0f;
-        r[1].x = a.x * a.y * t - a.z * cs.y; r[1].y = a.y * a.y * t + cs.x; r[1].z = a.z * a.y * t + a.x * cs.y; r[1].w = 0.0f;
-        r[2].x = a.x * a.z * t + a.y * cs.y; r[2].y = a.y * t * a.z - a.x * cs.y; r[2].z = a.z * a.z * t + cs.x; r[2].w = 0.0f;
-        VU0_SET_DEFAULT(&r[3]);
-        for (i = 0; i < 4; i++) {
-            VU0_Transform(&row, &r[i], self->local);
-            row.w = 0.0f;
-            r[i] = row;
-        }
-        for (i = 0; i < 3; i++)
-            self->local[i] = r[i];
-        self->local[3] = pos;
-    }
-#endif
 }
 
 /* 0x00165e60 (336 B) turns the local axes about axis (in the local frame)
@@ -987,11 +854,9 @@ void SoultreeObject_SetAxisAngle(SoultreeObject *self, float x, float y, float z
 }
 
 /* 0x001662b0 (52 B) SetAxisAngle with the axis as a vector (by value) */
-void SoultreeObject_SetAxisAngleV(SoultreeObject *self, const Vec4 *axis, float angle)
+void SoultreeObject_SetAxisAngleV(SoultreeObject *self, Vec4Arg a, float angle)
 {
-    Vec4 a;
 
-    VEC4_COPY_SQ(&a, axis);
 
     SoultreeObject_SetAxisAngle(self, a.x, a.y, a.z, angle);
 }
@@ -1499,16 +1364,7 @@ void SoultreeObject_GrowBox(SoultreeObject *self, s32 *any, Vec4 *lo, Vec4 *hi, 
         Mat_RotateDir(&ex, m, &ex);
         Mat_RotateDir(&ey, m, &ey);
         Mat_RotateDir(&ez, m, &ez);
-        __asm__ __volatile__(
-            "lqc2 $vf1, 0(%0)\n" "lqc2 $vf2, 0(%1)\n" "lqc2 $vf3, 0(%2)\n"
-            "vabs.xyz $vf4, $vf1\n" "vabs.xyz $vf5, $vf2\n" "vabs.xyz $vf6, $vf3\n"
-            "lqc2 $vf8, 0(%3)\n" "lw $8, 0(%4)\n"
-            "vadda.xyz $ACC, $vf4, $vf5\n" "vmaddw.xyz $vf7, $vf6, $vf0w\n"
-            "lqc2 $vf11, 0(%5)\n" "lqc2 $vf12, 0(%6)\n"
-            "vsub.xyz $vf9, $vf8, $vf7\n" "vadd.xyz $vf10, $vf8, $vf7\n" "beqz $8, 1f\n" "nop\n"
-            "vmini.wxyz $vf9, $vf9, $vf11\n" "vmax.wxyz $vf10, $vf10, $vf12\n"
-            "1:\n" "addi $9, $0, 1\n" "sqc2 $vf9, 0(%5)\n" "sqc2 $vf10, 0(%6)\n" "sw $9, 0(%4)\n"
-            : : "r"(&ex), "r"(&ey), "r"(&ez), "r"(&c), "r"(any), "r"(lo), "r"(hi) : "memory", "$8", "$9");
+        VU0_GROW_BOX(any, lo, hi, &c, &ex, &ey, &ez);
     }
     if (recurse) {
         for (child = self->firstChild; child != NULL; child = child->next)
@@ -1740,6 +1596,8 @@ int GameObject_RenderPost3D(struct GameObject *);
 int GameObject_Restore(struct GameObject *);
 int GameObject_Slot13(struct GameObject *);
 int GameObject_TickInactive(struct GameObject *, float);
+void *SoultreeObject_vtable[] = {             /* 0x00452f00 */
+    (void *)SoultreeObject_typeinfo, 0 };
 void *SoultreeObject_vtable_8[] = {           /* 0x00452f08 */
     (void *)SoultreeObject_typeinfo, (void *)-8, (void *)SoultreeObject_DtorThunk, (void *)BaseObject_AddRef,
     (void *)GameObject_Release, (void *)BaseObject_RefCount, (void *)SoultreeObject_DeactivateThunk,

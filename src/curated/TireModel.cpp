@@ -31,7 +31,7 @@
 #include "curated/v4.h"
 
 extern void  SoultreeObject_GetPosition(SoultreeObject *self, Vec4 *p);         /* 0x00165ad0: local */
-extern void  SoultreeObject_SetPositionVal(SoultreeObject *self, const Vec4 *p); /* 0x001657c0 */
+extern void  SoultreeObject_SetPositionVal(SoultreeObject *self, Vec4Arg p); /* 0x001657c0 */
 extern void  SoultreeObject_GetLocalAxes(SoultreeObject *self, Vec4 *fwd, Vec4 *up); /* 0x00165330 */
 extern void  SoultreeObject_DirToWorld(Vec4 *out, SoultreeObject *self, const Vec4 *v); /* 0x001662f0 */
 extern void  SoultreeObject_PointToWorld(Vec4 *out, SoultreeObject *self, const Vec4 *p); /* 0x00166370 */
@@ -70,14 +70,7 @@ static inline void Vec4_Default(Vec4 *v)
 /* the rows of the identity (VU0) */
 static inline void Mat_Identity(Vec4 *m)
 {
-#ifdef __MWERKS__
     VU0_IDENTITY(m);
-#else
-    Vec4_Default(&m[3]);
-    m[2].x = 0.0f; m[2].y = 0.0f; m[2].z = 1.0f; m[2].w = 0.0f;
-    m[0].x = 1.0f; m[0].y = 0.0f; m[0].z = 0.0f; m[0].w = 0.0f;
-    m[1].x = 0.0f; m[1].y = 1.0f; m[1].z = 0.0f; m[1].w = 0.0f;
-#endif
 }
 
 /* min.s / max.s (inlined) */
@@ -119,31 +112,16 @@ static inline void Sub3(Vec4 *out, const Vec4 *a, const Vec4 *b)
 /* xyz . xyz (VU0) */
 static inline float Dot3(const Vec4 *a, const Vec4 *b)
 {
-#ifdef __MWERKS__
     float r_;
 
     VU0_DOT3_TO(r_, a, b);
     return r_;
-#else
-    return (a->x * b->x + a->y * b->y) + a->z * b->z;
-#endif
 }
 
 /* a x b, w 0 (VU0 outer product) */
 static inline void Vec4_Cross(Vec4 *r, const Vec4 *a, const Vec4 *b)
 {
-#ifdef __MWERKS__
     VU0_Cross(r, a, b);
-#else
-    float x = a->y * b->z - b->y * a->z;
-    float y = a->z * b->x - b->z * a->x;
-    float z = a->x * b->y - b->x * a->y;
-
-    r->x = x;
-    r->y = y;
-    r->z = z;
-    r->w = 0.0f;
-#endif
 }
 
 /* xyz == xyz (inlined) */
@@ -735,7 +713,7 @@ void TireModel_UpdateNode(TireModel *self, float dt)
             p = *(V4 *)&self->offset - *(V4 *)&self->down * c;
         }
         self->extension = 1.0f - self->compression * self->invTravel;
-        SoultreeObject_SetPositionVal(self->node, &p);
+        SoultreeObject_SetPositionVal(self->node, VEC4_ARG(&p));
         self->shownCompression = self->compression;
     }
 }

@@ -33,7 +33,6 @@
  * callee never writes that argument, so the descriptor-replacement branches
  * in AcquireShaderInstances never run in this build.
  */
-#define CURATED_FTOI_STORE_N                   /* FTOI_STORE_N (curated/game_object.h) */
 #include "curated/game_object.h"
 #include "curated/psx_render.h"
 #include "curated/vtables.h"
@@ -547,12 +546,12 @@ s32 ShaderDescriptor_GetFrame(PSXShaderDescriptor *self, s32 layer)
     if (v != NULL) {
         for (i = 0; i < v->count; i++) {
             if (v->rows[i].anim != NULL && v->rows[i].anim->layerFrame[layer] != NULL) {
-                FTOI_STORE_N(f, v->rows[i].anim->layerFrame[layer]->frame);
+                FTOI_STORE_S(f, v->rows[i].anim->layerFrame[layer]->frame);
                 return f;
             }
         }
     } else if (self->anim != NULL && self->anim->layerFrame[layer] != NULL) {
-        FTOI_STORE_N(g, self->anim->layerFrame[layer]->frame);
+        FTOI_STORE_S(g, self->anim->layerFrame[layer]->frame);
         return g;
     }
     return 0;

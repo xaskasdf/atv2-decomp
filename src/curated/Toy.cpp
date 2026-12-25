@@ -41,7 +41,7 @@ extern SoultreeNode *SoultreeObject_FindByName(SoultreeNode *self, const char *n
 extern float sqrtf(float x);                                                    /* VU0 rsqrt */
 extern float FastAcosPrecise(float x);                                          /* 0x001ab720 */
 extern void  SoultreeObject_GetPosition(SoultreeNode *self, Vec4 *p);           /* 0x00165ad0 */
-extern void  SoultreeObject_SetPositionVal(SoultreeNode *self, const Vec4 *p);  /* 0x001657c0 */
+extern void  SoultreeObject_SetPositionVal(SoultreeNode *self, Vec4Arg p);  /* 0x001657c0 */
 extern void  SoultreeObject_GetAxesIn(SoultreeNode *self, SoultreeNode *space, Vec4 *fwd,
                                       Vec4 *up);                                /* 0x00165420 */
 extern void  SoultreeObject_SetOrientationIn(SoultreeNode *self, SoultreeNode *space,
@@ -2518,28 +2518,28 @@ int SceneParticleEmitter_Attach(SceneParticleEmitter *self, BasicScene *scene, G
 {
     switch (self->type) {
     case EMITTER_SMOKE:
-        EMITTER_ATTACH(SmokeParticleEmitter, ParticleEmitter_SetPosition((ParticleEmitter *)em, &self->data->offset));
+        EMITTER_ATTACH(SmokeParticleEmitter, ParticleEmitter_SetPosition((ParticleEmitter *)em, VEC4_ARG(&self->data->offset)));
         break;
     case EMITTER_DUST:
-        EMITTER_ATTACH(DustParticleEmitter, DustParticleEmitter_SetPositionScale(em, 0.5f, &self->data->offset));
+        EMITTER_ATTACH(DustParticleEmitter, DustParticleEmitter_SetPositionScale(em, 0.5f, VEC4_ARG(&self->data->offset)));
         break;
     case EMITTER_SPARK:
-        EMITTER_ATTACH(SparkParticleEmitter, ParticleEmitter_SetPosition((ParticleEmitter *)em, &self->data->offset));
+        EMITTER_ATTACH(SparkParticleEmitter, ParticleEmitter_SetPosition((ParticleEmitter *)em, VEC4_ARG(&self->data->offset)));
         break;
     case EMITTER_FIRE:
-        EMITTER_ATTACH(FireParticleEmitter, ParticleEmitter_SetPosition((ParticleEmitter *)em, &self->data->offset));
+        EMITTER_ATTACH(FireParticleEmitter, ParticleEmitter_SetPosition((ParticleEmitter *)em, VEC4_ARG(&self->data->offset)));
         break;
     case EMITTER_EXPLOSION:
-        EMITTER_ATTACH(ExplosionParticleEmitter, ParticleEmitter_SetPosition((ParticleEmitter *)em, &self->data->offset));
+        EMITTER_ATTACH(ExplosionParticleEmitter, ParticleEmitter_SetPosition((ParticleEmitter *)em, VEC4_ARG(&self->data->offset)));
         break;
     case EMITTER_FIREWORK:
-        EMITTER_ATTACH(FireworkParticleEmitter, ParticleEmitter_SetPosition((ParticleEmitter *)em, &self->data->offset));
+        EMITTER_ATTACH(FireworkParticleEmitter, ParticleEmitter_SetPosition((ParticleEmitter *)em, VEC4_ARG(&self->data->offset)));
         break;
     case EMITTER_FOG:
         EMITTER_ATTACH_FIXED(FogParticleEmitter);
         break;
     case EMITTER_SNOW:
-        EMITTER_ATTACH(SnowParticleEmitter, ParticleEmitter_SetPosition((ParticleEmitter *)em, &self->data->offset));
+        EMITTER_ATTACH(SnowParticleEmitter, ParticleEmitter_SetPosition((ParticleEmitter *)em, VEC4_ARG(&self->data->offset)));
         break;
     default:
         return 0;
@@ -2809,7 +2809,7 @@ void CameraFacingObjects_Create(ToyList *self, BasicScene *scene)
             if (VCALL(model, vptr, RO_SLOT_LOAD, int (*)(SoultreeNode *, const char *, s32, s32))(
                     model, path, 0, 1) != 0) {
                 Str_CopyMax(model->name, path, 0x3f);
-                SoultreeObject_SetPositionVal(model, &((CameraFacingObject *)self->items[i])->pos);
+                SoultreeObject_SetPositionVal(model, VEC4_ARG(&((CameraFacingObject *)self->items[i])->pos));
                 o = (CameraFacingObject *)self->items[i];
                 SoultreeObject_SetOrientation(model, &o->look, &o->up, 1, 0, 0);
                 SoultreeObject_InsertInSpace(model, scene->visSpaces[scene->zone], 1);
@@ -2850,18 +2850,7 @@ void CameraFacingObjects_Create(ToyList *self, BasicScene *scene)
 /* v / |v| (VU0 RSQRT; the w kept) (inlined) */
 static inline Vec4 Normalize3(const Vec4 *v)
 {
-#ifdef __MWERKS__
     VU0_NORMALIZE(v, v);
-#else
-    float k = 1.0f / sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
-    Vec4 r;
-
-    r.x = v->x * k;
-    r.y = v->y * k;
-    r.z = v->z * k;
-    r.w = v->w;
-    return r;
-#endif
 }
 
 /* a x b, w 0 (VU0 OPMULA, OPMSUB) (inlined) */
@@ -3365,6 +3354,8 @@ static const void *Triggers_typeinfo[2] = { "Triggers", Triggers_typeinfo_bases 
 static const void *BasicTrigger_typeinfo[2] = { "BasicTrigger", 0 };        /* 0x0042f580 */
 static const void *BasicTriggerActionCreation_typeinfo[2] = { "BasicTriggerActionCreation", 0 }; /* 0x0042f5b0 */
 static const void *BasicTriggerAction_typeinfo[2] = { "BasicTriggerAction", 0 };  /* 0x0042f5f8 */
+void *BasicTriggerAction_vtable[4] = {        /* 0x00459160 pure */
+    (void *)BasicTriggerAction_typeinfo, 0, 0, 0 };
 static const void *ParticlesTriggerAction_typeinfo_bases[] = { /* 0x0042f600 */
     (void *)BasicTriggerAction_typeinfo, 0, 0, 0,
 };

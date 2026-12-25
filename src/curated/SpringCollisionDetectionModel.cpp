@@ -39,8 +39,8 @@ extern void  Terrain_GetGround(struct Terrain *self, Vec4 *pos, Vec4 *normal, s3
 
 /* the spring model (SpringCollisionModel.cpp) */
 extern void  SpringCollisionModel_AddContact(SpringCollisionModel *self, s32 isNew,
-                                             const Vec4 *from, const Vec4 *to,
-                                             const Vec4 *normal, const Vec4 *point, u32 group,
+                                             Vec4Arg from, Vec4Arg to,
+                                             Vec4Arg normal, Vec4Arg point, u32 group,
                                              PhysicsRigidBody *other, SoultreeNode *node,
                                              s32 surface);                      /* FUN_00194820 */
 extern void  SpringCollisionModel_ClearContacts(SpringCollisionModel *self);   /* FUN_001948f0 */
@@ -201,9 +201,9 @@ void SpringCollisionDetectionModel_OnContact(CollisionObject *self, CollisionObj
         /* each segment as it is */
         segs = (RayHits *)coll->hit;
         for (i = 0; i < segs->segCount; i++)
-            SpringCollisionModel_AddContact(springs, isNew, &segs->segs[i * 2],
-                                            &segs->segs[i * 2 + 1], &segs->normals[i],
-                                            &segs->points[i], group, otherBody,
+            SpringCollisionModel_AddContact(springs, isNew, VEC4_ARG(&segs->segs[i * 2]),
+                                            VEC4_ARG(&segs->segs[i * 2 + 1]), VEC4_ARG(&segs->normals[i]),
+                                            VEC4_ARG(&segs->points[i]), group, otherBody,
                                             SEGS_NODE(coll), surface);
         break;
     case COLL_RAYS: {
@@ -217,8 +217,8 @@ void SpringCollisionDetectionModel_OnContact(CollisionObject *self, CollisionObj
             p = (V4 &)RAY_ORIGINS(coll)[i] + (V4 &)RAY_DIRS(coll)[i] * RAY_LENGTHS(coll)[i];
             V4_ToLocalTo(to, p, body->model->world);
             V4_ToLocalTo(from, (V4 &)RAY_ORIGINS(coll)[i], body->model->world);
-            SpringCollisionModel_AddContact(springs, isNew, &from, &to, &rays->normals[i],
-                                            &rays->points[i], group, otherBody,
+            SpringCollisionModel_AddContact(springs, isNew, VEC4_ARG(&from), VEC4_ARG(&to), VEC4_ARG(&rays->normals[i]),
+                                            VEC4_ARG(&rays->points[i]), group, otherBody,
                                             RAY_NODES(coll)[i], surface);
         }
         break;
@@ -232,8 +232,8 @@ void SpringCollisionDetectionModel_OnContact(CollisionObject *self, CollisionObj
         for (i = 0; i < sphere->count; i++) {
             V4 p = (V4 &)sphere->centre - (V4 &)sphere->normals[i] * SPHERE_RADIUS(coll);
             V4_ToLocalTo(to, p, body->model->world);
-            SpringCollisionModel_AddContact(springs, isNew, &from, &to, &sphere->normals[i],
-                                            &sphere->points[i], group, otherBody,
+            SpringCollisionModel_AddContact(springs, isNew, VEC4_ARG(&from), VEC4_ARG(&to), VEC4_ARG(&sphere->normals[i]),
+                                            VEC4_ARG(&sphere->points[i]), group, otherBody,
                                             SPHERE_NODE(coll), surface);
         }
         break;
@@ -297,10 +297,8 @@ struct RaySegment {
    OnContact, and is in the physics objects' group. */
 void SpringCollisionDetectionModel_Init(SpringCollisionDetectionModel *self,
                                         SpringCollisionModel *springs, struct Terrain *terrain,
-                                        s32 dynamic, s32 fixed, const Vec4 *origin, void *space)
+                                        s32 dynamic, s32 fixed, Vec4Arg o, void *space)
 {
-    Vec4 o;
-    VEC4_COPY_SQ(&o, origin);
     CollisionObject *coll;
     s32              n, i;
 

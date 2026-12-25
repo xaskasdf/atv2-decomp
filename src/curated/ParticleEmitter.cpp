@@ -272,10 +272,8 @@ void ParticleEmitter_SetGroup(ParticleEmitter *self, Particles *group)
 }
 
 /* 0x0019ab90 (40 B) */
-void ParticleEmitter_SetPosition(ParticleEmitter *self, const Vec4 *p)
+void ParticleEmitter_SetPosition(ParticleEmitter *self, Vec4Arg v)
 {
-    Vec4 v;
-    VEC4_COPY_SQ(&v, p);
 
     self->prevPos = self->pos;
     self->pos = v;

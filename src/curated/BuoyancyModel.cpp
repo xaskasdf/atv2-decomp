@@ -43,15 +43,7 @@ static inline void Vec4_Default(Vec4 *v)
 /* a x b, w 0 (VU0 OPMULA, OPMSUB) */
 static inline void Cross3(Vec4 *out, const Vec4 *a, const Vec4 *b)
 {
-#ifdef __MWERKS__
     VU0_CROSS(out, a, b);
-#else
-    Vec4 r;
-
-    VEC4_SET(&r, a->y * b->z - a->z * b->y, a->z * b->x - a->x * b->z,
-             a->x * b->y - a->y * b->x, 0.0f);
-    *out = r;
-#endif
 }
 
 /* a model's direction / point in its frame, a point in the world, as temporaries */
@@ -179,23 +171,21 @@ void BuoyancyModel_SetParams(BuoyancyModel *self, float maxDepth, float fastStif
 }
 
 /* the two points' x, y and z equal (inlined) */
-static inline int Vec4_Equal3(const Vec4 *a, const Vec4 *b)
+static inline int Vec4_Equal3(const Vec4 &a, const Vec4 &b)
 {
-    return a->x == b->x && a->y == b->y && a->z == b->z;
+    return a.x == b.x && a.y == b.y && a.z == b.z;
 }
 
 /* 0x0033dbd0 (444 B) a point p on node (unless there is one already) */
-void BuoyancyModel_AddPoint(BuoyancyModel *self, const Vec4 *p, SoultreeNode *node)
+void BuoyancyModel_AddPoint(BuoyancyModel *self, Vec4Arg v, SoultreeNode *node)
 {
-    Vec4 v;
-    VEC4_COPY_SQ(&v, p);
     BuoyancyPoint *pt;
     s32 found = 0;
     s32 i;
 
     for (i = 0; i < self->count; i++) {
         pt = &self->points[i];
-        if (Vec4_Equal3(&v, &pt->local) && node == pt->node)
+        if (Vec4_Equal3(v, pt->local) && node == pt->node)
             found = 1;
     }
     if (found)

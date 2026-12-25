@@ -43,6 +43,7 @@
 #include "curated/v4.h"                 /* V4: the vector class */
 #include "curated/physics_object.h"     /* Quat */
 #include "curated/quat_matrix.h"
+#include "curated/vu0_ops.h"
 
 extern "C" char *strncpy(char *dst, const char *src, u32 n);                       /* 0x00370160 */
 extern "C" char *strrchr(const char *s, int c);                                     /* inlined */
@@ -59,7 +60,7 @@ typedef union UIKeys4 {
     s32 k[4];
     unsigned int q __attribute__((mode(TI)));
 } UIKeys4;
-extern UIKeys4 g_repeatedKeys;                  /* 0x00408660 the directions (15, 13, 12, 14) */
+UIKeys4 g_repeatedKeys = { { 15, 13, 12, 14 } };    /* 0x00408660 the directions */
 /* the UI packet of a rider's choices */
 struct NetRider {
     u8  head[0x20];             /* +0x00 the type, the flags and the selection */
@@ -12793,7 +12794,7 @@ extern int   sceCdReadClock(void *clock);                                       
 extern void  srand(u32 seed);                                                   /* 0x0036e788 */
 extern void  SoultreeObject_SetLocalMatrix(SoultreeObject *self, const Vec4 *m); /* 0x00165c40 */
 extern void  SoultreeObject_SetRotation(SoultreeObject *self, const Vec4 *q);   /* 0x00165380 */
-extern void  SoultreeObject_SetPositionVal(SoultreeNode *self, const Vec4 *p);   /* 0x001657c0 */
+extern void  SoultreeObject_SetPositionVal(SoultreeNode *self, Vec4Arg p);   /* 0x001657c0 */
 extern void  SoultreeObject_Hide(SoultreeNode *self);                            /* 0x00166950 */
 extern void  SoultreeObject_Show(SoultreeNode *self);                            /* 0x00166970 */
 extern void  SoultreeObject_InsertInSpace(SoultreeNode *self, void *space, s32 mode); /* 0x00168080 */
@@ -12902,69 +12903,6 @@ static inline Vec4 QuadzillaUIPages_Row(const UIMat *m, s32 i)
     return r;
 }
 
-#ifdef __MWERKS__
-/* VU0_BASIS_C (vu0.h) with out the first operand (the registers are taken in
-   the operands' order: out, mode, keep, x, y, z, pos) */
-#define UIP_BASIS(out, x, y, z, pos, mode, keep) \
-    __asm__ __volatile__( \
-    "lqc2 $vf1, 0(%3)\n" \
-    "lqc2 $vf2, 0(%4)\n" \
-    "lqc2 $vf3, 0(%5)\n" \
-    "lqc2 $vf4, 0(%6)\n" \
-    "addi $9, $0, 1\n" \
-    "addi $8, $0, 2\n" \
-    "bne %1, $9, uipbasis_norm\n" \
-    "nop\n" \
-    "vopmula.xyz $ACC, $vf2, $vf3\n" \
-    "vopmsub.xyz $vf5, $vf3, $vf2\n" \
-    "vsub.w $vf5, $vf5, $vf5\n" \
-    "bne %2, $9, uipbasis_keep\n" \
-    "nop\n" \
-    "vopmula.xyz $ACC, $vf3, $vf5\n" \
-    "vopmsub.xyz $vf2, $vf5, $vf3\n" \
-    "vsub.w $vf2, $vf2, $vf2\n" \
-    "b uipbasis_norm\n" \
-    "nop\n" \
-    "uipbasis_keep:\n" \
-    "vopmula.xyz $ACC, $vf5, $vf2\n" \
-    "vopmsub.xyz $vf3, $vf2, $vf5\n" \
-    "vsub.w $vf3, $vf3, $vf3\n" \
-    "b uipbasis_norm\n" \
-    "nop\n" \
-    "uipbasis_norm:\n" \
-    "vmul.xyz $vf5, $vf2, $vf2\n" \
-    "vaddy.x $vf5, $vf5, $vf5y\n" \
-    "vaddz.x $vf5, $vf5, $vf5z\n" \
-    "vrsqrt $Q, $vf0w, $vf5x\n" \
-    "vsub.wxyz $vf6, $vf0, $vf0\n" \
-    "vaddw.wxyz $vf6, $vf6, $vf2w\n" \
-    "vwaitq\n" \
-    "vmulq.xyz $vf6, $vf2, $Q\n" \
-    "vmul.xyz $vf5, $vf3, $vf3\n" \
-    "vaddy.x $vf5, $vf5, $vf5y\n" \
-    "vaddz.x $vf5, $vf5, $vf5z\n" \
-    "vrsqrt $Q, $vf0w, $vf5x\n" \
-    "vsub.wxyz $vf7, $vf0, $vf0\n" \
-    "vaddw.wxyz $vf7, $vf7, $vf3w\n" \
-    "vwaitq\n" \
-    "vmulq.xyz $vf7, $vf3, $Q\n" \
-    "vopmula.xyz $ACC, $vf6, $vf7\n" \
-    "vopmsub.xyz $vf5, $vf7, $vf6\n" \
-    "vsub.w $vf5, $vf5, $vf5\n" \
-    "vsub.w $vf5, $vf5, $vf5\n" \
-    "vsub.w $vf6, $vf6, $vf6\n" \
-    "vsub.w $vf7, $vf7, $vf7\n" \
-    "vsub.w $vf4, $vf4, $vf4\n" \
-    "vadd.w $vf4, $vf4, $vf0\n" \
-    "sqc2 $vf5, 0(%0)\n" \
-    "sqc2 $vf6, 16(%0)\n" \
-    "sqc2 $vf7, 32(%0)\n" \
-    "sqc2 $vf4, 48(%0)\n" \
-    : : "r"(out), "r"(mode), "r"(keep), "r"(x), "r"(y), "r"(z), "r"(pos) : "$8", "$9", "memory")
-#else
-#define UIP_BASIS(out, x, y, z, pos, mode, keep) VU0_BASIS_C(out, x, y, z, pos, mode, keep)
-#endif
-
 /* a matrix made of a look direction, an up vector and a position
    (QuadzillaUIPages_BuildBasis on a matrix; inlined) */
 static inline void QuadzillaUIPages_MatBasis(QuatMatrix *m, const Vec4 *fwd, const Vec4 *up,
@@ -12975,7 +12913,7 @@ static inline void QuadzillaUIPages_MatBasis(QuatMatrix *m, const Vec4 *fwd, con
     VU0_SET_DEFAULT(&x);
     z = *fwd;
     y = *up;
-    UIP_BASIS(m->r, &x, &y, &z, pos, 1, 0);
+    VU0_BASIS_O(m->r, &x, &y, &z, pos, 1, 0);
 }
 
 /* a model placed at pos turned by q (q[0] its scalar part, as the keys keep
@@ -13246,7 +13184,7 @@ int QuadzillaUIPageCredits_Tick(QuadzillaUIPageCredits *self, float dt)
         v = UIDamper_Ease(self->ease, dt, 1.0f);
         if (self->model >= 0 && self->shot >= 0) {
             d = (const V4 &)self->shots[self->shot][1].pos - (const V4 &)self->shots[self->shot][0].pos;
-            SoultreeObject_SetPositionVal(self->models[self->model], (Vec4 *)&((const V4 &)self->shots[self->shot][0].pos + d * v));
+            SoultreeObject_SetPositionVal(self->models[self->model], VEC4_ARG((Vec4 *)&((const V4 &)self->shots[self->shot][0].pos + d * v)));
             Quat_Slerp((const Vec4 *)self->shots[self->shot][0].quat, (const Vec4 *)self->shots[self->shot][1].quat, &q, v);
             SoultreeObject_SetRotation(self->models[self->model], &q);
             QUIP_PLACE_MODEL(self->models[self->model], &q.x, (const V4 &)self->shots[self->shot][0].pos + d * v);
@@ -24473,6 +24411,8 @@ static const void *QuadzillaUIOnlineLegal_typeinfo_bases[] = { /* 0x004358c0 */
 };
 static const void *QuadzillaUIOnlineLegal_typeinfo[2] = { "QuadzillaUIOnlineLegal", QuadzillaUIOnlineLegal_typeinfo_bases }; /* 0x004358e8 */
 static const void *LanServerListener_typeinfo[2] = { "LanServerListener", 0 };   /* 0x00435928 */
+void *LanServerListener_vtable[4] = {         /* 0x00459fb0 pure */
+    (void *)LanServerListener_typeinfo, 0, 0, 0 };
 static const void *QuadzillaUIPageLANParty_typeinfo_bases[] = { /* 0x00435930 */
     (void *)LanServerListener_typeinfo, (void *)1376, (void *)BaseObject_typeinfo, 0, (void *)GameObject_typeinfo, 0, (void *)UIPage_typeinfo, 0, (void *)QuadzillaUIPage_typeinfo, 0, 0, 0,
 };

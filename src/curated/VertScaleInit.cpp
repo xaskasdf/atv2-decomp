@@ -6,6 +6,6 @@
  */
 #include "types.h"
 
-extern float g_meshVertScale;                   /* 0x00408608: 32767, packed vertices' scale */
+float g_meshVertScale = 32767.0f;                   /* 0x00408608: packed vertices' scale */
 
 static float s_invMeshVertScale = 1.0f / g_meshVertScale;      /* 0x004a7970 (not used) */

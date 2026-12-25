@@ -131,28 +131,13 @@ static inline float Remap(float v, float inLo, float inHi, float outLo, float ou
 /* x, y, z scaled to length 1, w kept (VU0) (inlined) */
 static inline void Vec4_Normalize3(Vec4 *v)
 {
-#ifdef __MWERKS__
     VU0_NORMALIZE(v, v);
-#else
-    float inv = RSQRTF(1.0f, (v->x * v->x + v->y * v->y) + v->z * v->z);    /* rsqrt */
-
-    v->x *= inv;
-    v->y *= inv;
-    v->z *= inv;
-#endif
 }
 
 /* a x b, w 0 (VU0 OPMULA, OPMSUB) (inlined) */
 static inline void Vec4_Cross(Vec4 *r, const Vec4 *a, const Vec4 *b)
 {
-#ifdef __MWERKS__
     VU0_CROSS(r, a, b);
-#else
-    r->x = a->y * b->z - b->y * a->z;
-    r->y = a->z * b->x - b->z * a->x;
-    r->z = a->x * b->y - b->x * a->y;
-    r->w = 0.0f;
-#endif
 }
 
 /* 0x001afd70 (128 B) */
@@ -201,12 +186,10 @@ FirstPersonCamera *FirstPersonCamera_dtor(FirstPersonCamera *self, short flag)
 /* 0x001afeb0 (396 B) the offset, field of view and filters (filterTime
    each); the settings copied from copyFrom, else read from config (0 when
    that fails) */
-int FirstPersonCamera_Init(FirstPersonCamera *self, const Vec4 *offset, s32 field_44,
+int FirstPersonCamera_Init(FirstPersonCamera *self, Vec4Arg off, s32 field_44,
                            const char *config, FirstPersonCamera *copyFrom, float fov,
                            float filterTime)
 {
-    Vec4 off;
-    VEC4_COPY_SQ(&off, offset);
 
     self->field_44 = field_44;
     self->fov = fov;

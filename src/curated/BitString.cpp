@@ -376,6 +376,8 @@ u32 GR_BitString_Read(GR_BitString *self, s32 bits)
 /* the vtables (the original's compiler-made tables, as data from tools/gen_vtables.py: typeinfo, offset
    to top, the slots) */
 static const void *GR_PixelString_typeinfo[2] = { "GR_PixelString", 0 };      /* 0x0041db18 */
+void *GR_PixelString_vtable[5] = {            /* 0x00451c60 pure */
+    (void *)GR_PixelString_typeinfo, 0, 0, 0, 0 };
 static const void *GR_BitString_typeinfo_bases[] = {         /* 0x0041db20 */
     (void *)GR_PixelString_typeinfo, 0, 0, 0,
 };

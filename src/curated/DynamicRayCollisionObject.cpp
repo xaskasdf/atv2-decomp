@@ -25,6 +25,7 @@
 #include "curated/psx_render.h"         /* Mem_*, memset, __construct_new_array */
 #include "curated/vec4_make.h"
 #include "curated/v4.h"
+#include "curated/vu0_ops.h"
 
 extern void *__construct_new_array(void *block, void *ctor, void *dtor, u32 size,
                                    u32 count);                                  /* 0x0034d200 */
@@ -65,54 +66,21 @@ static inline float Dot3(const Vec4 *a, const Vec4 *b)
 /* the rows of the identity (VU0) */
 static inline void Mat_Identity(Vec4 *m)
 {
-#ifdef __MWERKS__
     VU0_IDENTITY(m);
-#else
-    Vec4_Default(&m[3]);
-    m[2].x = 0.0f; m[2].y = 0.0f; m[2].z = 1.0f; m[2].w = 0.0f;
-    m[0].x = 1.0f; m[0].y = 0.0f; m[0].z = 0.0f; m[0].w = 0.0f;
-    m[1].x = 0.0f; m[1].y = 1.0f; m[1].z = 0.0f; m[1].w = 0.0f;
-#endif
 }
 
 /* the inverse of a rigid transform: the rotation transposed (the rows'
    w kept), the position -p R^T (VU0) */
 static inline void Mat_InvertRigid(Vec4 *out, const Vec4 *m)
 {
-#ifdef __MWERKS__
     VU0_MATCOPY(out, m);                /* copied, then inverted in place */
     VU0_INVERT_RIGID(out, out);
-#else
-    Vec4 r[4];
-    s32  i;
-
-    r[0].x = m[0].x; r[0].y = m[1].x; r[0].z = m[2].x; r[0].w = m[0].w;
-    r[1].x = m[0].y; r[1].y = m[1].y; r[1].z = m[2].y; r[1].w = m[1].w;
-    r[2].x = m[0].z; r[2].y = m[1].z; r[2].z = m[2].z; r[2].w = m[2].w;
-    r[3].x = -(m[3].x * r[0].x + m[3].y * r[1].x + m[3].z * r[2].x);
-    r[3].y = -(m[3].x * r[0].y + m[3].y * r[1].y + m[3].z * r[2].y);
-    r[3].z = -(m[3].x * r[0].z + m[3].y * r[1].z + m[3].z * r[2].z);
-    r[3].w = m[3].w;
-    for (i = 0; i < 4; i++)
-        out[i] = r[i];
-#endif
 }
 
 /* v.x m[0] + v.y m[1] + v.z m[2], w 1 (a direction) */
 static inline void Mat_RotateVec(Vec4 *out, const Vec4 *v, const Vec4 *m)
 {
-#ifdef __MWERKS__
     VU0_Rotate(out, v, m);
-#else
-    Vec4 a = *v;
-    Vec4 r;
-
-    r.x = m[0].x * a.x + m[1].x * a.y + m[2].x * a.z;
-    r.y = m[0].y * a.x + m[2].y * a.z + m[1].y * a.y;
-    r.z = m[0].z * a.x + m[1].z * a.y + m[2].z * a.z;
-    r.w = 1.0f;
-    *out = r;
-#endif
 }
 
 /* a direction rotated by m: v taken by value, the result built in a
@@ -143,18 +111,7 @@ static inline void Mat_RotateVU(Vec4 *out, Vec4Q v, const Vec4 *m)
 /* the same plus m[3] (a point), w 1 */
 static inline void Mat_TransformPoint(Vec4 *out, const Vec4 *v, const Vec4 *m)
 {
-#ifdef __MWERKS__
     VU0_TRANSFORM(out, v, m);
-#else
-    Vec4 a = *v;
-    Vec4 r;
-
-    r.x = m[0].x * a.x + m[1].x * a.y + m[3].x + m[2].x * a.z;
-    r.y = m[0].y * a.x + m[1].y * a.y + m[3].y + m[2].y * a.z;
-    r.z = m[0].z * a.x + m[1].z * a.y + m[2].z * a.z + m[3].z;
-    r.w = 1.0f;
-    *out = r;
-#endif
 }
 
 /* a point transformed by m: v taken by value, the result built in a
@@ -436,12 +393,7 @@ static inline V4 V4_Min(const V4 &a, const V4 &b)
 {
     V4D r;
 
-    __asm__ __volatile__(
-    "lqc2 $vf4, 0(%1)\n"
-    "lqc2 $vf5, 0(%2)\n"
-    "vmini.xyzw $vf6, $vf4, $vf5\n"
-    "sqc2 $vf6, 0(%0)\n"
-        : : "r"(&r), "r"(&a), "r"(&b) : "memory");
+    VU0_MIN4(&r, &a, &b);
     return r;
 }
 
@@ -449,12 +401,7 @@ static inline V4 V4_Max(const V4 &a, const V4 &b)
 {
     V4D r;
 
-    __asm__ __volatile__(
-    "lqc2 $vf4, 0(%1)\n"
-    "lqc2 $vf5, 0(%2)\n"
-    "vmax.xyzw $vf6, $vf4, $vf5\n"
-    "sqc2 $vf6, 0(%0)\n"
-        : : "r"(&r), "r"(&a), "r"(&b) : "memory");
+    VU0_MAX4(&r, &a, &b);
     return r;
 }
 
@@ -742,6 +689,8 @@ int GameObject_Slot13(struct GameObject *);
 int GameObject_TickInactive(struct GameObject *, float);
 int TireCollisionModel_KeyDownThunk(struct GameObject *, int, int);
 int TireCollisionModel_TickThunk(struct GameObject *, float);
+void *DynamicRayCollisionObject_vtable[] = {  /* 0x00460170 */
+    (void *)DynamicRayCollisionObject_typeinfo, 0 };
 void *DynamicRayCollisionObject_vtable_8[] = { /* 0x00460178 */
     (void *)DynamicRayCollisionObject_typeinfo, (void *)-8, (void *)DynamicRayCollisionObject_DtorThunk,
     (void *)BaseObject_AddRef, (void *)GameObject_Release, (void *)BaseObject_RefCount,

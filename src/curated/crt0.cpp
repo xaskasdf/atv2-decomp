@@ -49,7 +49,7 @@ void  _root(void);
 asm void _start(void)
 {
     .set noreorder
-    padduw at, zero, zero
+    padduw at, zero, zero       /* the 31 general registers = 0, all 128 bits of each */
     padduw v0, zero, zero
     padduw v1, zero, zero
     padduw a0, zero, zero
@@ -78,12 +78,12 @@ asm void _start(void)
     padduw sp, zero, zero
     padduw fp, zero, zero
     padduw ra, zero, zero
-    mthi zero
-    mthi1 zero
+    mthi zero                   /* the multiplier's results, high and low */
+    mthi1 zero                  /* (and of the second pipeline) */
     mtlo zero
     mtlo1 zero
-    mtsah zero, 0
-    mtc1 zero, $f0
+    mtsah zero, 0               /* the shift amount of qfsrv */
+    mtc1 zero, $f0              /* the 32 float registers = 0.0 */
     mtc1 zero, $f1
     mtc1 zero, $f2
     mtc1 zero, $f3
@@ -115,52 +115,52 @@ asm void _start(void)
     mtc1 zero, $f29
     mtc1 zero, $f30
     mtc1 zero, $f31
-    adda.s $f0, $f1
-    sync.p
-    ctc1 zero, $31
-    lui v0, 0x46
-    lui v1, 0x52
+    adda.s $f0, $f1             /* the accumulator = 0.0 + 0.0 */
+    sync.p                      /* the pipeline empty before the control register changes */
+    ctc1 zero, $31              /* the float control and condition bits = 0 */
+    lui v0, 0x46                /* v0 = 0x00460f80, the start of the bss */
+    lui v1, 0x52                /* v1 = 0x00525900, its end */
     addiu v0, v0, 3968
     addiu v1, v1, 22784
 clear:
-    sq zero, 0(v0)
+    sq zero, 0(v0)              /* 16 bytes at a time */
     nop
-    sltu at, v0, v1
+    sltu at, v0, v1             /* until the end; the nops keep the loop from the short-loop fault */
     nop
     nop
     bne at, zero, clear
-    addiu v0, v0, 16
-    lui a0, 0x47
-    lui a1, 0x0
-    lui a2, 0x8
-    lui a3, 0x46
-    lui t0, 0x10
+    addiu v0, v0, 16            /* (in the branch's delay slot) */
+    lui a0, 0x47                /* SetupThread(gp = 0x00468ef0, */
+    lui a1, 0x0                 /*   stack = -1: at the top of memory, */
+    lui a2, 0x8                 /*   its size 0x80000, */
+    lui a3, 0x46                /*   the arguments' block 0x00461600, */
+    lui t0, 0x10                /*   0x001001d0, _root: where main's thread returns to) */
     addiu a0, a0, -28944
     addiu a1, a1, -1
     addiu a2, a2, 0
     addiu a3, a3, 5632
     addiu t0, t0, 464
-    or gp, a0, zero
-    addiu v1, zero, 60
+    or gp, a0, zero             /* the small data's base */
+    addiu v1, zero, 60          /* system call 0x3c: SetupThread */
     syscall 0
-    or sp, v0, zero
-    lui a0, 0x52
-    lui a1, 0x0
+    or sp, v0, zero             /* it returns the stack's top */
+    lui a0, 0x52                /* SetupHeap(0x00525900, the end of the bss, */
+    lui a1, 0x0                 /*   -1: all that is left) */
     addiu a0, a0, 22784
     addiu a1, a1, -1
-    addiu v1, zero, 61
+    addiu v1, zero, 61          /* system call 0x3d: SetupHeap */
     syscall 0
-    jal _InitSys
+    jal _InitSys                /* the kernel's library started */
     nop
-    jal FlushCache
+    jal FlushCache              /* FlushCache(0): the data cache written back */
     or a0, zero, zero
-    ei
-    lui v0, 0x46
+    ei                          /* interrupts on */
+    lui v0, 0x46                /* v0 = 0x00461600, g_crtArgs, which the loader filled */
     addiu v0, v0, 5632
-    lw a0, 0(v0)
+    lw a0, 0(v0)                /* main(argc, */
     jal main
-    addiu a1, v0, 4
-    j Exit
+    addiu a1, v0, 4             /*   argv)  (in the delay slot) */
+    j Exit                      /* Exit(what main returned) */
     or a0, v0, zero
 }
 #else
@@ -186,8 +186,8 @@ void _start(void)
 asm void _exit0(void)
 {
     .set noreorder
-    j Exit
-    or a0, zero, zero
+    j Exit                      /* Exit( */
+    or a0, zero, zero           /*   0)  (in the delay slot) */
 }
 #pragma peephole reset
 #else
@@ -203,9 +203,9 @@ void _exit0(void)
 asm void _root(void)
 {
     .set noreorder
-    addiu v1, zero, 35
+    addiu v1, zero, 35          /* system call 0x23: ExitThread */
     syscall 0
-    nop
+    nop                         /* (it does not return) */
 }
 #else
 void _root(void)

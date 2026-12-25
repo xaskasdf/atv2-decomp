@@ -34,14 +34,14 @@ extern void  SpringCollisionModel_Alloc(SpringCollisionModel *self, s32 capacity
 extern void  SpringCollisionModel_SetBody(SpringCollisionModel *self, PhysicsRigidBody *body); /* FUN_001942b0 */
 extern void  SpringCollisionModel_SetFriction(SpringCollisionModel *self, s32 surface,
                                               float friction);                  /* 0x001943b0 */
-extern void  SpringCollisionModel_AddPoint(SpringCollisionModel *self, const Vec4 *p, s32 flag,
+extern void  SpringCollisionModel_AddPoint(SpringCollisionModel *self, Vec4Arg p, s32 flag,
                                            SoultreeNode *node, float radius);   /* 0x001943d0 */
 extern SpringCollisionDetectionModel *SpringCollisionDetectionModel_ctor(
     SpringCollisionDetectionModel *self, int active);                           /* FUN_00193720 */
 extern void  SpringCollisionDetectionModel_Init(SpringCollisionDetectionModel *self,
                                                 SpringCollisionModel *springs,
                                                 struct Terrain *terrain, s32 dynamic, s32 fixed,
-                                                const Vec4 *origin, void *space); /* 0x00193830 */
+                                                Vec4Arg origin, void *space); /* 0x00193830 */
 extern void  SpringCollisionDetectionModel_OnContact(CollisionObject *self,
                                                      CollisionObject *other);   /* 0x00193060 */
 extern void  SoultreeObject_SetPositionInVal(SoultreeObject *self, SoultreeObject *space,
@@ -145,18 +145,7 @@ static inline void Sub3(Vec4 *out, const Vec4 *a, const Vec4 *b)
 /* a x b, w 0 (VU0 outer product) */
 static inline void Vec4_Cross(Vec4 *r, const Vec4 *a, const Vec4 *b)
 {
-#ifdef __MWERKS__
     VU0_CROSS(r, a, b);
-#else
-    float x = a->y * b->z - b->y * a->z;
-    float y = a->z * b->x - b->z * a->x;
-    float z = a->x * b->y - b->x * a->y;
-
-    r->x = x;
-    r->y = y;
-    r->z = z;
-    r->w = 0.0f;
-#endif
 }
 
 /* xyz == xyz (inlined) */
@@ -165,58 +154,20 @@ static inline void Vec4_Cross(Vec4 *r, const Vec4 *a, const Vec4 *b)
 /* v / |v| (VU0 rsqrt), w kept */
 static inline void Normalize3(Vec4 *out, const Vec4 *v)
 {
-#ifdef __MWERKS__
     VU0_NORMALIZE(out, v);
-#else
-    float inv = 1.0f / SQRTF((v->x * v->x + v->y * v->y) + v->z * v->z);
-
-    out->x = v->x * inv;
-    out->y = v->y * inv;
-    out->z = v->z * inv;
-    out->w = v->w;
-#endif
 }
 
 /* the inverse of a rigid transform: the rotation transposed (the rows'
    w kept), the position -p R^T (VU0) */
 static inline void Mat_InvertRigid(Vec4 *out, const Vec4 *m)
 {
-#ifdef __MWERKS__
     VU0_INVERT_RIGID(out, m);
-#else
-    Vec4 r[4];
-    s32  i;
-
-    r[0].x = m[0].x; r[0].y = m[1].x; r[0].z = m[2].x; r[0].w = m[0].w;
-    r[1].x = m[0].y; r[1].y = m[1].y; r[1].z = m[2].y; r[1].w = m[1].w;
-    r[2].x = m[0].z; r[2].y = m[1].z; r[2].z = m[2].z; r[2].w = m[2].w;
-    r[3].x = -(m[3].x * r[0].x + m[3].y * r[1].x + m[3].z * r[2].x);
-    r[3].y = -(m[3].x * r[0].y + m[3].y * r[1].y + m[3].z * r[2].y);
-    r[3].z = -(m[3].x * r[0].z + m[3].y * r[1].z + m[3].z * r[2].z);
-    r[3].w = m[3].w;
-    for (i = 0; i < 4; i++)
-        out[i] = r[i];
-#endif
 }
 
 /* out = a x b, 4 x 4 (rows; VU0) */
 static inline void Mat_Mul4(Vec4 *out, const Vec4 *a, const Vec4 *b)
 {
-#ifdef __MWERKS__
     VU0_MATMUL(out, a, b);
-#else
-    Vec4 r[4];
-    s32  i;
-
-    for (i = 0; i < 4; i++) {
-        r[i].x = a[i].x * b[0].x + a[i].y * b[1].x + a[i].z * b[2].x + a[i].w * b[3].x;
-        r[i].y = a[i].x * b[0].y + a[i].y * b[1].y + a[i].z * b[2].y + a[i].w * b[3].y;
-        r[i].z = a[i].x * b[0].z + a[i].y * b[1].z + a[i].z * b[2].z + a[i].w * b[3].z;
-        r[i].w = a[i].x * b[0].w + a[i].y * b[1].w + a[i].z * b[2].w + a[i].w * b[3].w;
-    }
-    for (i = 0; i < 4; i++)
-        out[i] = r[i];
-#endif
 }
 
 /* 0x001ede70 (312 B) */
@@ -420,7 +371,7 @@ void Wrecker_CreateDetection(Wrecker *self, void *space)
         ? SpringCollisionDetectionModel_ctor((SpringCollisionDetectionModel *)mem, 1)
         : (SpringCollisionDetectionModel *)mem;
     SpringCollisionDetectionModel_Init(self->detection, self->springs, self->terrain, 1, 0,
-                                       &s_origin, space);
+                                       VEC4_ARG(&s_origin), space);
     self->detection->coll->field_80 = g_collPhysicsBody | g_collRider;
     GameObject_AddChild(&self->base, &self->detection->base, 2);
 }
@@ -964,22 +915,18 @@ void Wrecker_SetQuadBody(Wrecker *self, PhysicsRigidBody *body)
 }
 
 /* 0x001f07e0 (56 B) a spring point at offset on a bone */
-void Wrecker_AddPoint(Wrecker *self, const Vec4 *offset, SoultreeNode *bone)
+void Wrecker_AddPoint(Wrecker *self, Vec4Arg p, SoultreeNode *bone)
 {
-    Vec4 p;
-    VEC4_COPY_SQD(&p, offset);
 
-    SpringCollisionModel_AddPoint(self->springs, &p, 1, bone, 0.0f);
+    SpringCollisionModel_AddPoint(self->springs, VEC4_ARG(&p), 1, bone, 0.0f);
 }
 
 /* 0x001f0820 (52 B) a buoyancy point */
-void Wrecker_AddFloatPoint(Wrecker *self, const Vec4 *offset, SoultreeNode *bone)
+void Wrecker_AddFloatPoint(Wrecker *self, Vec4Arg p, SoultreeNode *bone)
 {
-    Vec4 p;
-    VEC4_COPY_SQ(&p, offset);
 
     if (self->buoyancy != NULL)
-        BuoyancyModel_AddPoint(self->buoyancy, &p, bone);
+        BuoyancyModel_AddPoint(self->buoyancy, VEC4_ARG(&p), bone);
 }
 
 /* 0x001f0860 (244 B) into the water: the splash at the pelvis (on the

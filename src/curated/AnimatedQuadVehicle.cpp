@@ -27,6 +27,7 @@
 #include "curated/psx_render.h"         /* Mem_*, strcpy, g_gameConfig */
 #include "curated/vec4_make.h"
 #include "curated/v4.h"
+#include "curated/vu0_ops.h"
 
 extern "C" int   strcmp(const char *a, const char *b);                              /* FUN_0036f8b8 */
 extern "C" char *strncat(char *dst, const char *src, u32 n);                        /* FUN_0036fdf8 */
@@ -53,7 +54,7 @@ extern void  SoultreeObject_SetOrientationIn(SoultreeNode *self, SoultreeNode *s
                                              const Vec4 *fwd, const Vec4 *up, s32 mode,
                                              s32 keep, s32 exact);              /* 0x00164f60 */
 extern void  SoultreeObject_Rotate(SoultreeNode *self, const Vec4 *axis, float angle); /* 0x00165fc0 */
-extern void  SoultreeObject_SetAxisAngleV(SoultreeNode *self, const Vec4 *axis, float angle); /* 0x001662b0 */
+extern void  SoultreeObject_SetAxisAngleV(SoultreeNode *self, Vec4Arg axis, float angle); /* 0x001662b0 */
 extern void  SoultreeObject_DirToWorld(Vec4 *out, SoultreeNode *self, const Vec4 *v); /* 0x001662f0 */
 extern void  SoultreeObject_PointToWorld(Vec4 *out, SoultreeNode *self, const Vec4 *p); /* 0x00166370 */
 extern void  SoultreeObject_PointToLocal(Vec4 *out, SoultreeNode *self, const Vec4 *p); /* 0x00166510 */
@@ -105,45 +106,22 @@ void  AnimatedQuadVehicle_FrontWheelEffects(AnimatedQuadVehicle *self, SoultreeN
 /* a . b (VU0) (inlined) */
 static inline float Dot3(const Vec4 *a, const Vec4 *b)
 {
-#ifdef __MWERKS__
     float r_;
 
     VU0_DOT3_TO(r_, a, b);
     return r_;
-#else
-    return b->x * a->x + a->y * b->y + a->z * b->z;
-#endif
 }
 
 /* a x b, w 0 (VU0 OPMULA, OPMSUB) (inlined) */
 static inline void Cross3(Vec4 *out, const Vec4 *a, const Vec4 *b)
 {
-#ifdef __MWERKS__
     VU0_CROSS(out, a, b);
-#else
-    Vec4 r;
-
-    r.x = a->y * b->z - a->z * b->y;
-    r.y = a->z * b->x - a->x * b->z;
-    r.z = a->x * b->y - a->y * b->x;
-    r.w = 0.0f;
-    *out = r;
-#endif
 }
 
 /* v / |v|, w kept (VU0 RSQRT) (inlined) */
 static inline void Normalized(Vec4 *out, const Vec4 *v)
 {
-#ifdef __MWERKS__
     VU0_NORMALIZE(out, v);
-#else
-    float k = 1.0f / SQRTF(v->x * v->x + v->z * v->z + v->y * v->y);
-
-    out->x = k * v->x;
-    out->y = v->y * k;
-    out->z = v->z * k;
-    out->w = v->w;
-#endif
 }
 
 /* v in m's frame: its dot with each of m's rows, w 1 (VU0) (inlined) */
@@ -363,64 +341,6 @@ static inline void AQ_BasisV(Vec4 *out, V4 x, Vec4 fwd, Vec4 up, const Vec4 *pos
 /* the same at the origin (0, 0, 0, 0) (inlined) */
 /* the rotation [up x fwd, up, fwd] at pos (mode 1 squares them first, keep 1 keeping fwd):
    the matrix class's builder, inlined */
-/* VU0_BASIS with its operands listed keep, y, z, out, pos, mode, x: the register
-   choice of the original here (keep a3, y a2, z a1, out a0) */
-#define VU0_BASIS_K(out, x, y, z, pos, mode, keep) \
-    __asm__ __volatile__( \
-    "lqc2 $vf1, 0(%6)\n" \
-    "lqc2 $vf2, 0(%2)\n" \
-    "lqc2 $vf3, 0(%3)\n" \
-    "lqc2 $vf4, 0(%5)\n" \
-    "addi $9, $0, 1\n" \
-    "addi $8, $0, 2\n" \
-    "bne %0, $9, vu0_basis_k_norm\n" \
-    "nop\n" \
-    "vopmula.xyz $ACC, $vf2, $vf3\n" \
-    "vopmsub.xyz $vf5, $vf3, $vf2\n" \
-    "vsub.w $vf5, $vf5, $vf5\n" \
-    "bne %1, $9, vu0_basis_k_keep\n" \
-    "nop\n" \
-    "vopmula.xyz $ACC, $vf3, $vf5\n" \
-    "vopmsub.xyz $vf2, $vf5, $vf3\n" \
-    "vsub.w $vf2, $vf2, $vf2\n" \
-    "b vu0_basis_k_norm\n" \
-    "nop\n" \
-    "vu0_basis_k_keep:\n" \
-    "vopmula.xyz $ACC, $vf5, $vf2\n" \
-    "vopmsub.xyz $vf3, $vf2, $vf5\n" \
-    "vsub.w $vf3, $vf3, $vf3\n" \
-    "b vu0_basis_k_norm\n" \
-    "nop\n" \
-    "vu0_basis_k_norm:\n" \
-    "vmul.xyz $vf5, $vf2, $vf2\n" \
-    "vaddy.x $vf5, $vf5, $vf5y\n" \
-    "vaddz.x $vf5, $vf5, $vf5z\n" \
-    "vrsqrt $Q, $vf0w, $vf5x\n" \
-    "vsub.wxyz $vf6, $vf0, $vf0\n" \
-    "vaddw.wxyz $vf6, $vf6, $vf2w\n" \
-    "vwaitq\n" \
-    "vmulq.xyz $vf6, $vf2, $Q\n" \
-    "vmul.xyz $vf5, $vf3, $vf3\n" \
-    "vaddy.x $vf5, $vf5, $vf5y\n" \
-    "vaddz.x $vf5, $vf5, $vf5z\n" \
-    "vrsqrt $Q, $vf0w, $vf5x\n" \
-    "vsub.wxyz $vf7, $vf0, $vf0\n" \
-    "vaddw.wxyz $vf7, $vf7, $vf3w\n" \
-    "vwaitq\n" \
-    "vmulq.xyz $vf7, $vf3, $Q\n" \
-    "vopmula.xyz $ACC, $vf6, $vf7\n" \
-    "vopmsub.xyz $vf5, $vf7, $vf6\n" \
-    "vsub.w $vf5, $vf5, $vf5\n" \
-    "vsub.w $vf5, $vf5, $vf5\n" \
-    "vsub.w $vf6, $vf6, $vf6\n" \
-    "vsub.w $vf7, $vf7, $vf7\n" \
-    "vsub.w $vf4, $vf4, $vf4\n" \
-    "vadd.w $vf4, $vf4, $vf0\n" \
-    "sqc2 $vf5, 0(%4)\n" \
-    "sqc2 $vf6, 16(%4)\n" \
-    "sqc2 $vf7, 32(%4)\n" \
-    "sqc2 $vf4, 48(%4)\n" \
-    : : "r"(mode), "r"(keep), "r"(y), "r"(z), "r"(out), "r"(pos), "r"(x) : "$8", "$9", "memory")
 
 static inline void AQ_MatBasis(Vec4 *m, const Vec4 &pos, const Vec4 *look, const Vec4 *up, s32 mode, s32 keep)
 {
@@ -429,7 +349,7 @@ static inline void AQ_MatBasis(Vec4 *m, const Vec4 &pos, const Vec4 *look, const
     VU0_SET_DEFAULT(&x);
     z = *look;
     y = *up;
-    VU0_BASIS_K(m, &x, &y, &z, &pos, mode, keep);
+    VU0_BASIS_C(m, &x, &y, &z, &pos, mode, keep);
 }
 
 static inline void AQ_Basis(Vec4 *out, const Vec4 &fwd, const Vec4 &up, s32 mode, s32 keep)
@@ -461,7 +381,7 @@ AnimatedQuadVehicle *AnimatedQuadVehicle_Init(AnimatedQuadVehicle *self, const c
     char *ext;
     s32 i;
 
-    QuadVehicle_Init(&self->base, name, &p, &d, &v, &s, terrain, water, model);
+    QuadVehicle_Init(&self->base, name, VEC4_ARG(&p), VEC4_ARG(&d), VEC4_ARG(&v), VEC4_ARG(&s), terrain, water, model);
 
     /* the handlebars turn about their own up */
     self->handlebars = SoultreeObject_FindByName(self->base.body->model, "handlebars");
@@ -662,10 +582,10 @@ void AnimatedQuadVehicle_ExhaustEffects(AnimatedQuadVehicle *self)
     Vec4_Default(&up);
     SoultreeObject_GetAxesIn(self->exhaust[0], NULL, &fwd, &up);
     SoultreeObject_GetPositionIn(self->exhaust[0], NULL, &pos);
-    ParticleEmitter_SetPosition(&self->smoke[0]->base, &pos);
+    ParticleEmitter_SetPosition(&self->smoke[0]->base, VEC4_ARG(&pos));
     if (self->smoke[1] != NULL) {
         SoultreeObject_GetPositionIn(self->exhaust[1], NULL, &pos);
-        ParticleEmitter_SetPosition(&self->smoke[1]->base, &pos);
+        ParticleEmitter_SetPosition(&self->smoke[1]->base, VEC4_ARG(&pos));
     }
     if (self->base.engine->throttle == 0.0f)
         self->puffArmed = 1;
@@ -823,9 +743,9 @@ void AnimatedQuadVehicle_AnimateQuad(AnimatedQuadVehicle *self)
         spin = spin - TWO_PI;
     else if (spin < -PI)
         spin = spin + TWO_PI;
-    SoultreeObject_SetAxisAngleV(self->wheels[2], &s_axisX, spin);
-    SoultreeObject_SetAxisAngleV(self->wheels[3], &s_axisX, spin);
-    SoultreeObject_SetAxisAngleV(self->rearAxle, &s_axisX, spin);
+    SoultreeObject_SetAxisAngleV(self->wheels[2], VEC4_ARG(&s_axisX), spin);
+    SoultreeObject_SetAxisAngleV(self->wheels[3], VEC4_ARG(&s_axisX), spin);
+    SoultreeObject_SetAxisAngleV(self->rearAxle, VEC4_ARG(&s_axisX), spin);
     SoultreeObject_Rotate(self->holderR, &s_axisY, self->base.steerAngle);
     SoultreeObject_Rotate(self->holderL, &s_axisY, self->base.steerAngle);
 }
@@ -999,9 +919,8 @@ void AnimatedQuadVehicle_RearWheelEffects(AnimatedQuadVehicle *self, SoultreeNod
     ground = pos;
     Terrain_GetGround(self->base.terrain, &ground, NULL, 0, NULL);
     at = ground;
-    gh = pos.y - ground.y;
-    wh = gh;
-    QuadRearTireDustParticleEmitter_SetSurface(dust, &at, self->base.tires[tire]->surface, 3.0f);
+    wh = gh = pos.y - ground.y;
+    QuadRearTireDustParticleEmitter_SetSurface(dust, VEC4_ARG(&at), self->base.tires[tire]->surface, 3.0f);
     if (self->base.water != NULL) {
         surf = pos;
         Water_GetHeight(self->base.water, &surf, NULL, 0);
@@ -1034,8 +953,9 @@ void AnimatedQuadVehicle_RearWheelEffects(AnimatedQuadVehicle *self, SoultreeNod
                 spray->base.growth = 2.0f;
                 spray->spread = 6.0f;
             }
+            float rate = 0.5f;
             QuadWaterSprayParticleEmitter_SetSpray(spray, &p, &self->base.body->velocity,
-                                                   &self->base.body->field_80, 0.5f);
+                                                   &self->base.body->field_80, rate);
             PE_START(&spray->base);
         }
         return;
@@ -1051,8 +971,8 @@ void AnimatedQuadVehicle_RearWheelEffects(AnimatedQuadVehicle *self, SoultreeNod
         return;
     if (!(self->base.driver[1] & 4) && !(self->base.driver[1] & 0x8000))
         return;
-    QuadDirtChunkParticleEmitter_SetSurface(chunk, &at, self->base.tires[tire]->surface);
-    QuadDirtSprayParticleEmitter_SetSurface(dspray, &at, self->base.tires[tire]->surface);
+    QuadDirtChunkParticleEmitter_SetSurface(chunk, VEC4_ARG(&at), self->base.tires[tire]->surface);
+    QuadDirtSprayParticleEmitter_SetSurface(dspray, VEC4_ARG(&at), self->base.tires[tire]->surface);
     speed = AQ_Length(self->base.body->field_80);
     if (self->base.engine->throttle <= 0.0f)
         return;

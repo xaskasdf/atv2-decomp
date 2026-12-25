@@ -357,7 +357,7 @@ int GameObject_TickInactive(struct GameObject *, float);
 void PhysicsBody_SetField260(struct PhysicsRigidBody *, float);
 void PhysicsBody_SetField40(struct PhysicsRigidBody *, struct Vec4 const *);
 void PhysicsBody_SetField50(struct PhysicsRigidBody *, struct Vec4 const *);
-void PhysicsBody_SetFieldB0(struct PhysicsRigidBody *, struct Vec4 const *);
+void PhysicsBody_SetFieldB0(struct PhysicsRigidBody *, Vec4Arg);
 void *PhysicsBody_vtable[] = {                /* 0x00452600 */
     (void *)PhysicsBody_typeinfo, 0, (void *)PhysicsBody_dtor, (void *)BaseObject_AddRef,
     (void *)GameObject_Release, (void *)BaseObject_RefCount, (void *)GameObject_Deactivate,

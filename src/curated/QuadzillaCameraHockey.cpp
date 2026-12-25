@@ -53,16 +53,7 @@ static inline void Vec4_Default(Vec4 *v)
 /* v / |v|, w kept (VU0 RSQRT) (inlined) */
 static inline void Normalized(Vec4 *out, const Vec4 *v)
 {
-#ifdef __MWERKS__
     VU0_NORMALIZE(out, v);
-#else
-    float k = RSQRTF(1.0f, v->x * v->x + v->y * v->y + v->z * v->z);
-
-    out->x = v->x * k;
-    out->y = v->y * k;
-    out->z = v->z * k;
-    out->w = v->w;
-#endif
 }
 
 /* the angle between a and b (dot over the lengths; inlined) */
@@ -81,11 +72,7 @@ struct Vec4NormR : Vec4 {
         Vec4 r;
 
         VU0_SET_DEFAULT(&r);
-#ifdef __MWERKS__
         VU0_NORMALIZE(&r, &v);
-#else
-        Normalized(&r, &v);
-#endif
         *(Vec4 *)this = r;
     }
 };
@@ -257,10 +244,8 @@ QuadzillaCameraHockey *QuadzillaCameraHockey_dtor(QuadzillaCameraHockey *self, s
    filters (the position's 0.3 s, the look-at's 0.1 s, the field of
    view's 0.3 s). 1 */
 int QuadzillaCameraHockey_Init(QuadzillaCameraHockey *self, struct PhysicsRigidBody *puck,
-                               void *event, const Vec4 *rinkMin, const Vec4 *rinkMax)
+                               void *event, Vec4Arg lo, Vec4Arg hi)
 {
-    Vec4 lo, hi;
-    VEC4_COPY_SQD2(&lo, rinkMin, &hi, rinkMax);
 
     self->puck = puck;
     self->event = event;

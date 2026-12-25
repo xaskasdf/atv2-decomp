@@ -1,0 +1,1 @@
+# Library functions which may differ from the original: `make` accepts these and no others. There are none.

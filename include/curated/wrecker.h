@@ -119,7 +119,7 @@ void  Wrecker_Tick(Wrecker *self, float dt);                                    
 void  Wrecker_Separate(Wrecker *self, s32 kind, s32 unused);                    /* 0x001efb90 */
 void  Wrecker_Stop(Wrecker *self);                                              /* 0x001f0740 */
 void  Wrecker_SetQuadBody(Wrecker *self, PhysicsRigidBody *body);               /* 0x001f07d0 */
-void  Wrecker_AddPoint(Wrecker *self, const Vec4 *offset, SoultreeNode *bone);  /* 0x001f07e0 */
-void  Wrecker_AddFloatPoint(Wrecker *self, const Vec4 *offset, SoultreeNode *bone); /* 0x001f0820 */
+void  Wrecker_AddPoint(Wrecker *self, Vec4Arg offset, SoultreeNode *bone);  /* 0x001f07e0 */
+void  Wrecker_AddFloatPoint(Wrecker *self, Vec4Arg offset, SoultreeNode *bone); /* 0x001f0820 */
 
 #endif

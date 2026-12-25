@@ -17,6 +17,7 @@
 #include "curated/vtables.h"
 #include "curated/vec4_make.h"
 #include "curated/v4.h"
+#include "curated/vu0_ops.h"
 
 /* the vector header's per-TU block (unused here; dynamically initialised: the original's __sinit) */
 static V4 s_origin = V4(0.0f, 0.0f, 0.0f, 1.0f);     /* 0x004985e0 (not used) */
@@ -51,35 +52,14 @@ static inline float Vec4_Dot3(const Vec4 *a, const Vec4 *b)
 /* a x b, w 0 (VU0 OPMULA, OPMSUB) (inlined) */
 static inline void Vec4_Cross(Vec4 *r, const Vec4 *a, const Vec4 *b)
 {
-#ifdef __MWERKS__
     VU0_CROSS(r, a, b);
-#else
-    float x = a->y * b->z - b->y * a->z;
-    float y = a->z * b->x - b->z * a->x;
-    float z = a->x * b->y - b->x * a->y;
-
-    r->x = x;
-    r->y = y;
-    r->z = z;
-    r->w = 0.0f;
-#endif
 }
 
 /* v at length 1, its w kept; the VU's 1 / 0 is the largest float, so a
    zero v stays zero (VU0 RSQRT) (inlined) */
 static inline void Vec4_Normalize(Vec4 *r, const Vec4 *v)
 {
-#ifdef __MWERKS__
     VU0_NORMALIZE(r, v);
-#else
-    float d = v->x * v->x + v->y * v->y + v->z * v->z;
-    float k = !(d <= 0.0f) ? 1.0f / SQRTF(d) : 3.4028235e38f;
-
-    r->x = v->x * k;
-    r->y = v->y * k;
-    r->z = v->z * k;
-    r->w = v->w;
-#endif
 }
 
 /* a - b, w 1 (inlined) */
@@ -221,34 +201,19 @@ static void Portal_ComputePlanes(Portal *self)
     }
 }
 
-#ifdef __MWERKS__
 /* VU0 CLIPw.xyz: *flags = the sides of the view volume p is out of
    (bits 0 .. 5), through vi18 */
 static inline void Vec4_ClipTo(u32 *flags, const Vec4 *p)
 {
-    __asm__ __volatile__(
-    "lqc2 $vf1, 0(%1)\n"
-    "vclipw.xyz $vf1, $vf1w\n"
-    "vnop\n"
-    "vnop\n"
-    "vnop\n"
-    "vnop\n"
-    "cfc2.ni $8, $vi18\n"
-    "andi $8, $8, 0x3f\n"
-    "sw $8, 0(%0)\n"
-        : : "r"(flags), "r"(p) : "$8", "memory");
+    VU0_CLIP_FLAGS_TO(flags, p);
 }
-#define VU0_CLIP_FLAGS(flags, p) Vec4_ClipTo((flags), (p))
-#else
-#define VU0_CLIP_FLAGS(flags, p) (*(flags) = Vec4_ClipFlags(p))
-#endif
 
 /* the clip bits of p, through VU0 (inlined) */
 static inline u32 Vec4_Clip(const Vec4 *p)
 {
     u32 f;
 
-    VU0_CLIP_FLAGS(&f, p);
+    Vec4_ClipTo(&f, p);
     return f;
 }
 

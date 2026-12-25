@@ -17,6 +17,7 @@
 #include "curated/vcall.h"
 #include "curated/psx_control.h"        /* g_padHub, PSXPadHub_Update */
 #include "curated/psx_render.h"         /* g_gameConfig, snprintf */
+#include "curated/ee_ops.h"
 
 /* EE kernel and SDK */
 typedef struct ThreadParam {
@@ -300,6 +301,6 @@ int Timer0Handler(int cause)
     T0_COUNT = T0_COUNT % TIMER0_PERIOD;
     g_timer0Overflows++;
     T0_MODE |= T_MODE_EQUF;
-    __asm__ __volatile__("sync.l\n\tei");
+    EE_SYNC_ENABLE_INTERRUPTS();
     return 0;
 }

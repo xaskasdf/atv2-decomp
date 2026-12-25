@@ -1,0 +1,2112 @@
+address,size,name,file,compiler,flags,kind,category
+0x0034cfc0,156,__destroy_new_array,runtime/runtime.cpp,mwcc-3.0.3-loop8,-Cpp_exceptions on,C,C
+0x0034d060,108,__destroy_arr,runtime/runtime.cpp,mwcc-3.0.3-loop8,-Cpp_exceptions on,C,C
+0x0034d0d0,292,__construct_array,runtime/runtime.cpp,mwcc-3.0.3-loop8,-Cpp_exceptions on,C,C
+0x0034d200,332,__construct_new_array,runtime/runtime.cpp,mwcc-3.0.3-loop8,-Cpp_exceptions on,C,C
+0x0034d350,76,__dt__Q23std9exceptionFv,runtime/throw.cpp,mwcc-3.0.3-loop8,-Cpp_exceptions on -RTTI on,C,C
+0x0034d3a0,136,__get_typeid,runtime/exception.cpp,mwcc-3.0.3-loop8,-Cpp_exceptions on -RTTI on -sdatathreshold=0,C,C
+0x0034d430,96,__dt__Q23std10bad_typeidFv,runtime/exception.cpp,mwcc-3.0.3-loop8,-Cpp_exceptions on -RTTI on -sdatathreshold=0,C,C
+0x0034d490,12,what__Q23std10bad_typeidCFv,runtime/exception.cpp,mwcc-3.0.3-loop8,-Cpp_exceptions on -RTTI on -sdatathreshold=0,C,C
+0x0034d4a0,12,what__Q23std9exceptionCFv,runtime/throw.cpp,mwcc-3.0.3-loop8,-Cpp_exceptions on -RTTI on,C,C
+0x0034d4b0,124,default_new_handler__3stdFv,runtime/exception_handler.cpp,mwcc-3.0.3-loop8,-Cpp_exceptions on -RTTI on -sdatathreshold=0,C,C
+0x0034d530,96,__dt__Q23std9bad_allocFv,runtime/exception_handler.cpp,mwcc-3.0.3-loop8,-Cpp_exceptions on -RTTI on -sdatathreshold=0,C,C
+0x0034d590,12,what__Q23std9bad_allocCFv,runtime/exception_handler.cpp,mwcc-3.0.3-loop8,-Cpp_exceptions on -RTTI on -sdatathreshold=0,C,C
+0x0034d5a0,172,__nw__FUi,runtime/exception_new.cpp,mwcc-3.0.3-loop8,-Cpp_exceptions on -RTTI on -sdatathreshold=0,C,C
+0x0034d650,612,__throw_catch_compare,runtime/runtime.cpp,mwcc-3.0.3-loop8,-Cpp_exceptions on,C,C
+0x0034d8c0,36,unexpected,runtime/runtime.cpp,mwcc-3.0.3-loop8,-Cpp_exceptions on,C,C
+0x0034d8f0,36,terminate,runtime/runtime.cpp,mwcc-3.0.3-loop8,-Cpp_exceptions on,C,C
+0x0034d920,36,defaultUnexpected,runtime/runtime.cpp,mwcc-3.0.3-loop8,-Cpp_exceptions on,C,C
+0x0034d950,28,defaultTerminate,runtime/runtime.cpp,mwcc-3.0.3-loop8,-Cpp_exceptions on,C,C
+0x0034d970,68,__destroy_global_chain,runtime/runtime.cpp,mwcc-3.0.3-loop8,-Cpp_exceptions on,C,C
+0x0034d9c0,36,__register_global_object,runtime/runtime.cpp,mwcc-3.0.3-loop8,-Cpp_exceptions on,C,C
+0x0034d9f0,92,__initialize_cpp_rts,runtime/runtime.cpp,mwcc-3.0.3-loop8,-Cpp_exceptions on,C,C
+0x0034da50,160,__DecodeUnsignedNumber,runtime/throw.cpp,mwcc-3.0.3-loop8,-Cpp_exceptions on -RTTI on,C,C
+0x0034daf0,160,__DecodeSignedNumber,runtime/throw.cpp,mwcc-3.0.3-loop8,-Cpp_exceptions on -RTTI on,C,C
+0x0034db90,56,__end__catch,runtime/throw.cpp,mwcc-3.0.3-loop8,-Cpp_exceptions on -RTTI on,C,C
+0x0034dbd0,396,__ThrowHandler,runtime/throw.cpp,mwcc-3.0.3-loop8,-Cpp_exceptions on -RTTI on,C,C
+0x0034dd60,804,FindExceptionHandler,runtime/throw.cpp,mwcc-3.0.3-loop8,-Cpp_exceptions on -RTTI on,C,C
+0x0034e090,452,__unexpected,runtime/throw.cpp,mwcc-3.0.3-loop8,-Cpp_exceptions on -RTTI on,C,C
+0x0034e260,96,__dt__Q23std13bad_exceptionFv,runtime/throw.cpp,mwcc-3.0.3-loop8,-Cpp_exceptions on -RTTI on,C,C
+0x0034e2c0,372,FindMostRecentException,runtime/throw.cpp,mwcc-3.0.3-loop8,-Cpp_exceptions on -RTTI on,C,C
+0x0034e440,2148,UnwindStack,runtime/throw.cpp,mwcc-3.0.3-loop8,-Cpp_exceptions on -RTTI on,C,C
+0x0034ecb0,788,NextAction,runtime/throw.cpp,mwcc-3.0.3-loop8,-Cpp_exceptions on -RTTI on,C,C
+0x0034efd0,444,FindExceptionRecord,runtime/throw.cpp,mwcc-3.0.3-loop8,-Cpp_exceptions on -RTTI on,C,C
+0x0034f190,12,what__Q23std13bad_exceptionCFv,runtime/throw.cpp,mwcc-3.0.3-loop8,-Cpp_exceptions on -RTTI on,C,C
+0x0034f1a0,100,__TransferControl,runtime/throw_asm.cpp,mwcc-3.0.3-loop8,-Cpp_exceptions on -RTTI on,asm,whole function asm
+0x0034f210,128,__throw,runtime/throw_asm.cpp,mwcc-3.0.3-loop8,-Cpp_exceptions on -RTTI on,C,whole function asm
+0x0034f290,76,__SkipUnwindInfo,runtime/throw.cpp,mwcc-3.0.3-loop8,-Cpp_exceptions on -RTTI on,C,C
+0x0034f2e0,32,FindExceptionTable,runtime/throw.cpp,mwcc-3.0.3-loop8,-Cpp_exceptions on -RTTI on,C,C
+0x0034f300,176,__SetupFrameInfo,runtime/throw.cpp,mwcc-3.0.3-loop8,-Cpp_exceptions on -RTTI on,C,C
+0x0034f3b0,656,__PopStackFrame,runtime/throw.cpp,mwcc-3.0.3-loop8,-Cpp_exceptions on -RTTI on,C,C
+0x0034f640,60,_f_ulltof,runtime/convert.cpp,mwcc-3.0.3-loop8,,C,C
+0x0034f680,32,_d_fne,runtime/convert.cpp,mwcc-3.0.3-loop8,,C,C
+0x0034f6a0,32,_d_flt,runtime/convert.cpp,mwcc-3.0.3-loop8,,C,C
+0x0034f6c0,32,_d_fgt,runtime/convert.cpp,mwcc-3.0.3-loop8,,C,C
+0x0034f6e0,400,sceGsResetGraph,libgraph/libgraph.c,2.9+2.96,-O2 -G0,C,C
+0x0034f870,12,sceGsGetGParam,libgraph/libgraph.c,2.9+2.96,-O2 -G0,C,C
+0x0034f880,104,sceGsResetPath,libgraph/libgraph.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x0034f8e8,148,sceGsSyncV,libgraph/libgraph.c,2.9+2.96,-O2 -G0,C,C
+0x0034f980,112,WaitDma,libdma/libdma.c,2.9+2.96,-O2 -G0,C,C
+0x0034f9f0,132,WatchDma,libdma/libdma.c,2.9+2.96,-O2 -G0,C,C
+0x0034fa78,40,CheckAddress,libdma/libdma.c,2.9+2.96,-O2 -G0,C,C
+0x0034faa0,52,memclr,libdma/libdma.c,2.9+2.96,-O2 -G0,C,C
+0x0034fad8,40,sceDmaGetChan,libdma/libdma.c,2.9+2.96,-O2 -G0,C,C
+0x0034fb00,220,sceDmaReset,libdma/libdma.c,2.9+2.96,-O2 -G0,C,C
+0x0034fbe0,472,sceDmaPutEnv,libdma/libdma.c,2.9+2.96,-O2 -G0,C,C
+0x0034fdb8,56,sceDmaGetEnv,libdma/libdma.c,2.9+2.96,-O2 -G0,C,C
+0x0034fdf0,20,sceDmaPutStallAddr,libdma/libdma.c,2.9+2.96,-O2 -G0,C,C
+0x0034fe08,104,sceDmaSend,libdma/libdma.c,2.9+2.96,-O2 -G0,C,C
+0x0034fe70,116,sceDmaSendN,libdma/libdma.c,2.9+2.96,-O2 -G0,C,C
+0x0034fee8,116,sceDmaSendI,libdma/libdma.c,2.9+2.96,-O2 -G0,C,C
+0x0034ff60,72,sceDmaRecv,libdma/libdma.c,2.9+2.96,-O2 -G0,C,C
+0x0034ffa8,124,sceDmaRecvN,libdma/libdma.c,2.9+2.96,-O2 -G0,C,C
+0x00350028,128,sceDmaRecvI,libdma/libdma.c,2.9+2.96,-O2 -G0,C,C
+0x003500a8,56,sceDmaSync,libdma/libdma.c,2.9+2.96,-O2 -G0,C,C
+0x003500e0,52,sceDmaWatch,libdma/libdma.c,2.9+2.96,-O2 -G0,C,C
+0x00350118,152,sceDmaPause,libdma/libdma.c,2.9+2.96,-O2 -G0,C,C
+0x003501b0,20,sceDmaRestart,libdma/libdma.c,2.9+2.96,-O2 -G0,C,C
+0x003501c8,20,sceDevVu0IsBusy,libdev/libdev.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x003501e0,20,sceDevVu0Reset,libdev/libdev.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x003501f8,96,sceDevVu0Pause,libdev/libdev.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x00350258,80,sceDevVu0Continue,libdev/libdev.c,2.9+2.96,-O2 -G0,C,C
+0x003502a8,48,sceDevVu0PutDBit,libdev/libdev.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x003502d8,48,sceDevVu0PutTBit,libdev/libdev.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x00350308,16,sceDevVu0GetDBit,libdev/libdev.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x00350318,16,sceDevVu0GetTBit,libdev/libdev.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x00350328,64,sceDevVu0Sync,libdev/libdev.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x00350368,16,sceDevVu0Exec,libdev/libdev.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x00350378,12,sceDevVu0GetTpc,libdev/libdev.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x00350388,224,sceDevVu0GetCnd,libdev/libdev.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x00350468,364,sceDevVu0PutCnd,libdev/libdev.c,2.9+2.96,-O2 -G0,C,instruction by instruction
+0x003505d8,44,sceVuCheckBusy,libdev/libdev.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x00350608,64,sceVu0MemWriteQ,libdev/libdev.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x00350648,68,sceVu0MemReadQ,libdev/libdev.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x00350690,20,sceDevVu1Reset,libdev/libdev.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x003506a8,96,sceDevVu1Pause,libdev/libdev.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x00350708,80,sceDevVu1Continue,libdev/libdev.c,2.9+2.96,-O2 -G0,C,C
+0x00350758,48,sceDevVu1PutDBit,libdev/libdev.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x00350788,48,sceDevVu1PutTBit,libdev/libdev.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x003507b8,16,sceDevVu1GetDBit,libdev/libdev.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x003507c8,16,sceDevVu1GetTBit,libdev/libdev.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x003507d8,72,sceDevVu1Sync,libdev/libdev.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x00350820,16,sceDevVu1Exec,libdev/libdev.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x00350830,36,sceDevVu1GetTpc,libdev/libdev.c,2.9+2.96,-O2 -G0,C,C
+0x00350858,396,sceDevVu1GetCnd,libdev/libdev.c,2.9+2.96,-O2 -G0,C,C
+0x003509e8,328,sceDevVu1PutCnd,libdev/libdev.c,2.9+2.96,-O2 -G0,C,C
+0x00350b30,36,sceDevVif1Reset,libdev/libdev.c,2.9+2.96,-O2 -G0,C,C
+0x00350b58,104,sceDevVif1Pause,libdev/libdev.c,2.9+2.96,-O2 -G0,C,C
+0x00350bc0,60,sceDevVif1Continue,libdev/libdev.c,2.9+2.96,-O2 -G0,C,C
+0x00350c00,32,sceDevVif1PutErr,libdev/libdev.c,2.9+2.96,-O2 -G0,C,C
+0x00350c20,16,sceDevVif1GetErr,libdev/libdev.c,2.9+2.96,-O2 -G0,C,C
+0x00350c30,80,sceDevVif1Sync,libdev/libdev.c,2.9+2.96,-O2 -G0,C,C
+0x00350c80,472,sceDevVif1GetCnd,libdev/libdev.c,2.9+2.96,-O2 -G0,C,C
+0x00350e58,92,sceDevVif1PutFifo,libdev/libdev.c,2.9+2.96,-O2 -G0,C,C
+0x00350eb8,96,sceDevVif1GetFifo,libdev/libdev.c,2.9+2.96,-O2 -G0,C,C
+0x00350f18,44,sceVu0ApplyMatrix,libvu0/libvu0.c,2.9-991111-01+2.96,-O2 -G0,C,instruction by instruction
+0x00350f48,68,sceVu0MulMatrix,libvu0/libvu0.c,2.9-991111-01+2.96,-O2 -G0,C,instruction by instruction
+0x00350f90,28,sceVu0OuterProduct,libvu0/libvu0.c,2.9-991111-01+2.96,-O2 -G0,C,instruction by instruction
+0x00350fb0,36,sceVu0InnerProduct,libvu0/libvu0.c,2.9-991111-01+2.96,-O2 -G0,C,instruction by instruction
+0x00350fd8,60,sceVu0Normalize,libvu0/libvu0.c,2.9-991111-01+2.96,-O2 -G0,C,instruction by instruction
+0x00351018,68,sceVu0TransposeMatrix,libvu0/libvu0.c,2.9-991111-01+2.96,-O2 -G0,C,instruction by instruction
+0x00351060,108,sceVu0InversMatrix,libvu0/libvu0.c,2.9-991111-01+2.96,-O2 -G0,C,instruction by instruction
+0x003510d0,32,sceVu0DivVector,libvu0/libvu0.c,2.9-991111-01+2.96,-O2 -G0,C,instruction by instruction
+0x003510f0,32,sceVu0DivVectorXYZ,libvu0/libvu0.c,2.9-991111-01+2.96,-O2 -G0,C,instruction by instruction
+0x00351110,40,sceVu0InterVector,libvu0/libvu0.c,2.9-991111-01+2.96,-O2 -G0,C,instruction by instruction
+0x00351138,20,sceVu0AddVector,libvu0/libvu0.c,2.9-991111-01+2.96,-O2 -G0,C,instruction by instruction
+0x00351150,20,sceVu0SubVector,libvu0/libvu0.c,2.9-991111-01+2.96,-O2 -G0,C,instruction by instruction
+0x00351168,20,sceVu0MulVector,libvu0/libvu0.c,2.9-991111-01+2.96,-O2 -G0,C,instruction by instruction
+0x00351180,24,sceVu0ScaleVector,libvu0/libvu0.c,2.9-991111-01+2.96,-O2 -G0,C,instruction by instruction
+0x00351198,44,sceVu0TransMatrix,libvu0/libvu0.c,2.9-991111-01+2.96,-O2 -G0,C,instruction by instruction
+0x003511c8,12,sceVu0CopyVector,libvu0/libvu0.c,2.9-991111-01+2.96,-O2 -G0,C,instruction by instruction
+0x003511d8,36,sceVu0CopyMatrix,libvu0/libvu0.c,2.9-991111-01+2.96,-O2 -G0,C,instruction by instruction
+0x00351200,16,sceVu0FTOI4Vector,libvu0/libvu0.c,2.9-991111-01+2.96,-O2 -G0,C,instruction by instruction
+0x00351210,16,sceVu0FTOI0Vector,libvu0/libvu0.c,2.9-991111-01+2.96,-O2 -G0,C,instruction by instruction
+0x00351220,16,sceVu0ITOF4Vector,libvu0/libvu0.c,2.9-991111-01+2.96,-O2 -G0,C,instruction by instruction
+0x00351230,16,sceVu0ITOF0Vector,libvu0/libvu0.c,2.9-991111-01+2.96,-O2 -G0,C,instruction by instruction
+0x00351240,40,sceVu0UnitMatrix,libvu0/libvu0.c,2.9-991111-01+2.96,-O2 -G0,C,instruction by instruction
+0x00351268,116,_sceVu0ecossin,libvu0/libvu0.c,2.9-991111-01+2.96,-O2 -G0,C,instruction by instruction
+0x003512e0,164,sceVu0RotMatrixZ,libvu0/libvu0.c,2.9-991111-01+2.96,-O2 -G0,C,instruction by instruction
+0x00351388,168,sceVu0RotMatrixX,libvu0/libvu0.c,2.9-991111-01+2.96,-O2 -G0,C,instruction by instruction
+0x00351430,168,sceVu0RotMatrixY,libvu0/libvu0.c,2.9-991111-01+2.96,-O2 -G0,C,instruction by instruction
+0x003514d8,80,sceVu0RotMatrix,libvu0/libvu0.c,2.9-991111-01+2.96,-O2 -G0,C,C
+0x00351528,36,sceVu0ClampVector,libvu0/libvu0.c,2.9-991111-01+2.96,-O2 -G0,C,instruction by instruction
+0x00351550,176,sceVu0CameraMatrix,libvu0/libvu0.c,2.9-991111-01+2.96,-O2 -G0,C,C
+0x00351600,192,sceVu0NormalLightMatrix,libvu0/libvu0.c,2.9-991111-01+2.96,-O2 -G0,C,C
+0x003516c0,104,sceVu0LightColorMatrix,libvu0/libvu0.c,2.9-991111-01+2.96,-O2 -G0,C,C
+0x00351728,260,sceVu0ViewScreenMatrix,libvu0/libvu0.c,2.9-991111-01+2.96,-O2 -G0,C,C
+0x00351830,400,sceVu0DropShadowMatrix,libvu0/libvu0.c,2.9-991111-01+2.96,-O2 -G0,C,C
+0x003519c0,88,sceVu0RotTransPersN,libvu0/libvu0.c,2.9-991111-01+2.96,-O2 -G0,C,instruction by instruction
+0x00351a18,68,sceVu0RotTransPers,libvu0/libvu0.c,2.9-991111-01+2.96,-O2 -G0,C,instruction by instruction
+0x00351a60,28,sceVu0CopyVectorXYZ,libvu0/libvu0.c,2.9-991111-01+2.96,-O2 -G0,C,C
+0x00351a80,44,sceVu0InterVectorXYZ,libvu0/libvu0.c,2.9-991111-01+2.96,-O2 -G0,C,instruction by instruction
+0x00351ab0,24,sceVu0ScaleVectorXYZ,libvu0/libvu0.c,2.9-991111-01+2.96,-O2 -G0,C,instruction by instruction
+0x00351ac8,72,sceVu0ClipScreen,libvu0/libvu0.c,2.9-991111-01+2.96,-O2 -G0,C,instruction by instruction
+0x00351b10,96,sceVu0ClipScreen3,libvu0/libvu0.c,2.9-991111-01+2.96,-O2 -G0,C,instruction by instruction
+0x00351b70,140,sceVu0ClipAll,libvu0/libvu0.c,2.9-991111-01+2.96,-O2 -G0,C,instruction by instruction
+0x00351c00,92,sceVpu0Reset,libdev/libdev.c,2.9+2.96,-O2 -G0,C,instruction by instruction
+0x00351c60,592,_motionComp0,libmpeg/mc.c,2.9+2.96,-O2 -G0,C,C
+0x00351eb0,1796,_getAllRefs,libmpeg/mc.c,2.9+2.96,-O2 -G0,C,C
+0x003525b8,1052,_getRef0,libmpeg/mc.c,2.9+2.96,-O2 -G0,C,C
+0x003529d8,540,_doMC,libmpeg/mc.c,2.9+2.96,-O2 -G0,C,C
+0x00352bf8,116,_rix_000,libmpeg/mckernel.c,2.96,-O1 -G0 -ftrapv,C,instruction by instruction
+0x00352c70,148,_ri0_000,libmpeg/mckernel.c,2.96,-O1 -G0 -ftrapv,C,instruction by instruction
+0x00352d08,180,_rix_001,libmpeg/mckernel.c,2.96,-O1 -G0 -ftrapv,C,instruction by instruction
+0x00352dc0,204,_ri0_001,libmpeg/mckernel.c,2.96,-O1 -G0 -ftrapv,C,instruction by instruction
+0x00352e90,172,_rix_010,libmpeg/mckernel.c,2.96,-O1 -G0 -ftrapv,C,instruction by instruction
+0x00352f40,184,_ri0_010,libmpeg/mckernel.c,2.96,-O1 -G0 -ftrapv,C,instruction by instruction
+0x00352ff8,248,_rix_011,libmpeg/mckernel.c,2.96,-O1 -G0 -ftrapv,C,instruction by instruction
+0x003530f0,252,_ri0_011,libmpeg/mckernel.c,2.96,-O1 -G0 -ftrapv,C,instruction by instruction
+0x003531f0,156,_rix_100,libmpeg/mckernel.c,2.96,-O1 -G0 -ftrapv,C,instruction by instruction
+0x00353290,172,_ri0_100,libmpeg/mckernel.c,2.96,-O1 -G0 -ftrapv,C,instruction by instruction
+0x00353340,220,_rix_101,libmpeg/mckernel.c,2.96,-O1 -G0 -ftrapv,C,instruction by instruction
+0x00353420,228,_ri0_101,libmpeg/mckernel.c,2.96,-O1 -G0 -ftrapv,C,instruction by instruction
+0x00353508,212,_rix_110,libmpeg/mckernel.c,2.96,-O1 -G0 -ftrapv,C,instruction by instruction
+0x003535e0,208,_ri0_110,libmpeg/mckernel.c,2.96,-O1 -G0 -ftrapv,C,instruction by instruction
+0x003536b0,288,_rix_111,libmpeg/mckernel.c,2.96,-O1 -G0 -ftrapv,C,instruction by instruction
+0x003537d0,276,_ri0_111,libmpeg/mckernel.c,2.96,-O1 -G0 -ftrapv,C,instruction by instruction
+0x003538e8,92,_copyAddRefImage,libmpeg/mckernel.c,2.96,-O1 -G0 -ftrapv,C,instruction by instruction
+0x00353948,96,_copyRefImage,libmpeg/mckernel.c,2.96,-O1 -G0 -ftrapv,C,instruction by instruction
+0x003539a8,40,_ipuSetMPEG1,libmpeg/slice.c,2.9+2.96,-O2 -G0,C,C
+0x003539d0,508,_waitBdecOut,libmpeg/slice.c,2.9+2.96,-O2 -G0,C,C
+0x00353bd0,28,_getDmVector,libmpeg/slice.c,2.9+2.96,-O2 -G0,C,C
+0x00353bf0,388,_dualPrimeVector,libmpeg/slice.c,2.9+2.96,-O2 -G0,C,C
+0x00353d78,272,_mbAddressIncrement,libmpeg/slice.c,2.9+2.96,-O2 -G0,C,C
+0x00353e88,264,_pictureData0,libmpeg/slice.c,2.9+2.96,-O2 -G0,C,C
+0x00353f90,300,_sliceA0,libmpeg/slice.c,2.9+2.96,-O2 -G0,C,C
+0x003540c0,496,_slice0,libmpeg/slice.c,2.9+2.96,-O2 -G0,C,C
+0x003542b0,188,_skipMB0,libmpeg/slice.c,2.9+2.96,-O2 -G0,C,C
+0x00354370,1192,_decMB0,libmpeg/slice.c,2.9+2.96,-O2 -G0,C,C
+0x00354818,136,_addMotionCode,libmpeg/slice.c,2.9+2.96,-O2 -G0,C,C
+0x003548a0,412,_motionVectors,libmpeg/slice.c,2.9+2.96,-O2 -G0,C,C
+0x00354a40,332,_motionVector,libmpeg/slice.c,2.9+2.96,-O2 -G0,C,C
+0x00354b90,44,_sendIpuCommand,libmpeg/slice.c,2.9+2.96,-O2 -G0,C,C
+0x00354bc0,164,_waitIpuIdle,libmpeg/slice.c,2.9+2.96,-O2 -G0,C,C
+0x00354c68,176,_waitIpuIdle64,libmpeg/slice.c,2.9+2.96,-O2 -G0,C,C
+0x00354d18,376,_ipuVdec,libmpeg/slice.c,2.9+2.96,-O2 -G0,C,C
+0x00354e90,264,_peepBit,libmpeg/slice.c,2.9+2.96,-O2 -G0,C,C
+0x00354f98,240,_flushBuf,libmpeg/slice.c,2.9+2.96,-O2 -G0,C,C
+0x00355088,336,_nextBit,libmpeg/slice.c,2.9+2.96,-O2 -G0,C,C
+0x003551d8,124,_nextStartCode,libmpeg/header.c,2.9+2.96,-O2 -G0,C,C
+0x00355258,100,_sliceB,libmpeg/header.c,2.9+2.96,-O2 -G0,C,C
+0x003552c0,268,_nextHeader,libmpeg/header.c,2.9+2.96,-O2 -G0,C,C
+0x003553d0,196,_pictureHeader,libmpeg/header.c,2.9+2.96,-O2 -G0,C,C
+0x00355498,296,_extensionAndUserData,libmpeg/header.c,2.9+2.96,-O2 -G0,C,C
+0x003555c0,496,_pictureCodingExtension,libmpeg/header.c,2.9+2.96,-O2 -G0,C,C
+0x003557b0,72,_extrainfo,libmpeg/header.c,2.9+2.96,-O2 -G0,C,C
+0x003557f8,116,_updateTempTackData,libmpeg/header.c,2.9+2.96,-O2 -G0,C,C
+0x00355870,160,_groupOfPicturesHeader,libmpeg/header.c,2.9+2.96,-O2 -G0,C,C
+0x00355910,196,_quantMatrixExtension,libmpeg/header.c,2.9+2.96,-O2 -G0,C,C
+0x003559d8,244,_pictureDisplayExtension,libmpeg/header.c,2.9+2.96,-O2 -G0,C,C
+0x00355ad0,144,_copyrightExtension,libmpeg/header.c,2.9+2.96,-O2 -G0,C,C
+0x00355b60,204,_decPicture,libmpeg/header.c,2.9+2.96,-O2 -G0,C,C
+0x00355c30,144,_outputFrame,libmpeg/header.c,2.9+2.96,-O2 -G0,C,C
+0x00355cc0,692,_updateRefImage,libmpeg/header.c,2.9+2.96,-O2 -G0,C,C
+0x00355f78,160,_isOutSizeOK,libmpeg/header.c,2.9+2.96,-O2 -G0,C,C
+0x00356018,656,_cpr8,libmpeg/output.c,2.9+2.96,-O2 -G0,C,C
+0x003562a8,40,_markOutput,libmpeg/output.c,2.9+2.96,-O2 -G0,C,C
+0x003562d0,396,_getPtsDtsFlags,libmpeg/output.c,2.9+2.96,-O2 -G0,C,C
+0x00356460,272,_dispRefImage,libmpeg/output.c,2.9+2.96,-O2 -G0,C,C
+0x00356570,440,_dispRefImageField,libmpeg/output.c,2.9+2.96,-O2 -G0,C,C
+0x00356728,364,dmaRefImage,libmpeg/output.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x00356898,132,receiveDataFromIPU,libmpeg/output.c,2.9+2.96,-O2 -G0,C,C
+0x00356920,296,_doCSC,libmpeg/output.c,2.9+2.96,-O2 -G0,C,C
+0x00356a48,320,_ch3dmaCSC,libmpeg/output.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x00356b88,448,_doCSC2,libmpeg/output.c,2.9+2.96,-O2 -G0,C,C
+0x00356d48,204,_ch4dma,libmpeg/output.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x00356e18,648,_csc_storeRefImage,libmpeg/output.c,2.9+2.96,-O2 -G0,C,C
+0x003570a0,52,_sysbitInit,libmpeg/sysbit.c,2.9+2.96,-O2 -G0,C,C
+0x003570d8,28,_sysbitNext,libmpeg/sysbit.c,2.9+2.96,-O2 -G0,C,C
+0x003570f8,152,_sysbitFlush,libmpeg/sysbit.c,2.9+2.96,-O2 -G0,C,C
+0x00357190,76,_sysbitGet,libmpeg/sysbit.c,2.9+2.96,-O2 -G0,C,C
+0x003571e0,68,_sysbitMarker,libmpeg/sysbit.c,2.9+2.96,-O2 -G0,C,C
+0x00357228,84,_sysbitJump,libmpeg/sysbit.c,2.9+2.96,-O2 -G0,C,C
+0x00357280,44,_sysbitPtr,libmpeg/sysbit.c,2.9+2.96,-O2 -G0,C,C
+0x003572b0,136,_type2id,libmpeg/sysbit.c,2.9+2.96,-O2 -G0,C,C
+0x00357338,508,_id2type,libmpeg/sysbit.c,2.9+2.96,-O2 -G0,C,C
+0x00357538,760,sceMpegDemuxPssRing,libmpeg/demux.c,2.9+2.96,-O2 -G0,C,C
+0x00357830,32,sceMpegDemuxPss,libmpeg/demux.c,2.9+2.96,-O2 -G0,C,C
+0x00357850,244,sceMpegAddStrCallback,libmpeg/demux.c,2.9+2.96,-O2 -G0,C,C
+0x00357948,336,_pack_header,libmpeg/demux.c,2.9+2.96,-O2 -G0,C,C
+0x00357a98,108,_system_header,libmpeg/demux.c,2.9+2.96,-O2 -G0,C,C
+0x00357b08,1456,_PES_packet,libmpeg/demux.c,2.9+2.96,-O2 -G0,C,C
+0x003580b8,168,sceMpegInit,libmpeg/api.c,2.9+2.96,-O2 -G0,C,C
+0x00358160,520,sceMpegCreate,libmpeg/api.c,2.9+2.96,-O2 -G0,C,C
+0x00358368,8,sceMpegDelete,libmpeg/api.c,2.9+2.96,-O2 -G0,C,C
+0x00358370,36,sceMpegAddBs,libmpeg/api.c,2.9+2.96,-O2 -G0,C,C
+0x00358398,72,sceMpegGetPicture,libmpeg/api.c,2.9+2.96,-O2 -G0,C,C
+0x003583e0,68,sceMpegGetPictureRAW8,libmpeg/api.c,2.9+2.96,-O2 -G0,C,C
+0x00358428,80,sceMpegGetPictureRAW8xy,libmpeg/api.c,2.9+2.96,-O2 -G0,C,C
+0x00358478,20,sceMpegSetDecodeMode,libmpeg/api.c,2.9+2.96,-O2 -G0,C,C
+0x00358490,32,sceMpegGetDecodeMode,libmpeg/api.c,2.9+2.96,-O2 -G0,C,C
+0x003584b0,12,sceMpegIsEnd,libmpeg/api.c,2.9+2.96,-O2 -G0,C,C
+0x003584c0,16,sceMpegIsRefBuffEmpty,libmpeg/api.c,2.9+2.96,-O2 -G0,C,C
+0x003584d0,80,sceMpegReset,libmpeg/api.c,2.9+2.96,-O2 -G0,C,C
+0x00358520,84,sceMpegClearRefBuff,libmpeg/api.c,2.9+2.96,-O2 -G0,C,C
+0x00358578,36,sceMpegAddCallback,libmpeg/api.c,2.9+2.96,-O2 -G0,C,C
+0x003585a0,80,_dispatchMpegCallback,libmpeg/api.c,2.9+2.96,-O2 -G0,C,C
+0x003585f0,36,_dispatchMpegCbNodata,libmpeg/api.c,2.9+2.96,-O2 -G0,C,C
+0x00358618,20,_setPtsStep,libmpeg/api.c,2.9+2.96,-O2 -G0,C,C
+0x00358630,16,_clearPtsStep,libmpeg/api.c,2.9+2.96,-O2 -G0,C,C
+0x00358640,12,_setImage,libmpeg/api.c,2.9+2.96,-O2 -G0,C,C
+0x00358650,12,_getOutWidth,libmpeg/api.c,2.9+2.96,-O2 -G0,C,C
+0x00358660,12,_getOutHeight,libmpeg/api.c,2.9+2.96,-O2 -G0,C,C
+0x00358670,12,_getOutOffsetX,libmpeg/api.c,2.9+2.96,-O2 -G0,C,C
+0x00358680,12,_getOutOffsetY,libmpeg/api.c,2.9+2.96,-O2 -G0,C,C
+0x00358690,16,_setUsePrevRef,libmpeg/api.c,2.9+2.96,-O2 -G0,C,C
+0x003586a0,20,_setNextPts,libmpeg/api.c,2.9+2.96,-O2 -G0,C,C
+0x003586b8,20,_workInit,libmpeg/api.c,2.9+2.96,-O2 -G0,C,C
+0x003586d0,12,_workMark,libmpeg/api.c,2.9+2.96,-O2 -G0,C,C
+0x003586e0,12,_workRelease,libmpeg/api.c,2.9+2.96,-O2 -G0,C,C
+0x003586f0,108,_workAlloc,libmpeg/api.c,2.9+2.96,-O2 -G0,C,C
+0x00358760,24,_workFree,libmpeg/api.c,2.9+2.96,-O2 -G0,C,C
+0x00358778,368,_getpic,libmpeg/api.c,2.9+2.96,-O2 -G0,C,C
+0x003588e8,276,_decodeOrSkipFrame,libmpeg/api.c,2.9+2.96,-O2 -G0,C,C
+0x00358a00,68,_decodeOrSkip,libmpeg/api.c,2.9+2.96,-O2 -G0,C,C
+0x00358a48,348,_decodeOrSkipField,libmpeg/api.c,2.9+2.96,-O2 -G0,C,C
+0x00358ba8,104,_sceMpegFlush,libmpeg/api.c,2.9+2.96,-O2 -G0,C,C
+0x00358c10,12,_resetSequence,libmpeg/api.c,2.9+2.96,-O2 -G0,C,C
+0x00358c20,124,_lastFrame,libmpeg/api.c,2.9+2.96,-O2 -G0,C,C
+0x00358ca0,96,_clearOnce,libmpeg/api.c,2.9+2.96,-O2 -G0,C,C
+0x00358d00,200,_clearEach,libmpeg/api.c,2.9+2.96,-O2 -G0,C,C
+0x00358dc8,16,_printError,libmpeg/api.c,2.9+2.96,-O2 -G0,C,C
+0x00358dd8,52,_Error1,libmpeg/api.c,2.9+2.96,-O2 -G0,C,C
+0x00358e10,84,_Error,libmpeg/api.c,2.9+2.96,-O2 -G0,C,C
+0x00358e68,256,_sendDataToIPU,libmpeg/seq.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x00358f68,32,_RefImageInit,libmpeg/seq.c,2.9+2.96,-O2 -G0,C,C
+0x00358f88,292,_sequenceHeader,libmpeg/seq.c,2.9+2.96,-O2 -G0,C,C
+0x003590b0,680,_initSeq,libmpeg/seq.c,2.9+2.96,-O2 -G0,C,C
+0x00359358,224,_initRefImages,libmpeg/seq.c,2.9+2.96,-O2 -G0,C,C
+0x00359438,224,_setDefaultQM,libmpeg/seq.c,2.9+2.96,-O2 -G0,C,C
+0x00359518,304,_sequenceExtension,libmpeg/seq.c,2.9+2.96,-O2 -G0,C,C
+0x00359648,140,_sequenceDisplayExtension,libmpeg/seq.c,2.9+2.96,-O2 -G0,C,C
+0x003596d8,12,_sequenceScalableExtension,libmpeg/seq.c,2.9+2.96,-O2 -G0,C,C
+0x003596e8,12,_unknownExtension,libmpeg/seq.c,2.9+2.96,-O2 -G0,C,C
+0x003596f8,12,_pictureSpatialScalableExtension,libmpeg/seq.c,2.9+2.96,-O2 -G0,C,C
+0x00359708,12,_pictureTemporalScalableExtension,libmpeg/seq.c,2.9+2.96,-O2 -G0,C,C
+0x00359718,12,_defStopDMA,libmpeg/seq.c,2.9+2.96,-O2 -G0,C,C
+0x00359728,12,_defRestartDMA,libmpeg/seq.c,2.9+2.96,-O2 -G0,C,C
+0x00359738,100,setD3_CHCR,libipu/ipu.c,2.9+2.96,-O2 -G0,C,C
+0x003597a0,100,setD4_CHCR,libipu/ipu.c,2.9+2.96,-O2 -G0,C,C
+0x00359808,228,sceIpuStopDMA,libipu/ipu.c,2.9+2.96,-O2 -G0,C,C
+0x003598f0,336,sceIpuRestartDMA,libipu/ipu.c,2.9+2.96,-O2 -G0,C,C
+0x00359a40,104,sceIpuSync,libipu/ipu.c,2.9+2.96,-O2 -G0,C,C
+0x00359aa8,100,setD4_CHCR_init,libipu/ipuinit.c,2.9+2.96,-O2 -G0,C,C
+0x00359b10,568,sceIpuInit,libipu/ipuinit.c,2.9+2.96,-O2 -G0,C,C
+0x00359d80,16,RFU000_FullReset,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00359d90,16,ResetEE,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00359da0,16,SetGsCrt,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00359db0,16,RFU003,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00359dc0,16,_Exit,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00359dd0,16,RFU005,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00359de0,16,_LoadExecPS2,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00359df0,16,_ExecPS2,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00359e00,16,RFU008,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00359e10,16,RFU009,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00359e20,16,AddSbusIntcHandler,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00359e30,16,RemoveSbusIntcHandler,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00359e40,16,Interrupt2Iop,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00359e50,16,SetVTLBRefillHandler,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00359e60,16,SetVCommonHandler,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00359e70,16,SetVInterruptHandler,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00359e80,16,AddIntcHandler,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00359e90,16,AddIntcHandler2,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00359ea0,16,RemoveIntcHandler,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00359eb0,16,AddDmacHandler,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00359ec0,16,AddDmacHandler2,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00359ed0,16,RemoveDmacHandler,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00359ee0,16,_EnableIntc,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00359ef0,16,_DisableIntc,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00359f00,16,_EnableDmac,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00359f10,16,_DisableDmac,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00359f20,16,SetAlarm,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00359f30,16,ReleaseAlarm,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00359f40,16,_iEnableIntc,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00359f50,16,_iDisableIntc,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00359f60,16,_iEnableDmac,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00359f70,16,_iDisableDmac,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00359f80,16,iSetAlarm,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00359f90,16,iReleaseAlarm,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00359fa0,16,CreateThread,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00359fb0,16,DeleteThread,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00359fc0,16,_StartThread,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00359fd0,16,ExitThread,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00359fe0,16,ExitDeleteThread,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00359ff0,16,TerminateThread,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a000,16,iTerminateThread,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a010,16,DisableDispatchThread,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a020,16,EnableDispatchThread,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a030,16,ChangeThreadPriority,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a040,16,iChangeThreadPriority,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a050,16,RotateThreadReadyQueue,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a060,16,_iRotateThreadReadyQueue,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a070,16,ReleaseWaitThread,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a080,16,iReleaseWaitThread,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a090,16,GetThreadId,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a0a0,16,ReferThreadStatus,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a0b0,16,iReferThreadStatus,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a0c0,16,SleepThread,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a0d0,16,WakeupThread,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a0e0,16,_iWakeupThread,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a0f0,16,CancelWakeupThread,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a100,16,iCancelWakeupThread,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a110,16,SuspendThread,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a120,16,_iSuspendThread,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a130,16,ResumeThread,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a140,16,iResumeThread,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a150,16,RFU059,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a160,16,RFU060,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a170,16,RFU061,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a180,16,EndOfHeap,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a190,16,RFU063,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a1a0,16,CreateSema,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a1b0,16,DeleteSema,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a1c0,16,SignalSema,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a1d0,16,iSignalSema,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a1e0,16,WaitSema,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a1f0,16,PollSema,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a200,16,iPollSema,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a210,16,ReferSemaStatus,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a220,16,iReferSemaStatus,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a230,16,iDeleteSema,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a240,16,SetOsdConfigParam,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a250,16,GetOsdConfigParam,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a260,16,GetGsHParam,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a270,16,GetGsVParam,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a280,16,SetGsHParam,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a290,16,SetGsVParam,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a2a0,16,CreateEventFlag,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a2b0,16,DeleteEventFlag,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a2c0,16,SetEventFlag,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a2d0,16,iSetEventFlag,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a2e0,16,RFU084,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a2f0,16,iRFU085,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a300,16,RFU086,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a310,16,RFU087,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a320,16,iRFU088,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a330,16,RFU089,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a340,16,iRFU090,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a350,16,RFU091,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a360,16,EnableIntcHandler,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a370,16,iEnableIntcHandler,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a380,16,DisableIntcHandler,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a390,16,iDisableIntcHandler,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a3a0,16,EnableDmacHandler,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a3b0,16,iEnableDmacHandler,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a3c0,16,DisableDmacHandler,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a3d0,16,iDisableDmacHandler,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a3e0,16,KSeg0,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a3f0,16,EnableCache,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a400,16,DisableCache,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a410,16,GetCop0,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a420,16,FlushCache,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a430,16,CpuConfig,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a440,16,iGetCop0,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a450,16,iFlushCache,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a460,16,iCpuConfig,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a470,16,sceSifStopDma,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a480,16,SetCPUTimerHandler,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a490,16,SetCPUTimer,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a4a0,16,SetOsdConfigParam2,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a4b0,16,GetOsdConfigParam2,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a4c0,16,GsGetIMR,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a4d0,16,iGsGetIMR,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a4e0,16,GsPutIMR,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a4f0,16,iGsPutIMR,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a500,16,SetPgifHandler,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a510,16,SetVSyncFlag,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a520,16,RFU116,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a530,16,_print,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a540,16,sceSifDmaStat,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a550,16,isceSifDmaStat,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a560,16,sceSifSetDma,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a570,16,isceSifSetDma,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a580,16,sceSifSetDChain,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a590,16,isceSifSetDChain,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a5a0,16,sceSifSetReg,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a5b0,16,sceSifGetReg,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a5c0,16,_ExecOSD,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a5d0,16,Deci2Call,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a5e0,16,PSMode,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a5f0,16,MachineType,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a600,16,GetMemorySize,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a610,16,_InitTLB,libkernl/syscalls.c,2.9+2.96,-O2 -G0,C,system call stub
+0x0035a620,12,_resetTty,libkernl/glue.c,2.9+2.96,-O2 -G0,C,C
+0x0035a630,144,VSync,libkernl/vsync.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x0035a6c0,164,VSync2,libkernl/vsync.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x0035a768,124,_write,libkernl/glue.c,2.9+2.96,-O2 -G0,C,C
+0x0035a7e8,116,_read,libkernl/glue.c,2.9+2.96,-O2 -G0,C,C
+0x0035a860,40,_open,libkernl/glue.c,2.9+2.96,-O2 -G0,C,C
+0x0035a888,8,_close,libkernl/glue.c,2.9+2.96,-O2 -G0,C,C
+0x0035a890,8,_link,libkernl/glue.c,2.9+2.96,-O2 -G0,C,C
+0x0035a898,8,_lseek,libkernl/glue.c,2.9+2.96,-O2 -G0,C,C
+0x0035a8a0,172,_sbrk,libkernl/glue.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x0035a950,8,_isatty,libkernl/glue.c,2.9+2.96,-O2 -G0,C,C
+0x0035a958,20,_fstat,libkernl/glue.c,2.9+2.96,-O2 -G0,C,C
+0x0035a970,8,_getpid,libkernl/glue.c,2.9+2.96,-O2 -G0,C,C
+0x0035a978,40,_kill,libkernl/glue.c,2.9+2.96,-O2 -G0,C,C
+0x0035a9a0,40,_stat,libkernl/glue.c,2.9+2.96,-O2 -G0,C,C
+0x0035a9c8,40,_unlink,libkernl/glue.c,2.9+2.96,-O2 -G0,C,C
+0x0035a9f0,164,_sceSDC,libkernl/cache.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x0035aa98,124,SyncDCache,libkernl/cache.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x0035ab18,20,iSyncDCache,libkernl/cache.c,2.9+2.96,-O2 -G0,C,C
+0x0035ab30,164,_sceIDC,libkernl/cache.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x0035abd8,124,InvalidDCache,libkernl/cache.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x0035ac58,20,iInvalidDCache,libkernl/cache.c,2.9+2.96,-O2 -G0,C,C
+0x0035ac70,16,_sceIntrOff,libkernl/cache.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x0035ac80,104,DisableIntc,libkernl/intr.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x0035ace8,104,EnableIntc,libkernl/intr.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x0035ad50,104,DisableDmac,libkernl/intr.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x0035adb8,104,EnableDmac,libkernl/intr.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x0035ae20,32,iEnableIntc,libkernl/intr.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x0035ae40,32,iDisableIntc,libkernl/intr.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x0035ae60,32,iEnableDmac,libkernl/intr.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x0035ae80,32,iDisableDmac,libkernl/intr.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x0035aea0,216,topThread,libkernl/thread.c,2.9+2.96,-O2 -G0,C,C
+0x0035af78,212,InitThread,libkernl/thread.c,2.9+2.96,-O2 -G0,C,C
+0x0035b050,148,iWakeupThread,libkernl/thread.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x0035b0e8,124,iRotateThreadReadyQueue,libkernl/thread.c,2.9+2.96,-O2 -G0,C,C
+0x0035b168,152,iSuspendThread,libkernl/thread.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x0035b200,68,sceDeci2Open,libkernl/deci2.c,2.9+2.96,-O2 -G0,C,C
+0x0035b248,36,sceDeci2Close,libkernl/deci2.c,2.9+2.96,-O2 -G0,C,C
+0x0035b270,48,sceDeci2ReqSend,libkernl/deci2.c,2.9+2.96,-O2 -G0,C,C
+0x0035b2a0,36,sceDeci2Poll,libkernl/deci2.c,2.9+2.96,-O2 -G0,C,C
+0x0035b2c8,52,sceDeci2ExRecv,libkernl/deci2.c,2.9+2.96,-O2 -G0,C,C
+0x0035b300,52,sceDeci2ExSend,libkernl/deci2.c,2.9+2.96,-O2 -G0,C,C
+0x0035b338,48,sceDeci2ExReqSend,libkernl/deci2.c,2.9+2.96,-O2 -G0,C,C
+0x0035b368,36,sceDeci2ExLock,libkernl/deci2.c,2.9+2.96,-O2 -G0,C,C
+0x0035b390,36,sceDeci2ExUnLock,libkernl/deci2.c,2.9+2.96,-O2 -G0,C,C
+0x0035b3b8,36,kputs,libkernl/deci2.c,2.9+2.96,-O2 -G0,C,C
+0x0035b3e0,36,QueueInit,libkernl/tty.c,2.9+2.96,-O2 -G0,C,C
+0x0035b408,60,QueuePeekWriteDone,libkernl/tty.c,2.9+2.96,-O2 -G0,C,C
+0x0035b448,60,QueuePeekReadDone,libkernl/tty.c,2.9+2.96,-O2 -G0,C,C
+0x0035b488,404,sceTtyHandler,libkernl/tty.c,2.9+2.96,-O2 -G0,C,C
+0x0035b620,336,sceTtyWrite,libkernl/tty.c,2.9+2.96,-O2 -G0,C,C
+0x0035b770,208,sceTtyRead,libkernl/tty.c,2.9+2.96,-O2 -G0,C,C
+0x0035b840,188,sceTtyInit,libkernl/tty.c,2.9+2.96,-O2 -G0,C,C
+0x0035b900,56,kputchar,libkernl/kprintf.c,2.9+2.96,-O2 -G0,C,C
+0x0035b938,176,deci2Putchar,libkernl/kprintf.c,2.9+2.96,-O2 -G0,C,C
+0x0035b9e8,52,serialPutchar,libkernl/kprintf.c,2.9+2.96,-O2 -G0,C,C
+0x0035ba20,144,ftoi,libkernl/kprintf.c,2.9+2.96,-O2 -G0,C,C
+0x0035bab0,360,printfloat,libkernl/kprintf.c,2.9+2.96,-O2 -G0,C,C
+0x0035bc18,1516,_printf,libkernl/kprintf.c,2.9+2.96,-O2 -G0,C,C
+0x0035c208,56,kprintf,libkernl/kprintf.c,2.9+2.96,-O2 -G0,C,C
+0x0035c240,96,scePrintf,libkernl/kprintf.c,2.9+2.96,-O2 -G0,C,C
+0x0035c2a0,28,_change_sreg,libkernl/sifcmd.c,2.9+2.96,-O2 -G0,C,C
+0x0035c2c0,12,_change_addr,libkernl/sifcmd.c,2.9+2.96,-O2 -G0,C,C
+0x0035c2d0,24,sceSifGetSreg,libkernl/sifcmd.c,2.9+2.96,-O2 -G0,C,C
+0x0035c2e8,28,sceSifSetSreg,libkernl/sifcmd.c,2.9+2.96,-O2 -G0,C,C
+0x0035c308,12,sceSifGetCmdData,libkernl/sifcmd.c,2.9+2.96,-O2 -G0,C,C
+0x0035c318,640,sceSifInitCmd,libkernl/sifcmd.c,2.9+2.96,-O2 -G0,C,C
+0x0035c598,52,sceSifExitCmd,libkernl/sifcmd.c,2.9+2.96,-O2 -G0,C,C
+0x0035c5d0,24,sceSifSetCmdBuffer,libkernl/sifcmd.c,2.9+2.96,-O2 -G0,C,C
+0x0035c5e8,24,sceSifSetSysCmdBuffer,libkernl/sifcmd.c,2.9+2.96,-O2 -G0,C,C
+0x0035c600,44,sceSifAddCmdHandler,libkernl/sifcmd.c,2.9+2.96,-O2 -G0,C,C
+0x0035c630,40,sceSifRemoveCmdHandler,libkernl/sifcmd.c,2.9+2.96,-O2 -G0,C,C
+0x0035c658,308,_sceSifSendCmd,libkernl/sifcmd.c,2.9+2.96,-O2 -G0,C,C
+0x0035c790,60,sceSifSendCmd,libkernl/sifcmd.c,2.9+2.96,-O2 -G0,C,C
+0x0035c7d0,60,isceSifSendCmd,libkernl/sifcmd.c,2.9+2.96,-O2 -G0,C,C
+0x0035c810,296,_sceSifCmdIntrHdlr,libkernl/sifcmd.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x0035c938,176,sceSifWriteBackDCache,libkernl/sifdc.c,2.9+2.96,-O2 -G0,asm,whole function asm
+0x0035c9e8,412,sceSifInitRpc,libkernl/sifrpc.c,2.9+2.96,-O2 -G0,C,C
+0x0035cb88,36,sceSifExitRpc,libkernl/sifrpc.c,2.9+2.96,-O2 -G0,C,C
+0x0035cbb0,168,_sceRpcGetPacket,libkernl/sifrpc.c,2.9+2.96,-O2 -G0,C,C
+0x0035cc58,28,_sceRpcFreePacket,libkernl/sifrpc.c,2.9+2.96,-O2 -G0,C,C
+0x0035cc78,48,_sceRpcGetFPacket,libkernl/sifrpc.c,2.9+2.96,-O2 -G0,C,C
+0x0035cca8,64,_sceRpcGetFPacket2,libkernl/sifrpc.c,2.9+2.96,-O2 -G0,C,C
+0x0035cce8,180,_request_end,libkernl/sifrpc.c,2.9+2.96,-O2 -G0,C,C
+0x0035cda0,96,_request_rdata,libkernl/sifrpc.c,2.9+2.96,-O2 -G0,C,C
+0x0035ce00,344,sceSifGetOtherData,libkernl/sifrpc.c,2.9+2.96,-O2 -G0,C,C
+0x0035cf58,76,_search_svdata,libkernl/sifrpc.c,2.9+2.96,-O2 -G0,C,C
+0x0035cfa8,176,_request_bind,libkernl/sifrpc.c,2.9+2.96,-O2 -G0,C,C
+0x0035d058,320,sceSifBindRpc,libkernl/sifrpc.c,2.9+2.96,-O2 -G0,C,C
+0x0035d198,140,_request_call,libkernl/sifrpc.c,2.9+2.96,-O2 -G0,C,C
+0x0035d228,492,sceSifCallRpc,libkernl/sifrpc.c,2.9+2.96,-O2 -G0,C,C
+0x0035d418,60,sceSifCheckStatRpc,libkernl/sifrpc.c,2.9+2.96,-O2 -G0,C,C
+0x0035d458,148,sceSifSetRpcQueue,libkernl/sifrpc.c,2.9+2.96,-O2 -G0,C,C
+0x0035d4f0,208,sceSifRegisterRpc,libkernl/sifrpc.c,2.9+2.96,-O2 -G0,C,C
+0x0035d5c0,148,sceSifRemoveRpc,libkernl/sifrpc.c,2.9+2.96,-O2 -G0,C,C
+0x0035d658,144,sceSifRemoveRpcQueue,libkernl/sifrpc.c,2.9+2.96,-O2 -G0,C,C
+0x0035d6e8,88,sceSifGetNextRequest,libkernl/sifrpc.c,2.9+2.96,-O2 -G0,C,C
+0x0035d740,452,sceSifExecRequest,libkernl/sifrpc.c,2.9+2.96,-O2 -G0,C,C
+0x0035d908,64,sceSifRpcLoop,libkernl/sifrpc.c,2.9+2.96,-O2 -G0,C,C
+0x0035d948,92,_sceFsIobSemaMK,libkernl/fileio.c,2.9+2.96,-O2 -G0,C,C
+0x0035d9a8,136,new_iob,libkernl/fileio.c,2.9+2.96,-O2 -G0,C,C
+0x0035da30,108,get_iob,libkernl/fileio.c,2.9+2.96,-O2 -G0,C,C
+0x0035daa0,900,_sceFs_Rcv_Intr,libkernl/fileio.c,2.9+2.96,-O2 -G0,C,C
+0x0035de28,76,_sceFsSemInit,libkernl/fileio.c,2.9+2.96,-O2 -G0,C,C
+0x0035de78,44,_sceFsWaitS,libkernl/fileio.c,2.9+2.96,-O2 -G0,C,C
+0x0035dea8,12,_sceFsSigSema,libkernl/fileio.c,2.9+2.96,-O2 -G0,C,C
+0x0035deb8,152,scePowerOffHandler,libkernl/fileio.c,2.9+2.96,-O2 -G0,C,C
+0x0035df50,44,_sceFs_Poff_Intr,libkernl/fileio.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x0035df80,516,sceFsInit,libkernl/fileio.c,2.9+2.96,-O2 -G0,C,C
+0x0035e188,140,_sceFsBadRev,libkernl/fileio.c,2.9+2.96,-O2 -G0,C,C
+0x0035e218,52,sceFsReset,libkernl/fileio.c,2.9+2.96,-O2 -G0,C,C
+0x0035e250,644,sceOpen,libkernl/fileio.c,2.9+2.96,-O2 -G0,C,C
+0x0035e4d8,380,sceClose,libkernl/fileio.c,2.9+2.96,-O2 -G0,C,C
+0x0035e658,568,sceLseek,libkernl/fileio.c,2.9+2.96,-O2 -G0,C,C
+0x0035e890,608,sceRead,libkernl/fileio.c,2.9+2.96,-O2 -G0,C,C
+0x0035eaf0,704,sceWrite,libkernl/fileio.c,2.9+2.96,-O2 -G0,C,C
+0x0035edb0,884,sceIoctl,libkernl/fileio.c,2.9+2.96,-O2 -G0,C,C
+0x0035f128,476,sceIoctl2,libkernl/fileio.c,2.9+2.96,-O2 -G0,C,C
+0x0035f308,420,_sceCallCode,libkernl/fileio.c,2.9+2.96,-O2 -G0,C,C
+0x0035f4b0,28,sceRemove,libkernl/fileio.c,2.9+2.96,-O2 -G0,C,C
+0x0035f4d0,428,sceMkdir,libkernl/fileio.c,2.9+2.96,-O2 -G0,C,C
+0x0035f680,28,sceRmdir,libkernl/fileio.c,2.9+2.96,-O2 -G0,C,C
+0x0035f6a0,620,sceFormat,libkernl/fileio.c,2.9+2.96,-O2 -G0,C,C
+0x0035f910,288,sceAddDrv,libkernl/fileio.c,2.9+2.96,-O2 -G0,C,C
+0x0035fa30,28,sceDelDrv,libkernl/fileio.c,2.9+2.96,-O2 -G0,C,C
+0x0035fa50,200,sceDopen,libkernl/fileio.c,2.9+2.96,-O2 -G0,C,C
+0x0035fb18,360,sceDclose,libkernl/fileio.c,2.9+2.96,-O2 -G0,C,C
+0x0035fc80,344,sceDread,libkernl/fileio.c,2.9+2.96,-O2 -G0,C,C
+0x0035fdd8,416,sceGetstat,libkernl/fileio.c,2.9+2.96,-O2 -G0,C,C
+0x0035ff78,572,sceChstat,libkernl/fileio.c,2.9+2.96,-O2 -G0,C,C
+0x003601b8,496,sceRename,libkernl/fileio.c,2.9+2.96,-O2 -G0,C,C
+0x003603a8,28,sceChdir,libkernl/fileio.c,2.9+2.96,-O2 -G0,C,C
+0x003603c8,408,sceSync,libkernl/fileio.c,2.9+2.96,-O2 -G0,C,C
+0x00360560,620,sceMount,libkernl/fileio.c,2.9+2.96,-O2 -G0,C,C
+0x003607d0,28,sceUmount,libkernl/fileio.c,2.9+2.96,-O2 -G0,C,C
+0x003607f0,568,sceLseek64,libkernl/fileio.c,2.9+2.96,-O2 -G0,C,C
+0x00360a28,568,sceDevctl,libkernl/fileio.c,2.9+2.96,-O2 -G0,C,C
+0x00360c60,480,sceSymlink,libkernl/fileio.c,2.9+2.96,-O2 -G0,C,C
+0x00360e40,456,sceReadlink,libkernl/fileio.c,2.9+2.96,-O2 -G0,C,C
+0x00361008,136,sceSifInitIopHeap,libkernl/iopheap.c,2.9+2.96,-O2 -G0,C,C
+0x00361090,112,sceSifAllocIopHeap,libkernl/iopheap.c,2.9+2.96,-O2 -G0,C,C
+0x00361100,128,sceSifAllocSysMemory,libkernl/iopheap.c,2.9+2.96,-O2 -G0,C,C
+0x00361180,120,sceSifFreeSysMemory,libkernl/iopheap.c,2.9+2.96,-O2 -G0,C,C
+0x003611f8,28,sceSifFreeIopHeap,libkernl/iopheap.c,2.9+2.96,-O2 -G0,C,C
+0x00361218,240,sceSifLoadIopHeap,libkernl/iopheap.c,2.9+2.96,-O2 -G0,C,C
+0x00361308,112,sceSifQueryMemSize,libkernl/iopheap.c,2.9+2.96,-O2 -G0,C,C
+0x00361378,112,sceSifQueryMaxFreeMemSize,libkernl/iopheap.c,2.9+2.96,-O2 -G0,C,C
+0x003613e8,112,sceSifQueryTotalFreeMemSize,libkernl/iopheap.c,2.9+2.96,-O2 -G0,C,C
+0x00361458,124,sceSifQueryBlockTopAddress,libkernl/iopheap.c,2.9+2.96,-O2 -G0,C,C
+0x003614d8,124,sceSifQueryBlockSize,libkernl/iopheap.c,2.9+2.96,-O2 -G0,C,C
+0x00361558,256,_lf_bind,libkernl/loadfile.c,2.9+2.96,-O2 -G0,C,C
+0x00361658,140,_lf_bad_rev,libkernl/loadfile.c,2.9+2.96,-O2 -G0,C,C
+0x003616e8,56,sceSifLoadFileReset,libkernl/loadfile.c,2.9+2.96,-O2 -G0,C,C
+0x00361720,520,_sceSifLoadModuleBuffer,libkernl/loadfile.c,2.9+2.96,-O2 -G0,C,C
+0x00361928,520,sceSifStopModule,libkernl/loadfile.c,2.9+2.96,-O2 -G0,C,C
+0x00361b30,144,sceSifUnloadModule,libkernl/loadfile.c,2.9+2.96,-O2 -G0,C,C
+0x00361bc0,160,sceSifSearchModuleByName,libkernl/loadfile.c,2.9+2.96,-O2 -G0,C,C
+0x00361c60,144,sceSifSearchModuleByAddress,libkernl/loadfile.c,2.9+2.96,-O2 -G0,C,C
+0x00361cf0,28,sceSifLoadModuleBuffer,libkernl/loadfile.c,2.9+2.96,-O2 -G0,C,C
+0x00361d10,28,sceSifLoadStartModuleBuffer,libkernl/loadfile.c,2.9+2.96,-O2 -G0,C,C
+0x00361d30,548,_sceSifLoadModule,libkernl/loadfile.c,2.9+2.96,-O2 -G0,C,C
+0x00361f58,32,sceSifLoadModule,libkernl/loadfile.c,2.9+2.96,-O2 -G0,C,C
+0x00361f78,28,sceSifLoadStartModule,libkernl/loadfile.c,2.9+2.96,-O2 -G0,C,C
+0x00361f98,260,_sceSifLoadElfPart,libkernl/loadfile.c,2.9+2.96,-O2 -G0,C,C
+0x003620a0,28,sceSifLoadElfPart,libkernl/loadfile.c,2.9+2.96,-O2 -G0,C,C
+0x003620c0,40,sceSifLoadElf,libkernl/loadfile.c,2.9+2.96,-O2 -G0,C,C
+0x003620e8,236,sceSifGetIopAddr,libkernl/loadfile.c,2.9+2.96,-O2 -G0,C,C
+0x003621d8,220,sceSifSetIopAddr,libkernl/loadfile.c,2.9+2.96,-O2 -G0,C,C
+0x003622b8,316,sceSifResetIop,libkernl/iopreset.c,2.9+2.96,-O2 -G0,C,C
+0x003623f8,40,sceSifIsAliveIop,libkernl/iopreset.c,2.9+2.96,-O2 -G0,C,C
+0x00362420,56,sceSifSyncIop,libkernl/iopreset.c,2.9+2.96,-O2 -G0,C,C
+0x00362458,272,sceSifRebootIop,libkernl/iopreset.c,2.9+2.96,-O2 -G0,C,C
+0x00362568,96,SetTLBHandler,libkernl/tlb.c,2.9+2.96,-O2 -G0,C,C
+0x003625c8,132,SetDebugHandler,libkernl/tlb.c,2.9+2.96,-O2 -G0,C,C
+0x00362650,16,CopyToKernel,libkernl/tlb.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00362660,56,kCopy,libkernl/tlb.c,2.9+2.96,-O2 -G0,C,C
+0x00362698,16,GetEntryAddress,libkernl/tlb.c,2.9+2.96,-O2 -G0,C,system call stub
+0x003626a8,16,SetSyscall,libkernl/tlb.c,2.9+2.96,-O2 -G0,C,system call stub
+0x003626b8,196,InitTLBFunctions,libkernl/tlb.c,2.9+2.96,-O2 -G0,C,C
+0x00362780,16,PutTLBEntry,libkernl/tlb.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00362790,16,iPutTLBEntry,libkernl/tlb.c,2.9+2.96,-O2 -G0,C,system call stub
+0x003627a0,16,_SetTLBEntry,libkernl/tlb.c,2.9+2.96,-O2 -G0,C,system call stub
+0x003627b0,48,SetTLBEntry,libkernl/tlb.c,2.9+2.96,-O2 -G0,C,C
+0x003627e0,16,iSetTLBEntry,libkernl/tlb.c,2.9+2.96,-O2 -G0,C,system call stub
+0x003627f0,16,GetTLBEntry,libkernl/tlb.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00362800,16,iGetTLBEntry,libkernl/tlb.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00362810,16,ProbeTLBEntry,libkernl/tlb.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00362820,16,iProbeTLBEntry,libkernl/tlb.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00362830,16,ExpandScratchPad,libkernl/tlb.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00362840,64,InitTLB,libkernl/tlb.c,2.9+2.96,-O2 -G0,C,C
+0x00362880,500,InitTLB32MB,libkernl/tlb.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x00362a80,320,_kTLBException,libkernl/tlb_handlers.c,2.9+2.96,-O2 -G0,asm,whole function asm
+0x00362bc0,256,_kExitTLBHandler,libkernl/tlb_handlers.c,2.9+2.96,-O2 -G0,asm,whole function asm
+0x00362cc0,288,_kDebugException,libkernl/tlb_handlers.c,2.9+2.96,-O2 -G0,asm,whole function asm
+0x00362de0,72,DIntr,libkernl/tlb.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x00362e28,24,EIntr,libkernl/tlb.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x00362e40,72,supplement_crt0,libkernl/exec.c,2.9+2.96,-O2 -G0,C,C
+0x00362e88,16,CopyFromKernel,libkernl/exec.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00362e98,56,kCopyTable,libkernl/exec.c,2.9+2.96,-O2 -G0,C,C
+0x00362ed0,64,kFindAddress,libkernl/exec.c,2.9+2.96,-O2 -G0,C,C
+0x00362f10,16,FindAddress,libkernl/exec.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00362f20,52,GetSystemCallEntry,libkernl/exec.c,2.9+2.96,-O2 -G0,C,C
+0x00362f58,252,InitSystemCallTableAddress,libkernl/exec.c,2.9+2.96,-O2 -G0,C,C
+0x00363058,16,SetTableSyscall,libkernl/exec.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00363068,60,_InitSys,libkernl/exec.c,2.9+2.96,-O2 -G0,C,C
+0x003630a8,16,SetExecSyscall,libkernl/exec.c,2.9+2.96,-O2 -G0,C,system call stub
+0x003630b8,16,CopyExecToKernel,libkernl/exec.c,2.9+2.96,-O2 -G0,C,system call stub
+0x003630c8,56,kCopyExec,libkernl/exec.c,2.9+2.96,-O2 -G0,C,C
+0x00363100,16,GetExecEntry,libkernl/exec.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00363110,104,PatchIsNeeded,libkernl/exec.c,2.9+2.96,-O2 -G0,C,C
+0x00363178,172,InitExecPS2,libkernl/exec.c,2.9+2.96,-O2 -G0,C,C
+0x00363228,16,CopyArgToKernel,libkernl/exec.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00363238,48,kCopyBytes,libkernl/exec.c,2.9+2.96,-O2 -G0,C,C
+0x00363268,16,SetArgSyscall,libkernl/exec.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00363278,280,SetArg,libkernl/exec.c,2.9+2.96,-O2 -G0,C,C
+0x00363390,8,ResetTLB,libkernl/exec.c,2.9+2.96,-O2 -G0,C,C
+0x00363398,112,ExecPS2,libkernl/exec.c,2.9+2.96,-O2 -G0,C,C
+0x00363408,72,LoadExecPS2,libkernl/exec.c,2.9+2.96,-O2 -G0,C,C
+0x00363450,40,Exit,libkernl/exec.c,2.9+2.96,-O2 -G0,C,C
+0x00363478,76,ExecOSD,libkernl/exec.c,2.9+2.96,-O2 -G0,C,C
+0x003634c8,16,SetAlarmSyscall,libkernl/exec.c,2.9+2.96,-O2 -G0,C,system call stub
+0x003634d8,16,CopyAlarmToKernel,libkernl/exec.c,2.9+2.96,-O2 -G0,C,system call stub
+0x003634e8,56,kCopyAlarm,libkernl/exec.c,2.9+2.96,-O2 -G0,C,C
+0x00363520,16,GetAlarmEntry,libkernl/exec.c,2.9+2.96,-O2 -G0,C,system call stub
+0x00363530,212,InitAlarm,libkernl/exec.c,2.9+2.96,-O2 -G0,C,C
+0x00363608,156,GetRomName,libkernl/scf.c,2.9+2.96,-O2 -G0,C,C
+0x003636a8,64,IsT10K,libkernl/scf.c,2.9+2.96,-O2 -G0,C,C
+0x003636e8,96,sceScfGetLanguage,libkernl/scf.c,2.9+2.96,-O2 -G0,C,C
+0x00363748,28,sceScfSetT10kConfig,libkernl/scf.c,2.9+2.96,-O2 -G0,C,C
+0x00363768,64,sceScfGetAspect,libkernl/scf.c,2.9+2.96,-O2 -G0,C,C
+0x003637a8,60,sceScfGetSpdif,libkernl/scf.c,2.9+2.96,-O2 -G0,C,C
+0x003637e8,76,sceScfGetTimeZone,libkernl/scf.c,2.9+2.96,-O2 -G0,C,C
+0x00363838,100,sceScfGetDateNotation,libkernl/scf.c,2.9+2.96,-O2 -G0,C,C
+0x003638a0,104,sceScfGetSummerTime,libkernl/scf.c,2.9+2.96,-O2 -G0,C,C
+0x00363908,104,sceScfGetTimeNotation,libkernl/scf.c,2.9+2.96,-O2 -G0,C,C
+0x00363970,44,tobcd,libkernl/scf.c,2.9+2.96,-O2 -G0,C,C
+0x003639a0,32,frombcd,libkernl/scf.c,2.9+2.96,-O2 -G0,C,C
+0x003639c0,104,frombcd_all,libkernl/scf.c,2.9+2.96,-O2 -G0,C,C
+0x00363a28,104,tobcd_all,libkernl/scf.c,2.9+2.96,-O2 -G0,C,C
+0x00363a90,180,adddate,libkernl/scf.c,2.9+2.96,-O2 -G0,C,C
+0x00363b48,164,subdate,libkernl/scf.c,2.9+2.96,-O2 -G0,C,C
+0x00363bf0,48,addhour,libkernl/scf.c,2.9+2.96,-O2 -G0,C,C
+0x00363c20,36,subhour,libkernl/scf.c,2.9+2.96,-O2 -G0,C,C
+0x00363c48,140,AdjustTime,libkernl/scf.c,2.9+2.96,-O2 -G0,C,C
+0x00363cd8,8,sceScfGetGMTfromRTC,libkernl/scf.c,2.9+2.96,-O2 -G0,C,C
+0x00363ce0,72,sceScfGetLocalTimefromRTC,libkernl/scf.c,2.9+2.96,-O2 -G0,C,C
+0x00363d28,196,sceSifMInitRpc,libmrpc/sifminit.c,2.9+2.96,-O2 -G0,C,C
+0x00363df0,12,sceSifMExitRpc,libmrpc/sifminit.c,2.9+2.96,-O2 -G0,C,C
+0x00363e00,168,_sceSifMGetPacket,libmrpc/sifmrpc.c,2.9+2.96,-O2 -G0 -fno-strict-aliasing,C,C
+0x00363ea8,28,_sceSifMFreePacket,libmrpc/sifmrpc.c,2.9+2.96,-O2 -G0 -fno-strict-aliasing,C,C
+0x00363ec8,264,_sceSifMEndHandler,libmrpc/sifmrpc.c,2.9+2.96,-O2 -G0 -fno-strict-aliasing,C,C
+0x00363fd0,36,sceSifMBindRpc,libmrpc/sifmrpc.c,2.9+2.96,-O2 -G0 -fno-strict-aliasing,C,C
+0x00363ff8,428,sceSifMBindRpcParam,libmrpc/sifmrpc.c,2.9+2.96,-O2 -G0 -fno-strict-aliasing,C,C
+0x003641a8,284,sceSifMUnBindRpc,libmrpc/sifmrpc.c,2.9+2.96,-O2 -G0 -fno-strict-aliasing,C,C
+0x003642c8,612,sceSifMCallRpc,libmrpc/sifmrpc.c,2.9+2.96,-O2 -G0 -fno-strict-aliasing,C,C
+0x00364530,1828,__ieee754_acos,newlib/math/e_acos.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x00364c58,1544,__ieee754_log,newlib/math/e_log.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x00365260,1464,__ieee754_rem_pio2,newlib/math/e_rem_pio2.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x00365818,796,__ieee754_sqrt,newlib/math/e_sqrt.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x00365b38,464,__ieee754_fmodf,newlib/math/ef_fmod.c,2.96,-O2 -g -G0 -fno-builtin -D_FLT_LARGEST_EXPONENT_IS_NORMAL -D_FLT_NO_DENORMALS -Inewlib/include,C,C
+0x00365d08,2016,__ieee754_powf,newlib/math/ef_pow.c,2.96,-O2 -g -G0 -fno-builtin -D_FLT_LARGEST_EXPONENT_IS_NORMAL -D_FLT_NO_DENORMALS -Inewlib/include,C,C
+0x003664e8,944,__ieee754_rem_pio2f,newlib/math/ef_rem_pio2.c,2.96,-O2 -g -G0 -fno-builtin -D_FLT_LARGEST_EXPONENT_IS_NORMAL -D_FLT_NO_DENORMALS -Inewlib/include,C,C
+0x00366898,204,__ieee754_sqrtf,newlib/math/ef_sqrt.c,2.96,-O2 -g -G0 -fno-builtin -D_FLT_LARGEST_EXPONENT_IS_NORMAL -D_FLT_NO_DENORMALS -Inewlib/include,C,C
+0x00366968,724,__kernel_cos,newlib/math/k_cos.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x00366c40,2892,__kernel_rem_pio2,newlib/math/k_rem_pio2.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x00367790,568,__kernel_sin,newlib/math/k_sin.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x003679c8,336,__kernel_cosf,newlib/math/kf_cos.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x00367b18,2148,__kernel_rem_pio2f,newlib/math/kf_rem_pio2.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x00368380,260,__kernel_sinf,newlib/math/kf_sin.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x00368488,68,copysign,newlib/math/s_copysign.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x003684d0,292,cos,newlib/math/s_cos.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x003685f8,52,fabs,newlib/math/s_fabs.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x00368630,32,finite,newlib/math/s_finite.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x00368650,532,floor,newlib/math/s_floor.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x00368868,72,isinf,newlib/math/s_isinf.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x003688b0,60,isnan,newlib/math/s_isnan.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x003688f0,172,ldexp,newlib/math/s_ldexp.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x003689a0,396,modf,newlib/math/s_modf.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x00368b30,484,scalbn,newlib/math/s_scalbn.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x00368d18,308,sin,newlib/math/s_sin.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x00368e50,652,atanf,newlib/math/sf_atan.c,2.96,-O2 -g -G0 -fno-builtin -D_FLT_LARGEST_EXPONENT_IS_NORMAL -D_FLT_NO_DENORMALS -Inewlib/include,C,C
+0x003690e0,60,copysignf,newlib/math/sf_copysign.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x00369120,212,cosf,newlib/math/sf_cos.c,2.96,-O2 -g -G0 -D_FLT_LARGEST_EXPONENT_IS_NORMAL -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x003691f8,40,fabsf,newlib/math/sf_fabs.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x00369220,216,floorf,newlib/math/sf_floor.c,2.96,-O2 -g -G0 -fno-builtin -D_FLT_LARGEST_EXPONENT_IS_NORMAL -D_FLT_NO_DENORMALS -Inewlib/include,C,C
+0x003692f8,200,scalbnf,newlib/math/sf_scalbn.c,2.96,-O2 -g -G0 -fno-builtin -D_FLT_LARGEST_EXPONENT_IS_NORMAL -D_FLT_NO_DENORMALS -Inewlib/include,C,C
+0x003693c0,232,sinf,newlib/math/sf_sin.c,2.96,-O2 -g -G0 -D_FLT_LARGEST_EXPONENT_IS_NORMAL -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x003694a8,20,acos,newlib/math/w_acos.c,2.96,-O2 -g -G0 -fno-builtin -D_IEEE_LIBM -Inewlib/include,C,C
+0x003694c0,20,log,newlib/math/w_log.c,2.96,-O2 -g -G0 -fno-builtin -D_IEEE_LIBM -Inewlib/include,C,C
+0x003694d8,20,fmodf,newlib/math/wf_fmod.c,2.96,-O2 -g -G0 -fno-builtin -D_IEEE_LIBM -Inewlib/include,C,C
+0x003694f0,20,powf,newlib/math/wf_pow.c,2.96,-O2 -g -G0 -fno-builtin -D_IEEE_LIBM -Inewlib/include,C,C
+0x00369508,24,abort,newlib/stdlib/abort.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x00369520,52,__assert,newlib/stdlib/assert.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x00369558,24,atof,newlib/stdlib/atof.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x00369570,40,atoi,newlib/stdlib/atoi.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x00369598,28,atol,newlib/stdlib/atol.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x003695b8,100,calloc,newlib/stdlib/calloc.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x00369620,180,_calloc_r,newlib/stdlib/callocr.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x003696d8,88,_close_r,newlib/reent/closer.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x00369730,556,quorem,newlib/stdlib/dtoa.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x00369960,4708,_dtoa_r,newlib/stdlib/dtoa.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036abc8,12,__errno,newlib/errno/errno.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036abd8,172,exit,newlib/stdlib/exit.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036ac88,276,fflush,newlib/stdio/fflush.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036ada0,92,std,newlib/stdio/findfp.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036ae00,120,__sfmoreglue,newlib/stdio/findfp.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036ae78,248,__sfp,newlib/stdio/findfp.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036af70,28,_cleanup_r,newlib/stdio/findfp.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036af90,28,_cleanup,newlib/stdio/findfp.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036afb0,140,__sinit,newlib/stdio/findfp.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036b040,84,fiprintf,newlib/stdio/fiprintf.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036b098,284,fread,newlib/stdio/fread.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036b1b8,756,_free_r,newlib/stdlib/freer.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x0036b4b0,364,_malloc_trim_r,newlib/stdlib/freer.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x0036b620,92,_fstat_r,newlib/reent/fstatr.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036b680,992,__sfvwrite,newlib/stdio/fvwrite.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036ba60,148,_fwalk,newlib/stdio/fwalk.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036baf8,140,_setlocale_r,newlib/locale/locale.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x0036bb88,12,_localeconv_r,newlib/locale/locale.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x0036bb98,36,setlocale,newlib/locale/locale.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x0036bbc0,28,localeconv,newlib/locale/locale.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x0036bbe0,96,_lseek_r,newlib/reent/lseekr.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036bc40,340,__smakebuf,newlib/stdio/makebuf.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036bd98,84,malloc,newlib/stdlib/malloc.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x0036bdf0,72,free,newlib/stdlib/malloc.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x0036be38,600,malloc_extend_top,newlib/stdlib/mallocr.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x0036c090,1832,_malloc_r,newlib/stdlib/mallocr.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x0036c7b8,52,_mbtowc_r,newlib/stdlib/mbtowc_r.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036c7f0,224,memchr,newlib/string/memchr.S,2.96,-O2 -G0,public source,public assembly
+0x0036c8d0,148,memcmp,newlib/string/memcmp.S,2.96,-O2 -G0,public source,public assembly
+0x0036c968,176,memcpy,newlib/string/memcpy.S,2.96,-O2 -G0,public source,public assembly
+0x0036ca18,260,memmove,newlib/string/memmove.S,2.96,-O2 -G0,public source,public assembly
+0x0036cb20,192,memset,newlib/string/memset.S,2.96,-O2 -G0,public source,public assembly
+0x0036cbe0,124,__malloc_lock,newlib/stdlib/mlock.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x0036cc60,76,__malloc_unlock,newlib/stdlib/mlock.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x0036ccb0,164,_Balloc,newlib/stdlib/mprec.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036cd58,44,_Bfree,newlib/stdlib/mprec.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036cd88,264,_multadd,newlib/stdlib/mprec.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036ce90,304,_s2b,newlib/stdlib/mprec.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036cfc0,128,_hi0bits,newlib/stdlib/mprec.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036d040,188,_lo0bits,newlib/stdlib/mprec.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036d100,56,_i2b,newlib/stdlib/mprec.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036d138,524,_multiply,newlib/stdlib/mprec.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036d348,252,_pow5mult,newlib/stdlib/mprec.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036d448,344,_lshift,newlib/stdlib/mprec.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036d5a0,104,__mcmp,newlib/stdlib/mprec.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036d608,400,__mdiff,newlib/stdlib/mprec.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036d798,208,_ulp,newlib/stdlib/mprec.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036d868,408,_b2d,newlib/stdlib/mprec.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036da00,388,_d2b,newlib/stdlib/mprec.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036db88,204,_ratio,newlib/stdlib/mprec.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036dc58,112,_mprec_log10,newlib/stdlib/mprec.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036dcc8,92,_printf_r,newlib/stdio/printf.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036dd28,112,printf,newlib/stdio/printf.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036dd98,2540,qsort,newlib/stdlib/qsort.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036e788,24,srand,newlib/stdlib/rand.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036e7a0,100,rand,newlib/stdlib/rand.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036e808,96,_read_r,newlib/reent/readr.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036e868,1440,_realloc_r,newlib/stdlib/reallocr.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x0036ee08,52,lflush,newlib/stdio/refill.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036ee40,380,__srefill,newlib/stdio/refill.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036efc0,88,_sbrk_r,newlib/reent/sbrkr.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x0036f018,112,_init_signal_r,newlib/signal/signal.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036f088,128,_signal_r,newlib/signal/signal.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036f108,216,_raise_r,newlib/signal/signal.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036f1e0,152,__sigtramp_r,newlib/signal/signal.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036f278,32,raise,newlib/signal/signal.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036f298,36,signal,newlib/signal/signal.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036f2c0,28,_init_signal,newlib/signal/signal.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036f2e0,32,__sigtramp,newlib/signal/signal.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036f300,92,_kill_r,newlib/reent/killr.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x0036f360,20,_getpid_r,newlib/reent/killr.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x0036f378,136,_sprintf_r,newlib/stdio/sprintf.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x0036f400,144,sprintf,newlib/stdio/sprintf.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x0036f490,8,eofread,newlib/stdio/sscanf.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x0036f498,168,sscanf,newlib/stdio/sscanf.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x0036f540,100,__sread,newlib/stdio/stdio.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x0036f5a8,128,__swrite,newlib/stdio/stdio.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x0036f628,100,__sseek,newlib/stdio/stdio.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x0036f690,28,__sclose,newlib/stdio/stdio.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x0036f6b0,216,strcasecmp,newlib/string/strcasecmp.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036f788,300,strcat,newlib/string/strcat.S,2.96,-O2 -G0,public source,public assembly
+0x0036f8b8,324,strcmp,newlib/string/strcmp.S,2.96,-O2 -G0,public source,public assembly
+0x0036fa00,276,strcpy,newlib/string/strcpy.S,2.96,-O2 -G0,public source,public assembly
+0x0036fb18,124,strcspn,newlib/string/strcspn.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036fb98,312,strlen,newlib/string/strlen.S,2.96,-O2 -G0,public source,public assembly
+0x0036fcd0,76,strlwr,newlib/string/strlwr.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036fd20,216,strncasecmp,newlib/string/strncasecmp.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x0036fdf8,428,strncat,newlib/string/strncat.S,2.96,-O2 -G0,public source,public assembly
+0x0036ffa8,440,strncmp,newlib/string/strncmp.S,2.96,-O2 -G0,public source,public assembly
+0x00370160,444,strncpy,newlib/string/strncpy.S,2.96,-O2 -G0,public source,public assembly
+0x00370320,132,strpbrk,newlib/string/strpbrk.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x003703a8,132,strstr,newlib/string/strstr.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x00370430,3860,_strtod_r,newlib/stdlib/strtod.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x00371348,36,strtod,newlib/stdlib/strtod.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x00371370,40,strtodf,newlib/stdlib/strtod.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x00371398,32,strtok,newlib/string/strtok.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x003713b8,200,strtok_r,newlib/string/strtok_r.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x00371480,568,_strtol_r,newlib/stdlib/strtol.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x003716b8,44,strtol,newlib/stdlib/strtol.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x003716e8,556,_strtoul_r,newlib/stdlib/strtoul.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x00371918,44,strtoul,newlib/stdlib/strtoul.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x00371948,76,strupr,newlib/string/strupr.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x00371998,32,tolower,newlib/ctype/tolower.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x003719b8,32,toupper,newlib/ctype/toupper.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x003719d8,232,__submore,newlib/stdio/ungetc.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x00371ac0,392,ungetc,newlib/stdio/ungetc.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x00371c48,72,__sprint,newlib/stdio/vfiprintf.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x00371c90,180,__sbprintf,newlib/stdio/vfiprintf.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x00371d48,116,vfiprintf,newlib/stdio/vfiprintf.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x00371dc0,3064,_vfiprintf_r,newlib/stdio/vfiprintf.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x003729b8,72,__sprint,newlib/stdio/vfprintf.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x00372a00,180,__sbprintf,newlib/stdio/vfprintf.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x00372ab8,116,vfprintf,newlib/stdio/vfprintf.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x00372b30,5744,_vfprintf_r,newlib/stdio/vfprintf.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x003741a0,448,cvt,newlib/stdio/vfprintf.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x00374360,220,exponent,newlib/stdio/vfprintf.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x00374440,3212,__svfscanf,newlib/stdio/vfscanf.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x003750d0,256,__sccl,newlib/stdio/vfscanf.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x003751d0,96,_write_r,newlib/reent/writer.c,2.96,-O2 -g -G0 -fno-builtin -Inewlib/include,C,C
+0x00375230,268,__swsetup,newlib/stdio/wsetup.c,2.96,-O2 -g -G0 -Iinclude/gcc -Inewlib/include -Inewlib/math -Inewlib/stdio -Inewlib/stdlib,public source,C
+0x00375340,36,CdDelayAlarm,libcdvd/cdvd.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x00375368,104,sceCdDelayThread,libcdvd/cdvd.c,2.9+2.96,-O2 -G0,C,C
+0x003753d0,92,sceCdCallback,libcdvd/cdvd.c,2.9+2.96,-O2 -G0,C,C
+0x00375430,160,_sceCd_ncmd_end,libcdvd/cdvd.c,2.9+2.96,-O2 -G0,C,C
+0x003754d0,188,_Cdvd_cbLoop,libcdvd/cdvd.c,2.9+2.96,-O2 -G0,C,C
+0x00375590,212,sceCdInitEeCB,libcdvd/cdvd.c,2.9+2.96,-O2 -G0,C,C
+0x00375668,160,_sceCd_cd_read_intr,libcdvd/cdvd.c,2.9+2.96,-O2 -G0,C,C
+0x00375708,148,cmd_sem_init,libcdvd/cdvd.c,2.9+2.96,-O2 -G0,C,C
+0x003757a0,148,cdvd_exit,libcdvd/cdvd.c,2.9+2.96,-O2 -G0,C,C
+0x00375838,116,sceCdPOffCallback,libcdvd/cdvd.c,2.9+2.96,-O2 -G0,C,C
+0x003758b0,60,_sceCd_Poff_Intr,libcdvd/cdvd.c,2.9+2.96,-O2 -G0,C,C
+0x003758f0,120,PowerOffCB,libcdvd/cdvd.c,2.9+2.96,-O2 -G0,C,C
+0x00375968,788,sceCdLayerSearchFile,libcdvd/cdvd.c,2.9+2.96,-O2 -G0,C,C
+0x00375c80,28,sceCdSearchFile,libcdvd/cdvd.c,2.9+2.96,-O2 -G0,C,C
+0x00375ca0,368,_sceCd_ncmd_prechk,libcdvd/cdvd.c,2.9+2.96,-O2 -G0,C,C
+0x00375e10,152,sceCdNcmdDiskReady,libcdvd/cdvd.c,2.9+2.96,-O2 -G0,C,C
+0x00375ea8,160,sceCdSync,libcdvd/cdvd.c,2.9+2.96,-O2 -G0,C,C
+0x00375f48,108,sceCdSyncS,libcdvd/cdvd.c,2.9+2.96,-O2 -G0,C,C
+0x00375fb8,368,_sceCd_scmd_prechk,libcdvd/cdvd.c,2.9+2.96,-O2 -G0,C,C
+0x00376128,736,sceCdInit,libcdvd/cdvd.c,2.9+2.96,-O2 -G0,C,C
+0x00376408,504,sceCdDiskReady,libcdvd/cdvd.c,2.9+2.96,-O2 -G0,C,C
+0x00376600,196,sceCdMmode,libcdvd/cdvd.c,2.9+2.96,-O2 -G0,C,C
+0x003766c8,48,sceCdGetReadPos,libcdvd/cdvd.c,2.9+2.96,-O2 -G0,C,C
+0x003766f8,480,sceCdRead,libcdvd/cdvd.c,2.9+2.96,-O2 -G0,C,C
+0x003768d8,152,sceCdGetDiskType,libcdvd/cdvd.c,2.9+2.96,-O2 -G0,C,C
+0x00376970,152,sceCdGetError,libcdvd/cdvd.c,2.9+2.96,-O2 -G0,C,C
+0x00376a08,184,sceCdStatus,libcdvd/cdvd.c,2.9+2.96,-O2 -G0,C,C
+0x00376ac0,184,sceCdBreak,libcdvd/cdvd.c,2.9+2.96,-O2 -G0,C,C
+0x00376b78,180,sceCdPowerOff,libcdvd/cdvd.c,2.9+2.96,-O2 -G0,C,C
+0x00376c30,248,sceCdReadClock,libcdvd/cdvd.c,2.9+2.96,-O2 -G0,C,C
+0x00376d28,44,sceCdStInit,libcdvd/cdstream.c,2.9+2.96,-O2 -G0,C,C
+0x00376d58,52,sceCdStStart,libcdvd/cdstream.c,2.9+2.96,-O2 -G0,C,C
+0x00376d90,44,sceCdStSeekF,libcdvd/cdstream.c,2.9+2.96,-O2 -G0,C,C
+0x00376dc0,44,sceCdStSeek,libcdvd/cdstream.c,2.9+2.96,-O2 -G0,C,C
+0x00376df0,56,sceCdStStop,libcdvd/cdstream.c,2.9+2.96,-O2 -G0,C,C
+0x00376e28,392,sceCdStRead,libcdvd/cdstream.c,2.9+2.96,-O2 -G0,C,C
+0x00376fb0,80,sceCdStPause,libcdvd/cdstream.c,2.9+2.96,-O2 -G0,C,C
+0x00377000,84,sceCdStResume,libcdvd/cdstream.c,2.9+2.96,-O2 -G0,C,C
+0x00377058,72,sceCdStStat,libcdvd/cdstream.c,2.9+2.96,-O2 -G0,C,C
+0x003770a0,360,sceCdStream,libcdvd/cdstream.c,2.9+2.96,-O2 -G0,C,C
+0x00377208,276,_send_to_iop,libpad/libpad.c,2.9+2.96,-O2 -G0,C,C
+0x00377320,320,scePadInit,libpad/libpad.c,2.9+2.96,-O2 -G0,C,C
+0x00377460,156,scePadInit2,libpad/libpad.c,2.9+2.96,-O2 -G0,C,C
+0x00377500,128,scePadEnd,libpad/libpad.c,2.9+2.96,-O2 -G0,C,C
+0x00377580,484,scePadPortOpen,libpad/libpad.c,2.9+2.96,-O2 -G0,C,C
+0x00377768,184,scePadPortClose,libpad/libpad.c,2.9+2.96,-O2 -G0,C,C
+0x00377820,96,scePadGetDmaStr,libpad/libpad.c,2.9+2.96,-O2 -G0,C,C
+0x00377880,80,scePadGetFrameCount,libpad/libpad.c,2.9+2.96,-O2 -G0,C,C
+0x003778d0,124,scePadRead,libpad/libpad.c,2.9+2.96,-O2 -G0,C,C
+0x00377950,120,scePadGetState,libpad/libpad.c,2.9+2.96,-O2 -G0,C,C
+0x003779c8,52,scePadStateIntToStr,libpad/libpad.c,2.9+2.96,-O2 -G0,C,C
+0x00377a00,100,scePadSetReqState,libpad/libpad.c,2.9+2.96,-O2 -G0,C,C
+0x00377a68,80,scePadGetReqState,libpad/libpad.c,2.9+2.96,-O2 -G0,C,C
+0x00377ab8,52,scePadReqIntToStr,libpad/libpad.c,2.9+2.96,-O2 -G0,C,C
+0x00377af0,288,scePadInfoAct,libpad/libpad.c,2.9+2.96,-O2 -G0,C,C
+0x00377c10,284,scePadInfoComb,libpad/libpad.c,2.9+2.96,-O2 -G0,C,C
+0x00377d30,312,scePadInfoMode,libpad/libpad.c,2.9+2.96,-O2 -G0,C,C
+0x00377e68,180,scePadSetMainMode,libpad/libpad.c,2.9+2.96,-O2 -G0,C,C
+0x00377f20,192,scePadSetActDirect,libpad/libpad.c,2.9+2.96,-O2 -G0,C,C
+0x00377fe0,216,scePadSetActAlign,libpad/libpad.c,2.9+2.96,-O2 -G0,C,C
+0x003780b8,180,scePadGetButtonMask,libpad/libpad.c,2.9+2.96,-O2 -G0,C,C
+0x00378170,176,scePadSetButtonInfo,libpad/libpad.c,2.9+2.96,-O2 -G0,C,C
+0x00378220,92,scePadInfoPressMode,libpad/libpad.c,2.9+2.96,-O2 -G0,C,C
+0x00378280,84,scePadEnterPressMode,libpad/libpad.c,2.9+2.96,-O2 -G0,C,C
+0x003782d8,84,scePadExitPressMode,libpad/libpad.c,2.9+2.96,-O2 -G0,C,C
+0x00378330,204,scePadSetVrefParam,libpad/libpad.c,2.9+2.96,-O2 -G0,C,C
+0x00378400,100,scePadGetPortMax,libpad/libpad.c,2.9+2.96,-O2 -G0,C,C
+0x00378468,104,scePadGetSlotMax,libpad/libpad.c,2.9+2.96,-O2 -G0,C,C
+0x003784d0,100,scePadGetModVersion,libpad/libpad.c,2.9+2.96,-O2 -G0,C,C
+0x00378538,104,scePadSetWarningLevel,libpad/libpad.c,2.9+2.96,-O2 -G0,C,C
+0x003785a0,40,mtap_printf,libmtap/libmtap.c,2.9+2.96,-O2 -G0,C,C
+0x003785c8,640,sceMtapInit,libmtap/libmtap.c,2.9+2.96,-O2 -G0,C,C
+0x00378848,108,sceMtapPortOpen,libmtap/libmtap.c,2.9+2.96,-O2 -G0,C,C
+0x003788b8,108,sceMtapPortClose,libmtap/libmtap.c,2.9+2.96,-O2 -G0,C,C
+0x00378928,108,sceMtapGetConnection,libmtap/libmtap.c,2.9+2.96,-O2 -G0,C,C
+0x00378998,112,sceMtapChangeThreadPriority,libmtap/libmtap.c,2.9+2.96,-O2 -G0,C,C
+0x00378a08,100,sceMtapGetModVersion,libmtap/libmtap.c,2.9+2.96,-O2 -G0,C,C
+0x00378a70,436,sceMcInit,libmc/libmc.c,2.9+2.96,-O2 -G0,C,C
+0x00378c28,64,sceMcEnd,libmc/libmc.c,2.9+2.96,-O2 -G0,C,C
+0x00378c68,48,_lmcGetClientPtr,libmc/libmc.c,2.9+2.96,-O2 -G0,C,C
+0x00378c98,184,sceMcChangeThreadPriority,libmc/libmc.c,2.9+2.96,-O2 -G0,C,C
+0x00378d50,196,sceMcGetSlotMax,libmc/libmc.c,2.9+2.96,-O2 -G0,C,C
+0x00378e18,292,sceMcOpen,libmc/libmc.c,2.9+2.96,-O2 -G0,C,C
+0x00378f40,52,sceMcMkdir,libmc/libmc.c,2.9+2.96,-O2 -G0,C,C
+0x00378f78,184,sceMcClose,libmc/libmc.c,2.9+2.96,-O2 -G0,C,C
+0x00379030,216,sceMcSeek,libmc/libmc.c,2.9+2.96,-O2 -G0,C,C
+0x00379108,144,mceIntrReadFixAlign,libmc/libmc.c,2.9+2.96,-O2 -G0,C,C
+0x00379198,276,sceMcRead,libmc/libmc.c,2.9+2.96,-O2 -G0,C,C
+0x003792b0,372,sceMcWrite,libmc/libmc.c,2.9+2.96,-O2 -G0,C,C
+0x00379428,36,McDelayAlarm,libmc/libmc.c,2.9+2.96,-O2 -G0,C,C with named operations
+0x00379450,68,mcDelayThread,libmc/libmc.c,2.9+2.96,-O2 -G0,C,C
+0x00379498,224,sceMcSync,libmc/libmc.c,2.9+2.96,-O2 -G0,C,C
+0x00379578,84,mceGetInfoApdx,libmc/libmc.c,2.9+2.96,-O2 -G0,C,C
+0x003795d0,380,sceMcGetInfo,libmc/libmc.c,2.9+2.96,-O2 -G0,C,C
+0x00379750,108,sceMcUdCheckNewCard,libmc/libmc.c,2.9+2.96,-O2 -G0,C,C
+0x003797c0,328,sceMcGetDir,libmc/libmc.c,2.9+2.96,-O2 -G0,C,C
+0x00379908,132,mceStorePwd,libmc/libmc.c,2.9+2.96,-O2 -G0,C,C
+0x00379990,320,sceMcChdir,libmc/libmc.c,2.9+2.96,-O2 -G0,C,C
+0x00379ad0,204,sceMcFormat,libmc/libmc.c,2.9+2.96,-O2 -G0,C,C
+0x00379ba0,280,sceMcDelete,libmc/libmc.c,2.9+2.96,-O2 -G0,C,C
+0x00379cb8,184,sceMcFlush,libmc/libmc.c,2.9+2.96,-O2 -G0,C,C
+0x00379d70,456,sceMcSetFileInfo,libmc/libmc.c,2.9+2.96,-O2 -G0,C,C
+0x00379f38,344,sceMcRename,libmc/libmc.c,2.9+2.96,-O2 -G0,C,C
+0x0037a090,204,sceMcUnformat,libmc/libmc.c,2.9+2.96,-O2 -G0,C,C
+0x0037a160,264,sceMcGetEntSpace,libmc/libmc.c,2.9+2.96,-O2 -G0,C,C
+0x0037a268,124,CallRpc,scert/net/libnet.c,2.96,-O2 -G0,C,C
+0x0037a2e8,88,PutData,scert/net/libnet.c,2.96,-O2 -G0,C,C
+0x0037a340,88,GetData,scert/net/libnet.c,2.96,-O2 -G0,C,C
+0x0037a398,140,PutString,scert/net/libnet.c,2.96,-O2 -G0,C,C
+0x0037a428,56,GetString,scert/net/libnet.c,2.96,-O2 -G0,C,C
+0x0037a460,168,sceInetName2Address,scert/net/libnet.c,2.96,-O2 -G0,C,C
+0x0037a508,164,sceInetAddress2String,scert/net/libnet.c,2.96,-O2 -G0,C,C
+0x0037a5b0,172,sceInetAddress2Name,scert/net/libnet.c,2.96,-O2 -G0,C,C
+0x0037a660,116,sceInetCreate,scert/net/libnet.c,2.96,-O2 -G0,C,C
+0x0037a6d8,72,sceInetOpen,scert/net/libnet.c,2.96,-O2 -G0,C,C
+0x0037a720,72,sceInetClose,scert/net/libnet.c,2.96,-O2 -G0,C,C
+0x0037a768,200,sceInetRecv,scert/net/libnet.c,2.96,-O2 -G0,C,C
+0x0037a830,272,sceInetRecvFrom,scert/net/libnet.c,2.96,-O2 -G0,C,C
+0x0037a940,168,sceInetSend,scert/net/libnet.c,2.96,-O2 -G0,C,C
+0x0037a9e8,228,sceInetSendTo,scert/net/libnet.c,2.96,-O2 -G0,C,C
+0x0037aad0,72,sceInetAbort,scert/net/libnet.c,2.96,-O2 -G0,C,C
+0x0037ab18,176,sceInetControl,scert/net/libnet.c,2.96,-O2 -G0,C,C
+0x0037abc8,144,sceInetGetInterfaceList,scert/net/libnet.c,2.96,-O2 -G0,C,C
+0x0037ac58,176,sceInetInterfaceControl,scert/net/libnet.c,2.96,-O2 -G0,C,C
+0x0037ad08,160,sceInetGetRoutingTable,scert/net/libnet.c,2.96,-O2 -G0,C,C
+0x0037ada8,144,sceInetGetNameServers,scert/net/libnet.c,2.96,-O2 -G0,C,C
+0x0037ae38,68,sceInetCommand12,scert/net/libnet.c,2.96,-O2 -G0,C,C
+0x0037ae80,148,sceInetGetLog,scert/net/libnet.c,2.96,-O2 -G0,C,C
+0x0037af18,64,sceInetCommand16,scert/net/libnet.c,2.96,-O2 -G0,C,C
+0x0037af58,68,sceInetCommand50,scert/net/libnet.c,2.96,-O2 -G0,C,C
+0x0037afa0,68,sceInetCommand51,scert/net/libnet.c,2.96,-O2 -G0,C,C
+0x0037afe8,68,sceInetCommand52,scert/net/libnet.c,2.96,-O2 -G0,C,C
+0x0037b030,192,sceLibnetInitialize,scert/net/libnet.c,2.96,-O2 -G0,C,C
+0x0037b0f0,124,sceLibnetTerminate,scert/net/libnet.c,2.96,-O2 -G0,C,C
+0x0037b170,64,sceInetRegisterNetBuf,scert/net/libnet.c,2.96,-O2 -G0,C,C
+0x0037b1b0,64,sceInetUnregisterNetBuf,scert/net/libnet.c,2.96,-O2 -G0,C,C
+0x0037b1f0,68,sceInetCommand32,scert/net/libnet.c,2.96,-O2 -G0,C,C
+0x0037b238,136,CallForWords,scert/net/libnet.c,2.96,-O2 -G0,C,C
+0x0037b2c0,24,sceInetWaitInterface33,scert/net/libnet.c,2.96,-O2 -G0,C,C
+0x0037b2d8,24,sceInetWaitInterface34,scert/net/libnet.c,2.96,-O2 -G0,C,C
+0x0037b2f0,220,FindInterface,scert/net/libnet.c,2.96,-O2 -G0,C,C
+0x0037b3d0,32,GetAddress,scert/net/libnet.c,2.96,-O2 -G0,C,C
+0x0037b3f0,148,WaitGetAddressUp,scert/net/libnet.c,2.96,-O2 -G0,C,C
+0x0037b488,104,WaitGetAddress,scert/net/libnet.c,2.96,-O2 -G0,C,C
+0x0037b4f0,124,sceLibnetWaitInterface,scert/net/libnet.c,2.96,-O2 -G0,C,C
+0x0037b570,52,sceLibnetWaitGetAddress,scert/net/libnet.c,2.96,-O2 -G0,C,C
+0x0037b5a8,12,inetsockGetVersionText,scert/net/inetsock.c,2.96,-O2 -G0,C,C
+0x0037b5b8,340,inetsockGetVersion,scert/net/inetsock.c,2.96,-O2 -G0,C,C
+0x0037b710,284,inetsockCreate,scert/net/inetsock.c,2.96,-O2 -G0,C,C
+0x0037b830,280,inetsockOpen,scert/net/inetsock.c,2.96,-O2 -G0,C,C
+0x0037b948,152,inetsockClose,scert/net/inetsock.c,2.96,-O2 -G0,C,C
+0x0037b9e0,280,inetsockRecv,scert/net/inetsock.c,2.96,-O2 -G0,C,C
+0x0037baf8,140,inetsockRecvFrom,scert/net/inetsock.c,2.96,-O2 -G0,C,C
+0x0037bb88,100,inetsockRecvShort,scert/net/inetsock.c,2.96,-O2 -G0,C,C
+0x0037bbf0,308,inetsockSend,scert/net/inetsock.c,2.96,-O2 -G0,C,C
+0x0037bd28,148,inetsockSendTo,scert/net/inetsock.c,2.96,-O2 -G0,C,C
+0x0037bdc0,100,inetsockSendShort,scert/net/inetsock.c,2.96,-O2 -G0,C,C
+0x0037be28,44,inetsockControl,scert/net/inetsock.c,2.96,-O2 -G0,C,C
+0x0037be58,168,inetsockPoll,scert/net/inetsock.c,2.96,-O2 -G0,C,C
+0x0037bf00,152,inetsockTextToAddress,scert/net/inetsock.c,2.96,-O2 -G0,C,C
+0x0037bf98,80,inetsockAddressToText,scert/net/inetsock.c,2.96,-O2 -G0,C,C
+0x0037bfe8,80,inetsockReset,scert/net/inetsock.c,2.96,-O2 -G0,C,C
+0x0037c038,148,bufDma,scert/net/inetbuf.c,2.96,-O2 -G0,C,C
+0x0037c0d0,552,bufRecvPacket,scert/net/inetbuf.c,2.96,-O2 -G0,C,C
+0x0037c2f8,140,bufRecvShort,scert/net/inetbuf.c,2.96,-O2 -G0,C,C
+0x0037c388,528,bufSendPacket,scert/net/inetbuf.c,2.96,-O2 -G0,C,C
+0x0037c598,128,bufSendShort,scert/net/inetbuf.c,2.96,-O2 -G0,C,C
+0x0037c618,108,sockAllocBuffers,scert/net/inetbuf.c,2.96,-O2 -G0,C,C
+0x0037c688,84,sockFreeBuffers,scert/net/inetbuf.c,2.96,-O2 -G0,C,C
+0x0037c6e0,168,bufRegisterRecv,scert/net/inetbuf.c,2.96,-O2 -G0,C,C
+0x0037c788,168,bufRegisterSend,scert/net/inetbuf.c,2.96,-O2 -G0,C,C
+0x0037c830,184,bufHasData,scert/net/inetbuf.c,2.96,-O2 -G0,C,C
+0x0037c8e8,64,bufInitRing,scert/net/inetbuf.c,2.96,-O2 -G0,C,C
+0x0037c928,156,bufCountFree,scert/net/inetbuf.c,2.96,-O2 -G0,C,C
+0x0037c9c8,552,bufReserve,scert/net/inetbuf.c,2.96,-O2 -G0,C,C
+0x0037cbf0,192,bufFindPacket,scert/net/inetbuf.c,2.96,-O2 -G0,C,C
+0x0037ccb0,116,memAlloc,scert/net/mem.c,2.96,-O2 -G0,C,C
+0x0037cd28,112,memAllocClear,scert/net/mem.c,2.96,-O2 -G0,C,C
+0x0037cd98,88,memFree,scert/net/mem.c,2.96,-O2 -G0,C,C
+0x0037cdf0,144,memAllocAlignedRaw,scert/net/mem.c,2.96,-O2 -G0,C,C
+0x0037ce80,112,memAllocAligned,scert/net/mem.c,2.96,-O2 -G0,C,C
+0x0037cef0,80,memFreeAligned,scert/net/mem.c,2.96,-O2 -G0,C,C
+0x0037cf40,24,memSetCallbacks,scert/net/mem.c,2.96,-O2 -G0,C,C
+0x0037cf58,72,memAlignAddress,scert/net/mem.c,2.96,-O2 -G0,C,C
+0x0037cfa0,12,keysGetVersion,scert/crypto/keys.c,2.96,-O1 -G0,C,C
+0x0037cfac,280,keysGetDefault,scert/crypto/keys.c,2.96,-O1 -G0,C,C
+0x0037d0c8,12,netGetVersionText,scert/net/net.c,2.96,-O2 -G0,C,C
+0x0037d0d8,344,netGetVersion,scert/net/net.c,2.96,-O2 -G0,C,C
+0x0037d230,92,netInit,scert/net/net.c,2.96,-O2 -G0,C,C
+0x0037d290,72,netShutdown,scert/net/net.c,2.96,-O2 -G0,C,C
+0x0037d2d8,240,netOpen,scert/net/net.c,2.96,-O2 -G0,C,C
+0x0037d3c8,100,netClose,scert/net/net.c,2.96,-O2 -G0,C,C
+0x0037d430,164,netSend,scert/net/net.c,2.96,-O2 -G0,C,C
+0x0037d4d8,200,netSendTo,scert/net/net.c,2.96,-O2 -G0,C,C
+0x0037d5a0,164,netSendShort,scert/net/net.c,2.96,-O2 -G0,C,C
+0x0037d648,164,netRecv,scert/net/net.c,2.96,-O2 -G0,C,C
+0x0037d6f0,200,netRecvFrom,scert/net/net.c,2.96,-O2 -G0,C,C
+0x0037d7b8,200,netRecvShort,scert/net/net.c,2.96,-O2 -G0,C,C
+0x0037d880,88,netPending,scert/net/net.c,2.96,-O2 -G0,C,C
+0x0037d8d8,20,netGetLocalAddress,scert/net/net.c,2.96,-O2 -G0,C,C
+0x0037d8f0,20,netGetGateway,scert/net/net.c,2.96,-O2 -G0,C,C
+0x0037d908,20,netResolve,scert/net/net.c,2.96,-O2 -G0,C,C
+0x0037d920,108,netGetPeer,scert/net/net.c,2.96,-O2 -G0,C,C
+0x0037d990,176,netGetStats,scert/net/net.c,2.96,-O2 -G0,C,C
+0x0037da40,20,netReset,scert/net/net.c,2.96,-O2 -G0,C,C
+0x0037da58,92,netGetDevice,scert/net/net.c,2.96,-O2 -G0,C,C
+0x0037dab8,108,netAllocSocket,scert/net/net.c,2.96,-O2 -G0,C,C
+0x0037db28,44,netFreeSocket,scert/net/net.c,2.96,-O2 -G0,C,C
+0x0037db58,24,netFromHandle,scert/net/net.c,2.96,-O2 -G0,C,C
+0x0037db70,76,netGetSocket,scert/net/net.c,2.96,-O2 -G0,C,C
+0x0037dbc0,48,netIsOpen,scert/net/net.c,2.96,-O2 -G0,C,C
+0x0037dbf0,24,netDefaultType,scert/net/net.c,2.96,-O2 -G0,C,C
+0x0037dc08,132,statsStart,scert/net/stats.c,2.96,-O2 -G0,C,C
+0x0037dc90,116,statsAdd,scert/net/stats.c,2.96,-O2 -G0,C,C
+0x0037dd08,168,statsUpdate,scert/net/stats.c,2.96,-O2 -G0,C,C
+0x0037ddb0,172,rateUpdate,scert/net/stats.c,2.96,-O2 -G0,C,C
+0x0037de60,312,statsPrint,scert/net/stats.c,2.96,-O2 -G0,C,C
+0x0037df98,20,devInit,scert/net/dev.c,2.96,-O2 -G0,C,C
+0x0037dfb0,20,devShutdown,scert/net/dev.c,2.96,-O2 -G0,C,C
+0x0037dfc8,24,devOpen,scert/net/dev.c,2.96,-O2 -G0,C,C
+0x0037dfe0,20,devClose,scert/net/dev.c,2.96,-O2 -G0,C,C
+0x0037dff8,24,devSend,scert/net/dev.c,2.96,-O2 -G0,C,C
+0x0037e010,28,devSendTo,scert/net/dev.c,2.96,-O2 -G0,C,C
+0x0037e030,24,devSendShort,scert/net/dev.c,2.96,-O2 -G0,C,C
+0x0037e048,24,devRecv,scert/net/dev.c,2.96,-O2 -G0,C,C
+0x0037e060,24,devRecvFrom,scert/net/dev.c,2.96,-O2 -G0,C,C
+0x0037e078,20,devRecvShort,scert/net/dev.c,2.96,-O2 -G0,C,C
+0x0037e090,20,devPending,scert/net/dev.c,2.96,-O2 -G0,C,C
+0x0037e0a8,20,devGetLocalAddress,scert/net/dev.c,2.96,-O2 -G0,C,C
+0x0037e0c0,20,devGetGateway,scert/net/dev.c,2.96,-O2 -G0,C,C
+0x0037e0d8,20,devResolve,scert/net/dev.c,2.96,-O2 -G0,C,C
+0x0037e0f0,20,devGetPeer,scert/net/dev.c,2.96,-O2 -G0,C,C
+0x0037e108,20,devReset,scert/net/dev.c,2.96,-O2 -G0,C,C
+0x0037e120,196,inetInit,scert/net/dev.c,2.96,-O2 -G0,C,C
+0x0037e1e8,128,inetShutdown,scert/net/dev.c,2.96,-O2 -G0,C,C
+0x0037e268,692,inetOpen,scert/net/dev.c,2.96,-O2 -G0,C,C
+0x0037e520,80,inetClose,scert/net/dev.c,2.96,-O2 -G0,C,C
+0x0037e570,148,inetSend,scert/net/dev.c,2.96,-O2 -G0,C,C
+0x0037e608,240,inetSendTo,scert/net/dev.c,2.96,-O2 -G0,C,C
+0x0037e6f8,192,inetSendShort,scert/net/dev.c,2.96,-O2 -G0,C,C
+0x0037e7b8,172,inetRecv,scert/net/dev.c,2.96,-O2 -G0,C,C
+0x0037e868,264,inetRecvFrom,scert/net/dev.c,2.96,-O2 -G0,C,C
+0x0037e970,208,inetRecvShort,scert/net/dev.c,2.96,-O2 -G0,C,C
+0x0037ea40,148,inetPending,scert/net/dev.c,2.96,-O2 -G0,C,C
+0x0037ead8,68,inetGetLocalAddress,scert/net/dev.c,2.96,-O2 -G0,C,C
+0x0037eb20,68,inetGetGateway,scert/net/dev.c,2.96,-O2 -G0,C,C
+0x0037eb68,172,inetResolve,scert/net/dev.c,2.96,-O2 -G0,C,C
+0x0037ec18,176,inetGetPeer,scert/net/dev.c,2.96,-O2 -G0,C,C
+0x0037ecc8,56,inetReset,scert/net/dev.c,2.96,-O2 -G0,C,C
+0x0037ed00,348,inetWaitInterface,scert/net/dev.c,2.96,-O2 -G0,C,C
+0x0037ee60,124,inetReadLocalAddress,scert/net/dev.c,2.96,-O2 -G0,C,C
+0x0037eee0,152,inetReadGateway,scert/net/dev.c,2.96,-O2 -G0,C,C
+0x0037ef78,20,timeGetMs,scert/net/time.c,2.96,-O2 -G0,C,C
+0x0037ef90,72,timeNowMs,scert/net/time.c,2.96,-O2 -G0,C,C
+0x0037efd8,72,timeNowSec,scert/net/time.c,2.96,-O2 -G0,C,C
+0x0037f020,20,timeStart,scert/net/time.c,2.96,-O2 -G0,C,C
+0x0037f038,20,timeNow,scert/net/time.c,2.96,-O2 -G0,C,C
+0x0037f050,20,timeElapsed,scert/net/time.c,2.96,-O2 -G0,C,C
+0x0037f068,76,timeElapsedSec,scert/net/time.c,2.96,-O2 -G0,C,C
+0x0037f0b8,76,timeElapsedMs,scert/net/time.c,2.96,-O2 -G0,C,C
+0x0037f108,76,timeElapsedUs,scert/net/time.c,2.96,-O2 -G0,C,C
+0x0037f158,92,timeDelay,scert/net/time.c,2.96,-O2 -G0,C,C
+0x0037f1b8,80,timeSetBase,scert/net/time.c,2.96,-O2 -G0,C,C
+0x0037f208,212,timeDiff,scert/net/time.c,2.96,-O2 -G0,C,C
+0x0037f2e0,76,timeToSec,scert/net/time.c,2.96,-O2 -G0,C,C
+0x0037f330,108,timeToMs,scert/net/time.c,2.96,-O2 -G0,C,C
+0x0037f3a0,68,timeToUs,scert/net/time.c,2.96,-O2 -G0,C,C
+0x0037f3e8,88,timeSinceBase,scert/net/time.c,2.96,-O2 -G0,C,C
+0x0037f440,92,timeSince,scert/net/time.c,2.96,-O2 -G0,C,C
+0x0037f4a0,20,timeSleep,scert/net/time.c,2.96,-O2 -G0,C,C
+0x0037f4b8,20,timeGetText,scert/net/time.c,2.96,-O2 -G0,C,C
+0x0037f4d0,76,timeText,scert/net/time.c,2.96,-O2 -G0,C,C
+0x0037f520,88,timeRead,scert/net/time.c,2.96,-O2 -G0,C,C
+0x0037f578,268,timeSleepTicks,scert/net/time.c,2.96,-O2 -G0,C,C
+0x0037f688,592,timeFormat,scert/net/time.c,2.96,-O2 -G0,C,C
+0x0037f8d8,20,timeSecondsSince,scert/net/time.c,2.96,-O2 -G0,C,C
+0x0037f8f0,20,timeMillisecondsSince,scert/net/time.c,2.96,-O2 -G0,C,C
+0x0037f908,16,tickCount,scert/net/time.c,2.96,-O2 -G0,C,C with named operations
+0x0037f918,92,tickInit,scert/net/time.c,2.96,-O2 -G0,C,C
+0x0037f978,272,tickUpdate,scert/net/time.c,2.96,-O2 -G0,C,C
+0x0037fa88,24,timeWakeup,scert/net/time.c,2.96,-O2 -G0,C,C
+0x0037faa0,188,lintSet,scert/crypto/largeint.c,2.96,-O1 -G0,C,C
+0x0037fb5c,16,lintIsEven,scert/crypto/largeint.c,2.96,-O1 -G0,C,C
+0x0037fb6c,56,lintIsZero,scert/crypto/largeint.c,2.96,-O1 -G0,C,C
+0x0037fba4,72,lintIsOne,scert/crypto/largeint.c,2.96,-O1 -G0,C,C
+0x0037fbec,64,lintIsEqual,scert/crypto/largeint.c,2.96,-O1 -G0,C,C
+0x0037fc2c,36,lintGetBit,scert/crypto/largeint.c,2.96,-O1 -G0,C,C
+0x0037fc50,36,lintSetBit,scert/crypto/largeint.c,2.96,-O1 -G0,C,C
+0x0037fc74,40,lintClearBit,scert/crypto/largeint.c,2.96,-O1 -G0,C,C
+0x0037fc9c,88,lintAddWord,scert/crypto/largeint.c,2.96,-O1 -G0,C,C
+0x0037fcf4,140,lintSubWord,scert/crypto/largeint.c,2.96,-O1 -G0,C,C
+0x0037fd80,380,lintAdd,scert/crypto/largeint.c,2.96,-O1 -G0,C,C
+0x0037fefc,380,lintSub,scert/crypto/largeint.c,2.96,-O1 -G0,C,C
+0x00380078,380,lintMod,scert/crypto/largeint.c,2.96,-O1 -G0,C,C
+0x003801f4,764,lintDiv,scert/crypto/largeint.c,2.96,-O1 -G0,C,C
+0x003804f0,592,lintDivMod,scert/crypto/largeint.c,2.96,-O1 -G0,C,C
+0x00380740,788,lintGcd,scert/crypto/largeint.c,2.96,-O1 -G0,C,C
+0x00380a54,648,lintPowModSlow,scert/crypto/largeint.c,2.96,-O1 -G0,C,C
+0x00380cdc,504,lintTestMillerRabin,scert/crypto/largeint.c,2.96,-O1 -G0,C,C
+0x00380ed4,336,lintTestNonResidue,scert/crypto/largeint.c,2.96,-O1 -G0,C,C
+0x00381024,224,lintRandom,scert/crypto/largeint.c,2.96,-O1 -G0,C,C
+0x00381104,660,lintRandomPrime,scert/crypto/largeint.c,2.96,-O1 -G0,C,C
+0x00381398,80,lintTruncate,scert/crypto/largeint.c,2.96,-O1 -G0,C,C
+0x003813e8,1844,lintPowMod,scert/crypto/largeint.c,2.96,-O1 -G0,C,C
+0x00381b20,144,lintGetBits,scert/crypto/largeint_asm.c,2.96,-O1 -G0 -fno-delayed-branch -fcall-used-16 -fcall-used-17 -fcall-used-18 -fcall-used-20 -fcall-used-21 -fcall-used-22 -fcall-used-23,C,instruction by instruction
+0x00381bb0,116,lintGreater,scert/crypto/largeint_asm.c,2.96,-O1 -G0 -fno-delayed-branch -fcall-used-16 -fcall-used-17 -fcall-used-18 -fcall-used-20 -fcall-used-21 -fcall-used-22 -fcall-used-23,C,C with named operations
+0x00381c24,116,lintLess,scert/crypto/largeint_asm.c,2.96,-O1 -G0 -fno-delayed-branch -fcall-used-16 -fcall-used-17 -fcall-used-18 -fcall-used-20 -fcall-used-21 -fcall-used-22 -fcall-used-23,C,C with named operations
+0x00381c98,128,lintLessEqual,scert/crypto/largeint_asm.c,2.96,-O1 -G0 -fno-delayed-branch -fcall-used-16 -fcall-used-17 -fcall-used-18 -fcall-used-20 -fcall-used-21 -fcall-used-22 -fcall-used-23,C,C with named operations
+0x00381d18,128,lintGreaterEqual,scert/crypto/largeint_asm.c,2.96,-O1 -G0 -fno-delayed-branch -fcall-used-16 -fcall-used-17 -fcall-used-18 -fcall-used-20 -fcall-used-21 -fcall-used-22 -fcall-used-23,C,C with named operations
+0x00381d98,312,lintShiftRight,scert/crypto/largeint_asm.c,2.96,-O1 -G0 -fno-delayed-branch -fcall-used-16 -fcall-used-17 -fcall-used-18 -fcall-used-20 -fcall-used-21 -fcall-used-22 -fcall-used-23,C,instruction by instruction
+0x00381ed0,332,lintShiftLeft,scert/crypto/largeint_asm.c,2.96,-O1 -G0 -fno-delayed-branch -fcall-used-16 -fcall-used-17 -fcall-used-18 -fcall-used-20 -fcall-used-21 -fcall-used-22 -fcall-used-23,C,instruction by instruction
+0x0038201c,132,lintAddTo,scert/crypto/largeint_asm.c,2.96,-O1 -G0 -fno-delayed-branch -fcall-used-16 -fcall-used-17 -fcall-used-18 -fcall-used-20 -fcall-used-21 -fcall-used-22 -fcall-used-23,C,instruction by instruction
+0x003820a0,156,lintAddToBits,scert/crypto/largeint_asm.c,2.96,-O1 -G0 -fno-delayed-branch -fcall-used-16 -fcall-used-17 -fcall-used-18 -fcall-used-20 -fcall-used-21 -fcall-used-22 -fcall-used-23,C,instruction by instruction
+0x0038213c,132,lintSubFrom,scert/crypto/largeint_asm.c,2.96,-O1 -G0 -fno-delayed-branch -fcall-used-16 -fcall-used-17 -fcall-used-18 -fcall-used-20 -fcall-used-21 -fcall-used-22 -fcall-used-23,C,instruction by instruction
+0x003821c0,156,lintSubFromBits,scert/crypto/largeint_asm.c,2.96,-O1 -G0 -fno-delayed-branch -fcall-used-16 -fcall-used-17 -fcall-used-18 -fcall-used-20 -fcall-used-21 -fcall-used-22 -fcall-used-23,C,instruction by instruction
+0x0038225c,1068,lintModBy,scert/crypto/largeint_asm.c,2.96,-O1 -G0 -fno-delayed-branch -fcall-used-16 -fcall-used-17 -fcall-used-18 -fcall-used-20 -fcall-used-21 -fcall-used-22 -fcall-used-23,C,instruction by instruction
+0x00382688,456,lintMul,scert/crypto/largeint_asm.c,2.96,-O1 -G0 -fno-delayed-branch -fcall-used-16 -fcall-used-17 -fcall-used-18 -fcall-used-20 -fcall-used-21 -fcall-used-22 -fcall-used-23,C,instruction by instruction
+0x00382850,476,lintMulMod,scert/crypto/largeint_asm.c,2.96,-O1 -G0 -fno-delayed-branch -fcall-used-16 -fcall-used-17 -fcall-used-18 -fcall-used-20 -fcall-used-21 -fcall-used-22 -fcall-used-23,C,instruction by instruction
+0x00382a30,448,primeFromTable,scert/crypto/prime.c,2.96,-O1 -G0,C,C
+0x00382bf0,144,cipherSetKey,scert/crypto/rc4.c,2.96,-O1 -G0,C,C
+0x00382c80,232,cipherSetKeyAndSeed,scert/crypto/rc4.c,2.96,-O1 -G0,C,C
+0x00382d68,168,cipherEncrypt,scert/crypto/rc4.c,2.96,-O1 -G0,C,C
+0x00382e10,168,cipherDecrypt,scert/crypto/rc4.c,2.96,-O1 -G0,C,C
+0x00382eb8,1100,rsaMakeKeys,scert/crypto/rsa.c,2.96,-O1 -G0,C,C
+0x00383304,1088,rsaMakeKeysFromTable,scert/crypto/rsa.c,2.96,-O1 -G0,C,C
+0x00383744,44,rsaEncrypt,scert/crypto/rsa.c,2.96,-O1 -G0,C,C
+0x00383770,664,rsaApply,scert/crypto/rsa.c,2.96,-O1 -G0,C,C
+0x00383a08,52,rsaEncryptBlocks,scert/crypto/rsa.c,2.96,-O1 -G0,C,C
+0x00383a3c,148,rsaApplyBlocks,scert/crypto/rsa.c,2.96,-O1 -G0,C,C
+0x00383ad0,156,ringInit,scert/net/ring.c,2.96,-O2 -G0,C,C
+0x00383b70,80,ringFree,scert/net/ring.c,2.96,-O2 -G0,C,C
+0x00383bc0,32,ringReset,scert/net/ring.c,2.96,-O2 -G0,C,C
+0x00383be0,164,ringSkip,scert/net/ring.c,2.96,-O2 -G0,C,C
+0x00383c88,164,ringAdvance,scert/net/ring.c,2.96,-O2 -G0,C,C
+0x00383d30,272,ringPut,scert/net/ring.c,2.96,-O2 -G0,C,C
+0x00383e40,224,ringPeek,scert/net/ring.c,2.96,-O2 -G0,C,C
+0x00383f20,76,ringAlign,scert/net/ring.c,2.96,-O2 -G0,C,C
+0x00383f70,208,ringAlignWith,scert/net/ring.c,2.96,-O2 -G0,C,C
+0x00384040,36,ringGetUsed,scert/net/ring.c,2.96,-O2 -G0,C,C
+0x00384068,84,ringGetUsedRun,scert/net/ring.c,2.96,-O2 -G0,C,C
+0x003840c0,48,ringGetFree,scert/net/ring.c,2.96,-O2 -G0,C,C
+0x003840f0,80,ringGetFreeRun,scert/net/ring.c,2.96,-O2 -G0,C,C
+0x00384140,112,ringGetReadPointer,scert/net/ring.c,2.96,-O2 -G0,C,C
+0x003841b0,112,ringGetWritePointer,scert/net/ring.c,2.96,-O2 -G0,C,C
+0x00384220,76,ringIsWrapped,scert/net/ring.c,2.96,-O2 -G0,C,C
+0x00384270,64,keyIsZero,scert/crypto/crypt.c,2.96,-O1 -G0,C,C
+0x003842b0,64,sessionKeyIsZero,scert/crypto/crypt.c,2.96,-O1 -G0,C,C
+0x003842f0,72,cryptFind,scert/crypto/crypt.c,2.96,-O1 -G0,C,C
+0x00384338,100,peerNew,scert/crypto/crypt.c,2.96,-O1 -G0,C,C
+0x0038439c,128,peerFree,scert/crypto/crypt.c,2.96,-O1 -G0,C,C
+0x0038441c,56,peerAppend,scert/crypto/crypt.c,2.96,-O1 -G0,C,C
+0x00384454,52,peerFind,scert/crypto/crypt.c,2.96,-O1 -G0,C,C
+0x00384488,72,peerUnlink,scert/crypto/crypt.c,2.96,-O1 -G0,C,C
+0x003844d0,60,cryptSeed,scert/crypto/crypt.c,2.96,-O1 -G0,C,C
+0x0038450c,108,cryptHash,scert/crypto/crypt.c,2.96,-O1 -G0,C,C
+0x00384578,12,cryptGetVersion,scert/crypto/crypt.c,2.96,-O1 -G0,C,C
+0x00384584,444,cryptSetDefaultKeys,scert/crypto/crypt.c,2.96,-O1 -G0,C,C
+0x00384740,312,cryptAdd,scert/crypto/crypt.c,2.96,-O1 -G0,C,C
+0x00384878,44,cryptSetSelf,scert/crypto/crypt.c,2.96,-O1 -G0,C,C
+0x003848a4,340,cryptSetPeerKey,scert/crypto/crypt.c,2.96,-O1 -G0,C,C
+0x003849f8,252,cryptGetPeerKey,scert/crypto/crypt.c,2.96,-O1 -G0,C,C
+0x00384af4,448,cryptSetKeys,scert/crypto/crypt.c,2.96,-O1 -G0,C,C
+0x00384cb4,408,cryptGetDefaultKey,scert/crypto/crypt.c,2.96,-O1 -G0,C,C
+0x00384e4c,356,cryptSetSessionKey,scert/crypto/crypt.c,2.96,-O1 -G0,C,C
+0x00384fb0,228,cryptGetSessionKey,scert/crypto/crypt.c,2.96,-O1 -G0,C,C
+0x00385094,376,cryptSetPeerSessionKey,scert/crypto/crypt.c,2.96,-O1 -G0,C,C
+0x0038520c,632,cryptCopyPeer,scert/crypto/crypt.c,2.96,-O1 -G0,C,C
+0x00385484,224,cryptSignSession,scert/crypto/crypt.c,2.96,-O1 -G0,C,C
+0x00385564,244,cryptVerifySession,scert/crypto/crypt.c,2.96,-O1 -G0,C,C
+0x00385658,92,cryptRemovePeer,scert/crypto/crypt.c,2.96,-O1 -G0,C,C
+0x003856b4,304,cryptRemove,scert/crypto/crypt.c,2.96,-O1 -G0,C,C
+0x003857e4,188,cryptRemoveAll,scert/crypto/crypt.c,2.96,-O1 -G0,C,C
+0x003858a0,60,cryptMakeKeys,scert/crypto/crypt.c,2.96,-O1 -G0,C,C
+0x003858dc,60,cryptMakeKeysFromTable,scert/crypto/crypt.c,2.96,-O1 -G0,C,C
+0x00385918,84,cryptMakeSessionKey,scert/crypto/crypt.c,2.96,-O1 -G0,C,C
+0x0038596c,516,cryptEncrypt,scert/crypto/crypt.c,2.96,-O1 -G0,C,C
+0x00385b70,432,cryptEncryptFor,scert/crypto/crypt.c,2.96,-O1 -G0,C,C
+0x00385d20,576,cryptDecrypt,scert/crypto/crypt.c,2.96,-O1 -G0,C,C
+0x00385f60,556,cryptDecryptFor,scert/crypto/crypt.c,2.96,-O1 -G0,C,C
+0x00386190,84,dmeGetCryptMode,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x003861e8,12,dmeGetVersionText,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x003861f8,344,dmeGetVersion,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00386350,152,addressParse,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x003863e8,204,dmeInit,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x003864b8,176,dmeShutdown,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00386568,120,RtStopTries,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x003865e0,140,RtStartDirect,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00386670,140,RtSetTryCallback,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00386700,160,RtConnect,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x003867a0,140,RtDisconnect,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00386830,120,RtDisconnectAll,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x003868a8,160,RtUpdateConnection,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00386948,140,RtUpdateDirect,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x003869d8,120,RtUpdateTries,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00386a50,140,RtFlush,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00386ae0,204,RtSendMessage,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00386bb0,236,RtUnsupported,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00386ca0,204,RtSendTo,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00386d70,172,RtTryAddress,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00386e20,204,RtGetUsage,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00386ef0,192,RtGetDirectUsage,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00386fb0,140,RtGetLocalIp,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00387040,140,RtGetGatewayIp,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x003870d0,160,RtResolve,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00387170,160,RtGetServerIp,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00387210,160,RtSetReady,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x003872b0,160,RtGetStats,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00387350,160,RtSetFlushInterval,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x003873f0,160,RtSetMode,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00387490,140,RtSetDirectInterval,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00387520,140,RtInitConnectParams,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x003875b0,140,RtInitDirectParams,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00387640,140,RtInitTryParams,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x003876d0,120,RtResetStats,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00387748,160,RtForgetAddress,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x003877e8,172,RtRequestNat,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00387898,160,RtResolveNat,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00387938,120,RtCancelNat,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x003879b0,160,RtGetSocketAddress,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00387a50,140,RtResetDirect,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00387ae0,416,dmeFinish,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00387c80,68,dmeCloseBroadcast,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00387cc8,452,dmeOpenSession,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00387e90,156,dmeOpenBroadcast,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00387f30,1220,dmeConnect,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x003883f8,352,NetDisconnect,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00388558,156,NetDisconnectAll,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x003885f8,32,NetUpdateConnection,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00388618,248,NetUpdate,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00388710,256,NetSend,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00388810,8,NetUnsupported,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00388818,248,NetSessionSend,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00388910,172,NetBroadcastSend,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x003889c0,476,NetGetUsage,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00388ba0,228,NetSessionUsage,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00388c88,68,NetGetHost,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00388cd0,68,NetGetAddress,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00388d18,80,NetResolve,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00388d68,116,NetGetExternalAddress,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00388de0,164,NetSetReceive,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00388e88,208,NetGetStats,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00388f58,136,NetSetFlushInterval,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00388fe0,140,NetSendMode,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00389070,60,NetSessionSetEvent,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x003890b0,116,NetConnectDefaults,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00389128,100,NetSessionDefaults,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00389190,24,NetBroadcastDefaults,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x003891a8,56,NetResetStats,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x003891e0,152,NetSessionConnect,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00389278,120,NetSessionLookup,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x003892f0,72,OnLookup,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00389338,100,NetSessionResolve,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x003893a0,80,NetSessionCancel,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x003893f0,92,NetGetSocketAddress,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00389450,48,NetSessionReset,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00389480,44,NetSessionState,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x003894b0,124,NetSessionClose,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00389530,204,NetPumpConnection,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00389600,336,ConnUpdate,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00389750,668,ConnReceive,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x003899f0,212,ConnDispatch,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00389ac8,236,SessionUpdate,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00389bb8,212,BroadcastUpdate,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00389c90,836,ConnAlloc,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x00389fd8,372,ConnFree,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038a150,160,ConnIsValid,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038a1f0,76,NetIsValid,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038a240,80,NetFind,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038a290,80,NetGet,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038a2e0,40,StreamIsValid,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038a308,128,StreamSendKey,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038a388,304,StreamSendConnect,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038a4b8,476,BuildConnect,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038a698,32,ConnectSize,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038a6b8,28,ClockSize,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038a6d8,132,StreamBye,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038a760,196,StreamSendPeer,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038a828,480,StreamSendClock,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038aa08,456,StreamSend,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038abd0,232,StreamReserve,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038acb8,460,StreamParse,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038ae88,816,ConnHandle,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038b1b8,824,OnConnectReply,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038b4f0,552,OnSecondReply,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038b718,268,OnReady,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038b828,484,OnPeer,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038ba10,256,OnData,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038bb10,224,OnMode,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038bbf0,104,ConnSendKey,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038bc58,232,NetOnKey,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038bd40,284,OnSecondStream,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038be60,144,WriteHeader,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038bef0,144,ReadHeader,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038bf80,236,StreamFlush,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038c070,396,StreamTransmit,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038c200,536,StreamReceive,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038c418,172,CheckMessageType,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038c4c8,36,ConnSetState,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038c4f0,104,StateIsOpen,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038c558,12,InetError,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038c568,180,ReasonOf,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038c620,140,ModeOf,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038c6b0,140,ScratchReserve,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038c740,32,NetGetSession,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038c760,616,StreamSendBatch,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038c9c8,240,PacketFit,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038cab8,264,StreamWrite,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038cbc0,68,CryptKeyOf,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038cc08,84,CryptTypeOf,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038cc60,96,CheckVersion,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038ccc0,92,VersionOf,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038cd20,44,VersionWaits,scert/rt/rt_net.c,2.96,-O2 -G0,C,C
+0x0038cd50,32,PackChar,scert/rt/pack.c,2.96,-O2 -G0,C,C
+0x0038cd70,36,UnpackChar,scert/rt/pack.c,2.96,-O2 -G0,C,C
+0x0038cd98,28,PackByte,scert/rt/pack.c,2.96,-O2 -G0,C,C
+0x0038cdb8,36,UnpackByte,scert/rt/pack.c,2.96,-O2 -G0,C,C
+0x0038cde0,40,PackSignedShort,scert/rt/pack.c,2.96,-O2 -G0,C,C
+0x0038ce08,56,UnpackSignedShort,scert/rt/pack.c,2.96,-O2 -G0,C,C
+0x0038ce40,36,PackShort,scert/rt/pack.c,2.96,-O2 -G0,C,C
+0x0038ce68,56,UnpackShort,scert/rt/pack.c,2.96,-O2 -G0,C,C
+0x0038cea0,56,PackSignedInt,scert/rt/pack.c,2.96,-O2 -G0,C,C
+0x0038ced8,96,UnpackSignedInt,scert/rt/pack.c,2.96,-O2 -G0,C,C
+0x0038cf38,56,PackInt,scert/rt/pack.c,2.96,-O2 -G0,C,C
+0x0038cf70,96,UnpackInt,scert/rt/pack.c,2.96,-O2 -G0,C,C
+0x0038cfd0,72,RandomSeed,scert/rt/mt19937.c,2.96,-O1 -G0,C,C
+0x0038d018,100,RandomSeedWords,scert/rt/mt19937.c,2.96,-O1 -G0,C,C
+0x0038d07c,380,RandomReload,scert/rt/mt19937.c,2.96,-O1 -G0,C,C
+0x0038d1f8,136,RandomNext,scert/rt/mt19937.c,2.96,-O1 -G0,C,C
+0x0038d280,152,RandomText,scert/rt/rand_lock.c,2.96,-O1 -G0,C,C
+0x0038d318,32,RandomStart,scert/rt/rand_lock.c,2.96,-O1 -G0,C,C
+0x0038d338,152,RandomSeedLong,scert/rt/rand_lock.c,2.96,-O1 -G0,C,C
+0x0038d3d0,76,LockCreate,scert/rt/rand_lock.c,2.96,-O1 -G0,C,C
+0x0038d41c,80,LockDestroy,scert/rt/rand_lock.c,2.96,-O1 -G0,C,C
+0x0038d46c,168,LockEnter,scert/rt/rand_lock.c,2.96,-O1 -G0,C,C
+0x0038d514,204,LockTryEnter,scert/rt/rand_lock.c,2.96,-O1 -G0,C,C
+0x0038d5e0,168,LockLeave,scert/rt/rand_lock.c,2.96,-O1 -G0,C,C
+0x0038d688,28,CriticalEnter,scert/rt/rand_lock.c,2.96,-O1 -G0,C,C
+0x0038d6a4,28,CriticalLeave,scert/rt/rand_lock.c,2.96,-O1 -G0,C,C
+0x0038d6c0,88,LockSemaCreate,scert/rt/rand_lock.c,2.96,-O1 -G0,C,C
+0x0038d718,44,LockSemaDelete,scert/rt/rand_lock.c,2.96,-O1 -G0,C,C
+0x0038d744,44,LockSemaWait,scert/rt/rand_lock.c,2.96,-O1 -G0,C,C
+0x0038d770,100,LockSemaPoll,scert/rt/rand_lock.c,2.96,-O1 -G0,C,C
+0x0038d7d4,44,LockSemaSignal,scert/rt/rand_lock.c,2.96,-O1 -G0,C,C
+0x0038d800,56,ThreadSelf,scert/rt/rand_lock.c,2.96,-O1 -G0,C,C
+0x0038d838,40,IntrDisable,scert/rt/rand_lock.c,2.96,-O1 -G0,C,C
+0x0038d860,40,IntrEnable,scert/rt/rand_lock.c,2.96,-O1 -G0,C,C
+0x0038d888,64,ProbeInit,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038d8c8,224,ProbeAnswer,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038d9a8,364,ProbeUpdate,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038db18,328,SocketDrain,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038dc60,348,CommDiscard,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038ddc0,388,CommRead,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038df48,36,QueueRoom,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038df70,700,QueueAdd,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038e230,140,QueueRemove,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038e2c0,320,QueueFlush,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038e400,156,QueueSend,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038e4a0,120,PacketAdd,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038e518,76,PacketSend,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038e568,36,SeqNext,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038e590,44,SeqIsAfter,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038e5c0,196,IpParse,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038e688,68,IpFormat,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038e6d0,348,CommVersion,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038e830,44,CommInit,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038e860,32,CommShutdown,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038e880,612,CommOpen,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038eae8,36,CommSetInterval,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038eb10,420,CommClose,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038ecb8,136,ReceiveStoreRemove,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038ed40,20,SendStoreRoom,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038ed58,156,SendStoreRemove,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038edf8,132,SendStoreAdd,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038ee80,128,ReceiveStoreAdd,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038ef00,120,WindowFind,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038ef78,56,WindowAt,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038efb0,244,WindowNew,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038f0a8,128,WindowGet,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038f128,124,SequenceFind,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038f1a8,136,SequenceForget,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038f230,96,SequencesClear,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038f290,52,SequenceAt,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038f2c8,252,SequenceNew,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038f3c8,128,SequenceGet,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038f448,240,WindowFreeReceived,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038f538,224,WindowFreeSent,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038f618,224,WindowRemove,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038f6f8,92,WindowLowest,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038f758,104,WindowOldest,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038f7c0,284,WindowAdd,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038f8e0,244,WindowsOldest,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038f9d8,160,WindowDeleteReceived,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038fa78,136,WindowDeleteSent,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038fb00,420,WindowsReport,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038fca8,208,PeerFind,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038fd78,124,PeerForget,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038fdf8,220,PeerAdd,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038fed8,120,PeerSeen,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x0038ff50,232,PeersCheck,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x00390038,164,CommUpdate,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x003900e0,280,CommForget,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x003901f8,428,SendReliable,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x003903a8,308,SendSequenced,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x003904e0,224,SendPlain,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x003905c0,396,CommSend,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x00390750,288,PeerDeliver,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x00390870,260,PeersDeliver,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x00390978,280,ReadPlain,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x00390a90,440,ReadNumbered,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x00390c48,644,ReadReliable,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x00390ed0,276,KeepEarly,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x00390fe8,208,ReadSequenced,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x003910b8,420,ReadReceived,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x00391260,784,ReadHeld,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x00391570,452,ReadRequest,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x00391738,704,CommReceive,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x003919f8,240,CommLookup,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x00391ae8,104,CommLookupResult,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x00391b50,36,CommLookupStop,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x00391b78,312,CommStats,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x00391cb0,160,StatsReset,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x00391d50,208,StatsAdd,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x00391e20,272,StatsUpdate,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x00391f30,172,MeterUpdate,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x00391fe0,124,CommSendUsage,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x00392060,124,CommReceiveUsage,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x003920e0,44,CommAddress,scert/rt/rt_udp.c,2.96,-O2 -G0,C,C
+0x00392110,84,ShaInit,scert/crypto/sha.c,2.96,-O0 -G0,C,C
+0x00392164,516,ShaUpdate,scert/crypto/sha.c,2.96,-O0 -G0,C,C
+0x00392368,448,ShaFinal,scert/crypto/sha.c,2.96,-O0 -G0,C,C
+0x00392528,84,ShaTestEndian,scert/crypto/sha.c,2.96,-O0 -G0,C,C
+0x00392580,10428,ShaTransform,scert/crypto/sha.c,2.96,-O0 -G0,C,C
+0x00394e3c,204,ShaSwapWords,scert/crypto/sha.c,2.96,-O0 -G0,C,C
+0x00394f08,272,ShaToBytes,scert/crypto/sha.c,2.96,-O0 -G0,C,C
+0x00395018,68,InitRanges,scert/dme/dme_ranges.c,2.96,-O2 -G0,C,C
+0x00395060,100,FindRange,scert/dme/dme_ranges.c,2.96,-O2 -G0,C,C
+0x003950c8,220,GetClientObjects,scert/dme/dme_ranges.c,2.96,-O2 -G0,C,C
+0x003951a8,172,CreateRange,scert/dme/dme_ranges.c,2.96,-O2 -G0,C,C
+0x00395258,104,DeleteRange,scert/dme/dme_ranges.c,2.96,-O2 -G0,C,C
+0x003952c0,100,DeleteRanges,scert/dme/dme_ranges.c,2.96,-O2 -G0,C,C
+0x00395328,76,DeleteAllRanges,scert/dme/dme_ranges.c,2.96,-O2 -G0,C,C
+0x00395378,48,FreeRangeTable,scert/dme/dme_ranges.c,2.96,-O2 -G0,C,C
+0x003953a8,220,MarkRange,scert/dme/dme_ranges.c,2.96,-O2 -G0,C,C
+0x00395488,312,SendRange,scert/dme/dme_ranges.c,2.96,-O2 -G0,C,C
+0x003955c0,152,StartRange,scert/dme/dme_ranges.c,2.96,-O2 -G0,C,C
+0x00395658,240,ReceiveRange,scert/dme/dme_ranges.c,2.96,-O2 -G0,C,C
+0x00395748,196,SetNextObject,scert/dme/dme_ranges.c,2.96,-O2 -G0,C,C
+0x00395810,760,FreeRange,scert/dme/dme_ranges.c,2.96,-O2 -G0,C,C
+0x00395b08,312,ChooseMaster,scert/dme/dme_ranges.c,2.96,-O2 -G0,C,C
+0x00395c40,388,SendState,scert/dme/dme_ranges.c,2.96,-O2 -G0,C,C
+0x00395dc8,244,CountObjects,scert/dme/dme_ranges.c,2.96,-O2 -G0,C,C
+0x00395ec0,356,NatResult,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00396028,32,GetConnectionHandle,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00396048,16,HandleToConnection,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00396058,24,SetBufferSizes,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00396070,1060,FindSender,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00396498,216,GetMedianTime,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00396570,284,GetShortTime,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00396690,244,GetUsage,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00396788,196,SetSendMode,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00396850,136,GetRates,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x003968d8,200,SendStatus,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x003969a0,116,GetMyIndex,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00396a18,132,GetCurrentMaster,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00396aa0,16,SetOnNewMaster,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00396ab0,88,GetContext,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00396b08,12,SetTime,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00396b18,64,RtMalloc,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00396b58,68,RtFree,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00396ba0,40,StartRandom,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00396bc8,192,StringToIp,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00396c88,72,IpToString,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00396cd0,96,GetOutsideIp,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00396d30,292,GetIpOfClient,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00396e58,784,ClientJoined,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00397168,156,ResetClient,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00397208,44,GetSenderIp,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00397238,52,GetMsgInfo,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00397270,68,GetObject,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x003972b8,68,FindPoolItem,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00397300,204,GetPoolItem,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x003973d0,64,GetRtTime,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00397410,36,GetTime,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00397438,100,GetMaster,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x003974a0,104,GetConnection430,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00397508,160,CountClients,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x003975a8,300,GetBuildTime,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x003976d8,72,GetVersion,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00397720,124,GetConnectionName,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x003977a0,92,AddToSet,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00397800,296,BuildSet,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00397928,160,SendPacket,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x003979c8,328,SendToAddress,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00397b10,144,SendToIp,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00397ba0,424,SendToAllPeers,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00397d48,428,SendDirect,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00397ef8,276,SendRelayed,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00398010,560,SendMessage,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00398240,376,SendToSet,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x003983b8,180,SendFiltered,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00398470,84,SendAppMessage,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x003984c8,84,SendDmeMessage,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00398520,120,CallCreate,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00398598,156,CallUpdate,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00398638,120,CallDelete,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x003986b0,324,RemoveObject,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x003987f8,124,DeleteOwnObject,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00398878,192,DeleteObject,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00398938,268,FindObjectByName,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00398a48,216,FindFreeObject,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00398b20,416,DispatchMessages,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00398cc0,348,ReceiveDirect,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00398e20,784,ClientLeft,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00399130,496,SendClientLeft,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00399320,188,ServerClientEvent,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x003993e0,176,DirectTimeout,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00399490,72,InitInitParams,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x003994d8,804,Init,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00399800,100,SetServer,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00399868,188,StartDirect,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00399928,192,AskGateway,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x003999e8,112,RemoveAllObjects,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00399a58,160,ReceiveFromServer,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00399af8,220,ConvertConnectEvent,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00399bd8,372,ConnectDone,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00399d50,632,ServerConnectDone,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x00399fc8,116,ServerDisconnected,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039a040,92,InitConnectParams,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039a0a0,236,Connect,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039a190,1088,ConnectToServer,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039a5d0,920,ConnectToPeers,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039a968,84,InitHostParams,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039a9c0,696,Host,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039ac78,76,SetNatServer,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039acc8,64,InitNatParams,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039ad08,304,RequestNat,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039ae38,64,InitPeerParams,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039ae78,236,AcceptPeer,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039af68,896,AddPeer,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039b2e8,308,SetReady,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039b420,1056,JoinObjects,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039b840,336,LeaveObjects,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039b990,72,FindFreePing,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039b9d8,400,PingAnswer,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039bb68,360,PingClient,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039bcd0,504,Ping,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039bec8,448,TryAddress,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039c088,512,CreateRemoteObject,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039c288,900,CreateObject,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039c610,708,OpenStream,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039c8d8,156,CloseStream,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039c978,296,TakeObject,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039caa0,224,ReleaseObject,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039cb80,352,FilterClients,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039cce0,532,PackFields,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039cef8,288,SendFields,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039d018,892,SendObject,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039d398,280,WriteStream,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039d4b0,1272,FieldExceeds,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039d9a8,252,FieldChanged,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039daa8,344,PackStream,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039dc00,280,SendStreamClosed,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039dd18,152,GetStreamSpace,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039ddb0,820,UpdateStreams,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039e0e8,564,UpdateObjects,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039e320,644,SendAddresses,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039e5a8,416,UpdateLinks,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039e748,44,Receive,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039e778,600,UpdateNetwork,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039e9d0,96,GetLinkStatus,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039ea30,524,Disconnect,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039ec40,400,Shutdown,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039edd0,188,CheckRtError,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039ee90,128,GetClientPath,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039ef10,136,SetClientPath,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039ef98,164,GetClientIp,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039f040,180,SetClientIp,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039f0f8,160,GetClientAddressKind,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039f198,164,SetClientAddressKind,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039f240,164,SetClientPort,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039f2e8,168,GetClientPort,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039f390,144,GetBlock,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039f420,96,FreeBlocks,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039f480,56,GetConnection,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039f4b8,144,CreateConnection,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039f548,84,FreeConnection,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039f5a0,136,GetClient,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039f628,188,CreateClient,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039f6e8,128,FreeClient,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039f768,68,GetConnectionIp,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039f7b0,100,SetConnectionIp,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039f818,156,GetClientStatus,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039f8b8,148,SetClientStatus,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039f950,80,SetMaster,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039f9a0,156,CheckPreviousClient,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039fa40,296,GetPreviousClient,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039fb68,216,CheckClientTimeout,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039fc40,304,CheckPingTimeouts,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039fd70,16,KeepAliveCallback,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039fd80,500,SendKeepAlives,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x0039ff78,140,IsMaster,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x003a0008,240,DirectAnswer,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x003a00f8,584,UpdateTries,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x003a0340,256,FindFreeTry,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x003a0440,280,StopTries,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x003a0558,372,CheckJoin,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x003a06d0,356,ActivateClients,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x003a0838,260,ClientLeftWhileJoining,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x003a0940,416,GetClientState,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x003a0ae0,480,ForgetClient,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x003a0cc0,336,CheckObjectsReady,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x003a0e10,164,FreePool,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x003a0eb8,120,CloseFailedConnections,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x003a0f30,8,IsClientIndex,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x003a0f38,8,ClientIndexByte,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x003a0f40,8,IsConnectionIndex,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x003a0f48,32,GetNatServer,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x003a0f68,244,ReserveObjects,scert/dme/dme_main.c,2.96,-O2 -G0 -nostdinc -Iinclude/gcc -Inewlib/include,C,C
+0x003a1060,236,FindFreePoolItems,scert/dme/messages.c,2.96,-O2 -G0,C,C
+0x003a1150,188,OnStatus,scert/dme/messages.c,2.96,-O2 -G0,C,C
+0x003a1210,320,OnKey,scert/dme/messages.c,2.96,-O2 -G0,C,C
+0x003a1350,280,OnDisconnect,scert/dme/messages.c,2.96,-O2 -G0,C,C
+0x003a1468,112,OnName,scert/dme/messages.c,2.96,-O2 -G0,C,C
+0x003a14d8,72,OnLeave,scert/dme/messages.c,2.96,-O2 -G0,C,C
+0x003a1520,336,OnRange,scert/dme/messages.c,2.96,-O2 -G0,C,C
+0x003a1670,100,OnTime,scert/dme/messages.c,2.96,-O2 -G0,C,C
+0x003a16d8,408,OnGateway,scert/dme/messages.c,2.96,-O2 -G0,C,C
+0x003a1870,100,OnGatewayAnswer,scert/dme/messages.c,2.96,-O2 -G0,C,C
+0x003a18d8,8,OnServerKey,scert/dme/messages.c,2.96,-O2 -G0,C,C
+0x003a18e0,52,OnAskJoin,scert/dme/messages.c,2.96,-O2 -G0,C,C
+0x003a1918,436,OnWelcome,scert/dme/messages.c,2.96,-O2 -G0,C,C
+0x003a1ad0,532,OnPing,scert/dme/messages.c,2.96,-O2 -G0,C,C
+0x003a1ce8,400,OnFragment,scert/dme/messages.c,2.96,-O2 -G0,C,C
+0x003a1e78,40,OnDeleteObject,scert/dme/messages.c,2.96,-O2 -G0,C,C
+0x003a1ea0,288,OnAskOwner,scert/dme/messages.c,2.96,-O2 -G0,C,C
+0x003a1fc0,100,OnObjectOwner,scert/dme/messages.c,2.96,-O2 -G0,C,C
+0x003a2028,96,OnFreeOwner,scert/dme/messages.c,2.96,-O2 -G0,C,C
+0x003a2088,1060,OnCreateObject,scert/dme/messages.c,2.96,-O2 -G0,C,C
+0x003a24b0,476,OnUpdateObject,scert/dme/messages.c,2.96,-O2 -G0,C,C
+0x003a2690,772,OnStream,scert/dme/messages.c,2.96,-O2 -G0,C,C
+0x003a2998,344,OnCloseStream,scert/dme/messages.c,2.96,-O2 -G0,C,C
+0x003a2af0,1512,OnClientAddress,scert/dme/messages.c,2.96,-O2 -G0,C,C
+0x003a30d8,1184,OnAddress,scert/dme/messages.c,2.96,-O2 -G0,C,C
+0x003a3578,376,OnRefused,scert/dme/messages.c,2.96,-O2 -G0,C,C
+0x003a36f0,392,OnClientLeft,scert/dme/messages.c,2.96,-O2 -G0,C,C
+0x003a3878,260,OnJoin,scert/dme/messages.c,2.96,-O2 -G0,C,C
+0x003a3980,396,OnState,scert/dme/messages.c,2.96,-O2 -G0,C,C
+0x003a3b10,236,OnJoinOrder,scert/dme/messages.c,2.96,-O2 -G0,C,C
+0x003a3c00,636,SetClientState,scert/dme/messages.c,2.96,-O2 -G0,C,C
+0x003a3e80,2904,RegisterMessages,scert/dme/messages.c,2.96,-O2 -G0,C,C
+0x003a49d8,492,ClientWelcome,medius/dme.c,2.96,-O2 -G0,C,C
+0x003a4bc8,196,NextJoinTime,medius/dme.c,2.96,-O2 -G0,C,C
+0x003a4c90,324,SetPathOfSender,medius/dme.c,2.96,-O2 -G0,C,C
+0x003a4dd8,296,ConnectBack,medius/dme.c,2.96,-O2 -G0,C,C
+0x003a4f00,296,ClientGetFullAddress,medius/dme.c,2.96,-O2 -G0,C,C
+0x003a5028,756,ReassemblyFind,medius/table.c,2.96,-O2 -G0,C,C
+0x003a5320,236,ReassemblyUpdate,medius/table.c,2.96,-O2 -G0,C,C
+0x003a5410,44,ReassemblyClear,medius/table.c,2.96,-O2 -G0,C,C
+0x003a5440,36,MsgTypeBegin,medius/msgtype.c,2.96,-O2 -G0,C,C
+0x003a5468,120,MsgTypeAddField,medius/msgtype.c,2.96,-O2 -G0,C,C
+0x003a54e0,36,ObjectTypeBegin,medius/msgtype.c,2.96,-O2 -G0,C,C
+0x003a5508,224,ObjectTypeAddField,medius/msgtype.c,2.96,-O2 -G0,C,C
+0x003a55e8,268,ObjectTypeAppend,medius/msgtype.c,2.96,-O2 -G0,C,C
+0x003a56f8,444,ObjectTypeEnd,medius/msgtype.c,2.96,-O2 -G0,C,C
+0x003a58b8,132,StreamKindAdd,medius/msgtype.c,2.96,-O2 -G0,C,C
+0x003a5940,88,ObjectFilterAdd,medius/msgtype.c,2.96,-O2 -G0,C,C
+0x003a5998,220,MsgTypeEnd,medius/msgtype.c,2.96,-O2 -G0,C,C
+0x003a5a78,28,AppMsgTypeEnd,medius/msgtype.c,2.96,-O2 -G0,C,C
+0x003a5a98,80,SetObjectCallbacks,medius/msgtype.c,2.96,-O2 -G0,C,C
+0x003a5ae8,20632,MediusRegisterMessages,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aab80,8,Unused1,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aab88,8,Unused2,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aab90,8,Unused3,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aab98,8,Unused4,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aaba0,8,Unused5,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aaba8,8,Unused6,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aabb0,44,OnSystemMessage,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aabe0,8,OnWorldReport,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aabe8,8,OnPlayerReport,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aabf0,8,OnEndGameReport,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aabf8,8,OnSessionBeginRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aac00,132,OnSessionBeginResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aac88,8,OnSessionEndRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aac90,68,OnSessionEndResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aacd8,8,OnAccountLoginRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aace0,124,OnAccountLoginResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aad60,8,OnAccountLogoutRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aad68,44,OnAccountLogoutResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aad98,8,OnAccountRegistrationRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aada0,44,OnAccountRegistrationResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aadd0,8,OnAccountGetProfileRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aadd8,44,OnAccountGetProfileResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aae08,8,OnAccountUpdateProfileRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aae10,44,OnAccountUpdateProfileResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aae40,8,OnAccountUpdatePasswordRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aae48,44,OnAccountUpdatePasswordResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aae78,8,OnAccountUpdateStatsRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aae80,44,OnAccountUpdateStatsResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aaeb0,8,OnAnonymousLoginRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aaeb8,44,OnAnonymousLoginResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aaee8,8,OnCreateChannelRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aaef0,44,OnCreateChannelResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aaf20,8,OnCreateGameRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aaf28,44,OnCreateGameResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aaf58,8,OnCreateWorldRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aaf60,44,OnCreateWorldResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aaf90,8,OnJoinGameRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aaf98,44,OnJoinGameResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aafc8,8,OnJoinChannelRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aafd0,44,OnJoinChannelResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab000,8,OnGetWorldsRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab008,8,OnSwitchSessionRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab010,8,OnGameListRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab018,44,OnGameListResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab048,8,OnChannelListRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab050,44,OnChannelListResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab080,8,OnChannelPlayerListRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab088,44,OnChannelPlayerListResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab0b8,8,OnGamePlayerListRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab0c0,44,OnGamePlayerListResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab0f0,8,OnPlayerInfoRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab0f8,44,OnPlayerInfoResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab128,8,OnGameInfoRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab130,44,OnGameInfoResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab160,8,OnChannelInfoRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab168,44,OnChannelInfoResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab198,8,OnFindWorldByNameRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab1a0,44,OnFindWorldByNameResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab1d0,8,OnFindPlayerRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab1d8,44,OnFindPlayerResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab208,8,SizeOfMessage116,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab210,8,SizeOfMessage28,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab218,8,OnChatMessage,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab220,44,OnChatForwardMessage,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab250,8,OnBuddyListRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab258,44,OnBuddyListResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab288,8,OnBuddyAddRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab290,44,OnBuddyAddResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab2c0,8,OnBuddyRemoveRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab2c8,44,OnBuddyRemoveResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab2f8,8,OnBuddyAddConfirmRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab300,44,OnBuddyAddConfirmResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab330,44,OnBuddyAddForwardRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab360,8,OnBuddyAddForwardResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab368,8,OnPolicyRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab370,44,OnPolicyResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab3a0,8,OnUserStateUpdate,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab3a8,8,OnAnnouncementRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab3b0,8,OnAllAnnouncementsRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab3b8,44,OnAnnouncementResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab3e8,8,OnSetGameListFilterRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab3f0,44,OnSetGameListFilterResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab420,8,OnClearGameListFilterRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab428,44,OnClearGameListFilterResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab458,8,OnGetGameListFilterRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab460,44,OnGetGameListFilterResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab490,8,OnCreateClanRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab498,44,OnCreateClanResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab4c8,8,OnDisbandClanRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab4d0,44,OnDisbandClanResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab500,8,OnGetClanByIDRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab508,44,OnGetClanByIDResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab538,8,OnGetClanByNameRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab540,44,OnGetClanByNameResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab570,8,OnTransferClanLeadershipRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab578,44,OnTransferClanLeadershipResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab5a8,8,OnInviteToClanRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab5b0,44,OnInviteToClanResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab5e0,8,OnRemoveFromClanRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab5e8,44,OnRemoveFromClanResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab618,8,OnAnswerClanInvitationRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab620,44,OnAnswerClanInvitationResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab650,8,OnCheckClanInvitationsRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab658,44,OnCheckClanInvitationsResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab688,8,OnClanInvitationsSentRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab690,44,OnClanInvitationsSentResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab6c0,8,OnRespondToClanInvitationRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab6c8,44,OnRespondToClanInvitationResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab6f8,8,OnRevokeClanInvitationRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab700,44,OnRevokeClanInvitationResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab730,8,OnSendClanMessageRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab738,44,OnSendClanMessageResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab768,8,OnGetClanMessagesRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab770,44,OnGetClanMessagesResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab7a0,8,OnModifyClanMessageRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab7a8,44,OnModifyClanMessageResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab7d8,8,OnAnswerClanChallengeRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab7e0,44,OnAnswerClanChallengeResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab810,8,OnRevokeClanChallengeRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab818,44,OnRevokeClanChallengeResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab848,8,OnRequestClanChallengeRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab850,44,OnRequestClanChallengeResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab880,8,OnConfirmClanChallengeRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab888,44,OnConfirmClanChallengeResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab8b8,8,OnMyClansRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab8c0,44,OnMyClansResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab8f0,8,OnClanChallengesRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab8f8,44,OnClanChallengesResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab928,8,OnDeleteClanMessageRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab930,44,OnDeleteClanMessageResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab960,8,OnMyClanMessagesRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab968,44,OnMyClanMessagesResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab998,8,OnUpdateClanLadderRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab9a0,44,OnUpdateClanLadderResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab9d0,8,OnUpdateClanStatsRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003ab9d8,44,OnUpdateClanStatsResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aba08,8,OnGetMyIPRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aba10,44,OnGetMyIPResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aba40,8,OnVersionServerRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aba48,44,OnVersionServerResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aba78,8,OnGetWorldSecurityLevelRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003aba80,44,OnGetWorldSecurityLevelResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003abab0,8,OnSetLobbyFilterRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003abab8,44,OnSetLobbyFilterResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003abae8,8,OnAccountDeleteRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003abaf0,44,OnAccountDeleteResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003abb20,8,OnAccountGetIDRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003abb28,44,OnAccountGetIDResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003abb58,8,OnLocationsRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003abb60,44,OnLocationsResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003abb90,8,OnPickLocationRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003abb98,44,OnPickLocationResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003abbc8,8,OnIgnoreListRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003abbd0,44,OnIgnoreListResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003abc00,8,OnLadderPositionRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003abc08,44,OnLadderPositionResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003abc38,8,OnLadderListRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003abc40,44,OnLadderListResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003abc70,8,OnIgnoreAddRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003abc78,44,OnIgnoreAddResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003abca8,8,OnKeyLookupRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003abcb0,44,OnKeyLookupResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003abce0,44,OnServerNotice,medius/messages.c,2.96,-O2 -G0,C,C
+0x003abd10,8,OnTotalUsersRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003abd18,44,OnTotalUsersResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003abd48,8,OnTotalGamesRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003abd50,44,OnTotalGamesResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003abd80,8,OnUniverseListRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003abd88,44,OnUniverseListResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003abdb8,8,OnTotalRankingsRequest,medius/messages.c,2.96,-O2 -G0,C,C
+0x003abdc0,44,OnTotalRankingsResponse,medius/messages.c,2.96,-O2 -G0,C,C
+0x003abdf0,36,MediusTerminateString,medius/msgid.c,2.96,-O2 -G0,C,C
+0x003abe18,48,MakeMessageID,medius/msgid.c,2.96,-O2 -G0,C,C
+0x003abe48,172,ParseMessageID,medius/msgid.c,2.96,-O2 -G0,C,C
+0x003abef8,116,MediusSetServerAddress,medius/client.c,2.96,-O2 -G0,C,C
+0x003abf70,60,MediusGetServerAddress,medius/client.c,2.96,-O2 -G0,C,C
+0x003abfb0,12,MediusSetNatState,medius/client.c,2.96,-O2 -G0,C,C
+0x003abfc0,12,MediusGetNatState,medius/client.c,2.96,-O2 -G0,C,C
+0x003abfd0,212,MediusSetOurAddress,medius/client.c,2.96,-O2 -G0,C,C
+0x003ac0a8,108,MediusGetOurAddress,medius/client.c,2.96,-O2 -G0,C,C
+0x003ac118,88,MediusOnNatAnswer,medius/client.c,2.96,-O2 -G0,C,C
+0x003ac170,416,MediusSetPending,medius/client.c,2.96,-O2 -G0,C,C
+0x003ac310,16,MediusGetPendingType,medius/client.c,2.96,-O2 -G0,C,C
+0x003ac320,416,MediusGetPending,medius/client.c,2.96,-O2 -G0,C,C
+0x003ac4c0,280,MediusSendPending,medius/client.c,2.96,-O2 -G0,C,C
+0x003ac5d8,68,MediusOnConnect,medius/client.c,2.96,-O2 -G0,C,C
+0x003ac620,12,MediusSetConnectCallback,medius/client.c,2.96,-O2 -G0,C,C
+0x003ac630,12,MediusGetConnectCallback,medius/client.c,2.96,-O2 -G0,C,C
+0x003ac640,12,ClearConnectCallback,medius/client.c,2.96,-O2 -G0,C,C
+0x003ac650,264,MediusInitialize,medius/client.c,2.96,-O2 -G0,C,C
+0x003ac758,216,MediusInitializeOnly,medius/client.c,2.96,-O2 -G0,C,C
+0x003ac830,292,MediusGetBuildTimeStamp,medius/client.c,2.96,-O2 -G0,C,C
+0x003ac958,40,MediusGetVersion,medius/client.c,2.96,-O2 -G0,C,C
+0x003ac980,116,MediusVersionServer,medius/client.c,2.96,-O2 -G0,C,C
+0x003ac9f8,92,MediusGetSessionKey,medius/client.c,2.96,-O2 -G0,C,C
+0x003aca58,96,MediusClose,medius/client.c,2.96,-O2 -G0,C,C
+0x003acab8,40,MediusCloseOnly,medius/client.c,2.96,-O2 -G0,C,C
+0x003acae0,516,MediusConnect,medius/client.c,2.96,-O2 -G0,C,C
+0x003acce8,100,MediusDisconnect,medius/client.c,2.96,-O2 -G0,C,C
+0x003acd50,160,MediusUpdate,medius/client.c,2.96,-O2 -G0,C,C
+0x003acdf0,136,MediusUpdateOnly,medius/client.c,2.96,-O2 -G0,C,C
+0x003ace78,136,MediusUserStateUpdate,medius/client.c,2.96,-O2 -G0,C,C
+0x003acf00,156,MediusSessionBegin,medius/client.c,2.96,-O2 -G0,C,C
+0x003acfa0,172,MediusSessionEnd,medius/client.c,2.96,-O2 -G0,C,C
+0x003ad050,180,MediusAccountLogin,medius/client.c,2.96,-O2 -G0,C,C
+0x003ad108,156,MediusAccountLogout,medius/client.c,2.96,-O2 -G0,C,C
+0x003ad1a8,156,MediusAccountGetProfile,medius/client.c,2.96,-O2 -G0,C,C
+0x003ad248,180,MediusAccountRegistration,medius/client.c,2.96,-O2 -G0,C,C
+0x003ad300,180,MediusAccountUpdatePassword,medius/client.c,2.96,-O2 -G0,C,C
+0x003ad3b8,168,MediusAccountUpdateStats,medius/client.c,2.96,-O2 -G0,C,C
+0x003ad460,300,MediusAccountUpdateProfile,medius/client.c,2.96,-O2 -G0,C,C
+0x003ad590,116,MediusAccountDelete,medius/client.c,2.96,-O2 -G0,C,C
+0x003ad608,180,MediusAnonymousLogin,medius/client.c,2.96,-O2 -G0,C,C
+0x003ad6c0,180,MediusCreateChannel,medius/client.c,2.96,-O2 -G0,C,C
+0x003ad778,168,MediusKeyLookup,medius/client.c,2.96,-O2 -G0,C,C
+0x003ad820,284,MediusCreateGame,medius/client.c,2.96,-O2 -G0,C,C
+0x003ad940,180,MediusCreateWorld,medius/client.c,2.96,-O2 -G0,C,C
+0x003ad9f8,268,MediusJoinGame,medius/client.c,2.96,-O2 -G0,C,C
+0x003adb08,168,MediusJoinChannel,medius/client.c,2.96,-O2 -G0,C,C
+0x003adbb0,156,MediusGameList,medius/client.c,2.96,-O2 -G0,C,C
+0x003adc50,156,MediusChannelList,medius/client.c,2.96,-O2 -G0,C,C
+0x003adcf0,156,MediusChannelPlayerList,medius/client.c,2.96,-O2 -G0,C,C
+0x003add90,156,MediusGamePlayerList,medius/client.c,2.96,-O2 -G0,C,C
+0x003ade30,156,MediusPlayerInfo,medius/client.c,2.96,-O2 -G0,C,C
+0x003aded0,156,MediusGameInfo,medius/client.c,2.96,-O2 -G0,C,C
+0x003adf70,156,MediusChannelInfo,medius/client.c,2.96,-O2 -G0,C,C
+0x003ae010,168,MediusFindPlayer,medius/client.c,2.96,-O2 -G0,C,C
+0x003ae0b8,168,MediusFindWorldByName,medius/client.c,2.96,-O2 -G0,C,C
+0x003ae160,148,MediusChatMessage,medius/client.c,2.96,-O2 -G0,C,C
+0x003ae1f8,156,MediusBuddyList,medius/client.c,2.96,-O2 -G0,C,C
+0x003ae298,156,MediusBuddyAdd,medius/client.c,2.96,-O2 -G0,C,C
+0x003ae338,156,MediusBuddyRemove,medius/client.c,2.96,-O2 -G0,C,C
+0x003ae3d8,156,MediusBuddyAddConfirm,medius/client.c,2.96,-O2 -G0,C,C
+0x003ae478,136,MediusBuddyAddForwardResponse,medius/client.c,2.96,-O2 -G0,C,C
+0x003ae500,156,MediusPolicy,medius/client.c,2.96,-O2 -G0,C,C
+0x003ae5a0,136,MediusPlayerReport,medius/client.c,2.96,-O2 -G0,C,C
+0x003ae628,148,MediusWorldReport,medius/client.c,2.96,-O2 -G0,C,C
+0x003ae6c0,148,MediusEndGameReport,medius/client.c,2.96,-O2 -G0,C,C
+0x003ae758,156,MediusAnnouncement,medius/client.c,2.96,-O2 -G0,C,C
+0x003ae7f8,156,MediusAllAnnouncements,medius/client.c,2.96,-O2 -G0,C,C
+0x003ae898,156,MediusSetGameListFilter,medius/client.c,2.96,-O2 -G0,C,C
+0x003ae938,156,MediusClearGameListFilter,medius/client.c,2.96,-O2 -G0,C,C
+0x003ae9d8,156,MediusGetGameListFilter,medius/client.c,2.96,-O2 -G0,C,C
+0x003aea78,144,MediusMakeMessageID,medius/client.c,2.96,-O2 -G0,C,C
+0x003aeb08,40,MediusSetChatCallback,medius/client.c,2.96,-O2 -G0,C,C
+0x003aeb30,40,MediusSetBuddyCallback,medius/client.c,2.96,-O2 -G0,C,C
+0x003aeb58,40,MediusSetSystemMessageCallback,medius/client.c,2.96,-O2 -G0,C,C
+0x003aeb80,156,MediusGetMyIP,medius/client.c,2.96,-O2 -G0,C,C
+0x003aec20,156,MediusGetWorldSecurityLevel,medius/client.c,2.96,-O2 -G0,C,C
+0x003aecc0,156,MediusSetLobbyFilter,medius/client.c,2.96,-O2 -G0,C,C
+0x003aed60,156,MediusAccountGetID,medius/client.c,2.96,-O2 -G0,C,C
+0x003aee00,156,MediusLocations,medius/client.c,2.96,-O2 -G0,C,C
+0x003aeea0,156,MediusPickLocation,medius/client.c,2.96,-O2 -G0,C,C
+0x003aef40,12,MediusGetNetError,medius/client.c,2.96,-O2 -G0,C,C
+0x003aef50,156,MediusLadderPosition,medius/client.c,2.96,-O2 -G0,C,C
+0x003aeff0,156,MediusLadderList,medius/client.c,2.96,-O2 -G0,C,C
+0x003af090,156,MediusIgnoreAdd,medius/client.c,2.96,-O2 -G0,C,C
+0x003af130,828,MediusStatusName,medius/client.c,2.96,-O2 -G0,C,C
+0x003af470,340,MediusErrorName,medius/client.c,2.96,-O2 -G0,C,C
+0x003af5c8,196,MediusFillConnectInfo,medius/client.c,2.96,-O2 -G0,C,C
+0x003af690,156,MediusTotalUsers,medius/client.c,2.96,-O2 -G0,C,C
+0x003af730,156,MediusTotalGames,medius/client.c,2.96,-O2 -G0,C,C
+0x003af7d0,156,MediusUniverseList,medius/client.c,2.96,-O2 -G0,C,C
+0x003af870,156,MediusTotalRankings,medius/client.c,2.96,-O2 -G0,C,C
+0x003af910,12,ReportSetNatState,medius/report.c,2.96,-O2 -G0,C,C
+0x003af920,12,ReportGetNatState,medius/report.c,2.96,-O2 -G0,C,C
+0x003af930,212,ReportSetOurAddress,medius/report.c,2.96,-O2 -G0,C,C
+0x003afa08,108,ReportGetOurAddress,medius/report.c,2.96,-O2 -G0,C,C
+0x003afa78,88,ReportOnNatAnswer,medius/report.c,2.96,-O2 -G0,C,C
+0x003afad0,220,ReportSetPending,medius/report.c,2.96,-O2 -G0,C,C
+0x003afbb0,220,ReportGetPending,medius/report.c,2.96,-O2 -G0,C,C
+0x003afc90,16,ReportGetPendingType,medius/report.c,2.96,-O2 -G0,C,C
+0x003afca0,196,ReportSendPending,medius/report.c,2.96,-O2 -G0,C,C
+0x003afd68,12,ReportSetConnectCallback,medius/report.c,2.96,-O2 -G0,C,C
+0x003afd78,12,ReportGetConnectCallback,medius/report.c,2.96,-O2 -G0,C,C
+0x003afd88,12,GetServerType,medius/report.c,2.96,-O2 -G0,C,C
+0x003afd98,12,SetServerType,medius/report.c,2.96,-O2 -G0,C,C
+0x003afda8,12,GetServerPort,medius/report.c,2.96,-O2 -G0,C,C
+0x003afdb8,12,SetServerPort,medius/report.c,2.96,-O2 -G0,C,C
+0x003afdc8,52,GetSessionKey,medius/report.c,2.96,-O2 -G0,C,C
+0x003afe00,52,SetSessionKey,medius/report.c,2.96,-O2 -G0,C,C
+0x003afe38,60,ReportGetServerAddress,medius/report.c,2.96,-O2 -G0,C,C
+0x003afe78,116,ReportSetServerAddress,medius/report.c,2.96,-O2 -G0,C,C
+0x003afef0,44,OnServerCreateGameRequest,medius/report.c,2.96,-O2 -G0,C,C
+0x003aff20,44,OnServerCreateGameOnMeResponse,medius/report.c,2.96,-O2 -G0,C,C
+0x003aff50,44,OnServerEndGameOnMeResponse,medius/report.c,2.96,-O2 -G0,C,C
+0x003aff80,44,OnServerWorldStatusRequest,medius/report.c,2.96,-O2 -G0,C,C
+0x003affb0,200,OnServerJoinGameRequest,medius/report.c,2.96,-O2 -G0,C,C
+0x003b0078,44,OnServerEndGameRequest,medius/report.c,2.96,-O2 -G0,C,C
+0x003b00a8,44,OnServerAuthenticationResponse,medius/report.c,2.96,-O2 -G0,C,C
+0x003b00d8,132,OnServerSessionBeginResponse,medius/report.c,2.96,-O2 -G0,C,C
+0x003b0160,44,OnServerSessionEndResponse,medius/report.c,2.96,-O2 -G0,C,C
+0x003b0190,44,OnServerMoveGameOnMeResponse,medius/report.c,2.96,-O2 -G0,C,C
+0x003b01c0,312,MGCLServerAuthenticate,medius/report.c,2.96,-O2 -G0,C,C
+0x003b02f8,240,MGCLSessionBegin,medius/report.c,2.96,-O2 -G0,C,C
+0x003b03e8,132,MGCLSessionEnd,medius/report.c,2.96,-O2 -G0,C,C
+0x003b0470,92,MGCLUpdate,medius/report.c,2.96,-O2 -G0,C,C
+0x003b04d0,116,MGCLClose,medius/report.c,2.96,-O2 -G0,C,C
+0x003b0548,448,MGCLConnect,medius/report.c,2.96,-O2 -G0,C,C
+0x003b0708,100,MGCLDisconnect,medius/report.c,2.96,-O2 -G0,C,C
+0x003b0770,3860,MGCLInitialize,medius/report.c,2.96,-O2 -G0,C,C
+0x003b1688,192,MGCLSendServerReport,medius/report.c,2.96,-O2 -G0,C,C
+0x003b1748,32,MGCLGetTime,medius/report.c,2.96,-O2 -G0,C,C
+0x003b1768,208,MGCLParseAddress,medius/report.c,2.96,-O2 -G0,C,C
+0x003b1838,292,MGCLGetBuildTimeStamp,medius/report.c,2.96,-O2 -G0,C,C
+0x003b1960,40,MGCLGetVersion,medius/report.c,2.96,-O2 -G0,C,C
+0x003b1988,92,MGCLSendCreateGameResponse,medius/report.c,2.96,-O2 -G0,C,C
+0x003b19e8,124,MGCLSendJoinGameResponse,medius/report.c,2.96,-O2 -G0,C,C
+0x003b1a68,92,MGCLSendEndGameResponse,medius/report.c,2.96,-O2 -G0,C,C
+0x003b1ac8,124,MGCLSendWorldStatusResponse,medius/report.c,2.96,-O2 -G0,C,C
+0x003b1b48,268,MGCLCreateGameOnMe,medius/report.c,2.96,-O2 -G0,C,C
+0x003b1c58,132,MGCLEndGameOnMe,medius/report.c,2.96,-O2 -G0,C,C
+0x003b1ce0,148,MGCLSendWorldReportOnMe,medius/report.c,2.96,-O2 -G0,C,C
+0x003b1d78,228,MGCLMoveGameOnMe,medius/report.c,2.96,-O2 -G0,C,C
+0x003b1e60,64,MGCLClearConnectParams,medius/report.c,2.96,-O2 -G0,C,C
+0x003b1ea0,120,MGCLFillConnectParams,medius/report.c,2.96,-O2 -G0,C,C
+0x003b1f18,132,ReportOnConnect,medius/report.c,2.96,-O2 -G0,C,C
+0x003b1fa0,36,ReportTerminateString,medius/report.c,2.96,-O2 -G0,C,C
+0x003b1fc8,200,ezNetCnfInit,libeznet/eznetcnf.c,2.96,-O2 -G0,C,C
+0x003b2090,136,ezNetCnfEnd,libeznet/eznetcnf.c,2.96,-O2 -G0,C,C
+0x003b2118,188,ezNetCnfGetCount,libeznet/eznetcnf.c,2.96,-O2 -G0,C,C
+0x003b21d8,188,ezNetCnfGetCombinationList,libeznet/eznetcnf.c,2.96,-O2 -G0,C,C
+0x003b2298,124,ezNetCnfGetCombination,libeznet/eznetcnf.c,2.96,-O2 -G0,C,C
+0x003b2318,124,ezNetCnfGetDefault,libeznet/eznetcnf.c,2.96,-O2 -G0,C,C
+0x003b2398,196,ezNetCnfSetDefault,libeznet/eznetcnf.c,2.96,-O2 -G0,C,C
+0x003b2460,212,ezNetCnfGetNetcnfifData,libeznet/eznetcnf.c,2.96,-O2 -G0,C,C
+0x003b2538,200,ezNetCtlInit,libeznet/eznetctl.c,2.96,-O2 -G0,C,C
+0x003b2600,136,ezNetCtlEnd,libeznet/eznetctl.c,2.96,-O2 -G0,C,C
+0x003b2688,288,ezNetCtlSetProperties,libeznet/eznetctl.c,2.96,-O2 -G0,C,C
+0x003b27a8,196,ezNetCtlSetCombination,libeznet/eznetctl.c,2.96,-O2 -G0,C,C
+0x003b2870,160,ezNetCtlGetStatus,libeznet/eznetctl.c,2.96,-O2 -G0,C,C
+0x003b2910,116,ezNetCtlCommand4,libeznet/eznetctl.c,2.96,-O2 -G0,C,C
+0x003b2988,116,ezNetCtlCommand5,libeznet/eznetctl.c,2.96,-O2 -G0,C,C
+0x003b2a00,116,ezNetCtlCommand6,libeznet/eznetctl.c,2.96,-O2 -G0,C,C
+0x003b2a78,172,SendToIop,libeznet/eznetctl.c,2.96,-O2 -G0,C,C
+0x003b2b28,116,__muldi3,libgcc/gcc-a/libgcc2.c,2.96,-O2 -g -G0 -Dinhibit_libc -DL_muldi3 -Ilibgcc/units4 -I- -Ilibgcc/gcc-a -Iinclude/gcc,public source,C with named operations
+0x003b2ba0,1684,__divdi3,libgcc/gcc-b/libgcc2.c,2.96,-O2 -g -G0 -Dinhibit_libc -DL_divdi3 -Ilibgcc/units4 -I- -Ilibgcc/gcc-b -Iinclude/gcc,public source,C with named operations
+0x003b3238,1680,__moddi3,libgcc/gcc-b/libgcc2.c,2.96,-O2 -g -G0 -Dinhibit_libc -DL_moddi3 -Ilibgcc/units4 -I- -Ilibgcc/gcc-b -Iinclude/gcc,public source,C with named operations
+0x003b38c8,1404,__udivdi3,libgcc/gcc-b/libgcc2.c,2.96,-O2 -g -G0 -Dinhibit_libc -DL_udivdi3 -Ilibgcc/units4 -I- -Ilibgcc/gcc-b -Iinclude/gcc,public source,C with named operations
+0x003b3e48,1384,__umoddi3,libgcc/gcc-b/libgcc2.c,2.96,-O2 -g -G0 -Dinhibit_libc -DL_umoddi3 -Ilibgcc/units4 -I- -Ilibgcc/gcc-b -Iinclude/gcc,public source,C with named operations
+0x003b43b0,168,__floatdidf,libgcc/gcc-a/libgcc2.c,2.96,-O2 -g -G0 -Dinhibit_libc -DL_floatdidf -Ilibgcc/units4 -I- -Ilibgcc/gcc-a -Iinclude/gcc,public source,C
+0x003b4458,232,__floatdisf,libgcc/gcc-b/libgcc2.c,2.96,-O2 -g -G0 -Dinhibit_libc -DL_floatdisf -Ilibgcc/units4 -I- -Ilibgcc/gcc-b -Iinclude/gcc,public source,C
+0x003b4540,280,__fixunsdfdi,libgcc/gcc-a/libgcc2.c,2.96,-O2 -g -G0 -Dinhibit_libc -DL_fixunsdfdi -Ilibgcc/units4 -I- -Ilibgcc/gcc-a -Iinclude/gcc,public source,C
+0x003b4658,120,__fixdfdi,libgcc/gcc-a/libgcc2.c,2.96,-O2 -g -G0 -Dinhibit_libc -DL_fixdfdi -Ilibgcc/units4 -I- -Ilibgcc/gcc-a -Iinclude/gcc,public source,C
+0x003b46d0,296,__fixunssfdi,libgcc/gcc-a/libgcc2.c,2.96,-O2 -g -G0 -Dinhibit_libc -DL_fixunssfdi -Ilibgcc/units4 -I- -Ilibgcc/gcc-a -Iinclude/gcc,public source,C
+0x003b47f8,60,__fixsfdi,libgcc/gcc-a/libgcc2.c,2.96,-O2 -g -G0 -Dinhibit_libc -DL_fixsfdi -Ilibgcc/units4 -I- -Ilibgcc/gcc-a -Iinclude/gcc,public source,C
+0x003b4838,180,__pack_f,libgcc/pack_sf.c,2.96,-O2 -g -G0 -DFINE_GRAINED_LIBRARIES -DFLOAT_BIT_ORDER_MISMATCH -DFLOAT -DL_pack_sf,C,C
+0x003b48f0,92,__unpack_f,libgcc/unpack_sf.c,2.96,-O2 -g -G0 -DFINE_GRAINED_LIBRARIES -DFLOAT_BIT_ORDER_MISMATCH -DFLOAT -DL_unpack_sf,C,C
+0x003b4950,44,__make_fp,libgcc/gcc-a/fp-bit.c,2.96,-O2 -g -G0 -Ilibgcc/gcc-a -Iinclude/gcc -DFINE_GRAINED_LIBRARIES -DL_make_sf -DFLOAT,public source,C
+0x003b4980,60,__extendsfdf2,libgcc/sf_to_df.c,2.96,-O2 -g -G0 -DFINE_GRAINED_LIBRARIES -DFLOAT_BIT_ORDER_MISMATCH -DFLOAT -DL_sf_to_df,C,C
+0x003b49c0,216,__pack_d,libgcc/pack_df.c,2.96,-O2 -g -G0 -DFINE_GRAINED_LIBRARIES -DFLOAT_BIT_ORDER_MISMATCH -DL_pack_df,C,C
+0x003b4a98,188,__unpack_d,libgcc/unpack_df.c,2.96,-O2 -g -G0 -DFINE_GRAINED_LIBRARIES -DFLOAT_BIT_ORDER_MISMATCH -DL_unpack_df,C,C
+0x003b4b58,604,_fpadd_parts,libgcc/gcc-b/fp-bit.c,2.96,-O2 -g -G0 -Ilibgcc/gcc-b -Iinclude/gcc -DFINE_GRAINED_LIBRARIES -DL_addsub_df,public source,C
+0x003b4db8,88,__adddf3,libgcc/gcc-a/fp-bit.c,2.96,-O2 -g -G0 -Ilibgcc/gcc-a -Iinclude/gcc -DFINE_GRAINED_LIBRARIES -DL_addsub_df,public source,C
+0x003b4e10,100,__subdf3,libgcc/gcc-a/fp-bit.c,2.96,-O2 -g -G0 -Ilibgcc/gcc-a -Iinclude/gcc -DFINE_GRAINED_LIBRARIES -DL_addsub_df,public source,C
+0x003b4e78,644,__muldf3,libgcc/mul_df.c,2.96,-O2 -g -G0 -DFINE_GRAINED_LIBRARIES -DFLOAT_BIT_ORDER_MISMATCH -DL_mul_df,C,C
+0x003b5100,320,__divdf3,libgcc/div_df.c,2.96,-O2 -g -G0 -DFINE_GRAINED_LIBRARIES -DFLOAT_BIT_ORDER_MISMATCH -DL_div_df,C,C
+0x003b5240,288,__fpcmp_parts_d,libgcc/gcc-a/fp-bit.c,2.96,-O2 -g -G0 -Ilibgcc/gcc-a -Iinclude/gcc,public source,C
+0x003b5360,76,__cmpdf2,libgcc/gcc-a/fp-bit.c,2.96,-O2 -g -G0 -Ilibgcc/gcc-a -Iinclude/gcc -DFINE_GRAINED_LIBRARIES -DL_compare_df,public source,C
+0x003b53b0,184,__floatsidf,libgcc/gcc-a/fp-bit.c,2.96,-O2 -g -G0 -Ilibgcc/gcc-a -Iinclude/gcc -DFINE_GRAINED_LIBRARIES -DL_si_to_df,public source,C
+0x003b5468,156,__fixdfsi,libgcc/gcc-a/fp-bit.c,2.96,-O2 -g -G0 -Ilibgcc/gcc-a -Iinclude/gcc -DFINE_GRAINED_LIBRARIES -DL_df_to_si,public source,C
+0x003b5508,44,__make_dp,libgcc/gcc-a/fp-bit.c,2.96,-O2 -g -G0 -Ilibgcc/gcc-a -Iinclude/gcc -DFINE_GRAINED_LIBRARIES -DL_make_df,public source,C
+0x003b5538,84,__truncdfsf2,libgcc/df_to_sf.c,2.96,-O2 -g -G0 -DFINE_GRAINED_LIBRARIES -DFLOAT_BIT_ORDER_MISMATCH -DL_df_to_sf,C,C
+0x003b5590,160,__fixunsdfsi,libgcc/df_to_usi.c,2.96,-O2 -g -G0 -DFINE_GRAINED_LIBRARIES -DFLOAT_BIT_ORDER_MISMATCH -DL_df_to_usi,C,C
+0x00410ba8,56,GetEntryAddress,libkernl/kernel_tlb.c,2.9+2.96,-O2 -G0,kernel program,C
+0x00410be0,144,PutTLBEntry,libkernl/kernel_tlb.c,2.9+2.96,-O2 -G0,kernel program,C with named operations
+0x00410c70,60,SetTLBEntry,libkernl/kernel_tlb.c,2.9+2.96,-O2 -G0,kernel program,C with named operations
+0x00410cb0,76,GetTLBEntry,libkernl/kernel_tlb.c,2.9+2.96,-O2 -G0,kernel program,C with named operations
+0x00410d00,76,ProbeTLBEntry,libkernl/kernel_tlb.c,2.9+2.96,-O2 -G0,kernel program,C with named operations
+0x00410d50,304,ExpandScratchPad,libkernl/kernel_tlb.c,2.9+2.96,-O2 -G0,kernel program,C with named operations
+0x00411218,132,GetEntryAddress,libkernl/kernel_exec.c,2.9+2.96,-O2 -G0,kernel program,C
+0x004112a0,172,GetOsdConfigParam,libkernl/kernel_exec.c,2.9+2.96,-O2 -G0,kernel program,C
+0x00411350,172,SetOsdConfigParam,libkernl/kernel_exec.c,2.9+2.96,-O2 -G0,kernel program,C
+0x00411400,192,ReadBootConfig,libkernl/kernel_exec.c,2.9+2.96,-O2 -G0,kernel program,C
+0x004114c0,164,GetOsdConfigParam2,libkernl/kernel_exec.c,2.9+2.96,-O2 -G0,kernel program,C
+0x00411568,116,SetOsdConfigParam2,libkernl/kernel_exec.c,2.9+2.96,-O2 -G0,kernel program,C
+0x004115e0,208,ResetHardware,libkernl/kernel_exec.c,2.9+2.96,-O2 -G0,kernel program,C
+0x004116b0,484,kExecPS2,libkernl/kernel_exec.c,2.9+2.96,-O2 -G0,kernel program,C
+0x004119e0,56,GetEntryAddress,libkernl/kernel_alarm.c,2.9+2.96,-O2 -G0,kernel program,C
+0x00411a18,28,After,libkernl/kernel_alarm.c,2.9+2.96,-O2 -G0,kernel program,C
+0x00411a38,260,InsertAlarm,libkernl/kernel_alarm.c,2.9+2.96,-O2 -G0,kernel program,C
+0x00411b40,316,SetAlarm,libkernl/kernel_alarm.c,2.9+2.96,-O2 -G0,kernel program,C with named operations
+0x00411c80,416,ReleaseAlarm,libkernl/kernel_alarm.c,2.9+2.96,-O2 -G0,kernel program,C with named operations
+0x00411e20,32,iSetAlarm,libkernl/kernel_alarm.c,2.9+2.96,-O2 -G0,kernel program,C with named operations
+0x00411e40,36,SetCompare,libkernl/kernel_alarm.c,2.9+2.96,-O2 -G0,kernel program,C with named operations
+0x00411e68,480,AlarmHandler,libkernl/kernel_alarm.c,2.9+2.96,-O2 -G0,kernel program,C with named operations
+0x00412060,64,CallUser,libkernl/kernel_alarm.c,2.9+2.96,-O2 -G0,kernel program,whole function asm
+0x004120a0,40,ReturnFromUser,libkernl/kernel_alarm.c,2.9+2.96,-O2 -G0,kernel program,instruction by instruction
+0x00412120,40,RunAlarm,libkernl/kernel_alarm2.c,2.9+2.96,-O2 -G0,kernel program,whole function asm

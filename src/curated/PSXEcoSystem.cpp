@@ -52,34 +52,16 @@ static inline void Vec4_Default(Vec4 *v)
 /* xyz made unit (the origin for a zero vector) */
 static inline void Vec4_Normalize3(Vec4 *v)
 {
-#ifdef __MWERKS__
     VU0_NORMALIZE(v, v);
-#else
-    float len2 = (v->x * v->x + v->y * v->y) + v->z * v->z;
-    float inv;
-
-    if (0.0f == len2) {
-        *v = s_origin;
-    } else {
-        inv = RSQRTF(1.0f, len2);
-        v->x = v->x * inv;
-        v->y = v->y * inv;
-        v->z = v->z * inv;
-    }
-#endif
 }
 
 /* xyz . xyz (VU0) */
 static inline float Dot3(const Vec4 *a, const Vec4 *b)
 {
-#ifdef __MWERKS__
     float r_;
 
     VU0_DOT3_TO(r_, a, b);
     return r_;
-#else
-    return (a->x * b->x + a->y * b->y) + a->z * b->z;
-#endif
 }
 
 /* 0x002fdf60 (472 B) a model's packet: the matrix, the scale and the
@@ -418,7 +400,7 @@ void PSXEcoSystem_BeginSprites(EcoSystem *eco)
     Vec4_Normalize3C(&side1);
     Vec4_Normalize3C(&back);
 
-    VEC4_COPY_SQD(&ambient, &g_lightManager->ambient);
+    VEC4_COPY_CTOR(&ambient, &g_lightManager->ambient);
     sunColor.x = g_lightManager->sun->desc.diffuse[0];
     sunColor.y = g_lightManager->sun->desc.diffuse[1];
     sunColor.z = g_lightManager->sun->desc.diffuse[2];

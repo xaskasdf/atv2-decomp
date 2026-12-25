@@ -54,17 +54,7 @@ static inline float Dot3(const Vec4 *a, const Vec4 *b)
 /* a x b, w 0 (VU0 OPMULA, OPMSUB) (inlined) */
 static inline void Cross3(Vec4 *out, const Vec4 *a, const Vec4 *b)
 {
-#ifdef __MWERKS__
-    VU0_CROSS2(out, a, b);
-#else
-    Vec4 r;
-
-    r.x = a->y * b->z - a->z * b->y;
-    r.y = a->z * b->x - a->x * b->z;
-    r.z = a->x * b->y - a->y * b->x;
-    r.w = 0.0f;
-    *out = r;
-#endif
+    VU0_CROSS(out, a, b);
 }
 
 /* v x k, w 1 (inlined) */

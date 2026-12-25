@@ -38,31 +38,13 @@ static V4 s_axisZ = V4(0.0f, 0.0f, 1.0f, 1.0f);     /* 0x004a9500 (not used) */
 /* m = the identity (VU0's vf0 shuffled) (inlined) */
 static inline void Mat4_Identity(Vec4 *m)
 {
-#ifdef __MWERKS__
     VU0_IDENTITY(m);
-#else
-    m[0].x = 1.0f; m[0].y = 0.0f; m[0].z = 0.0f; m[0].w = 0.0f;
-    m[1].x = 0.0f; m[1].y = 1.0f; m[1].z = 0.0f; m[1].w = 0.0f;
-    m[2].x = 0.0f; m[2].y = 0.0f; m[2].z = 1.0f; m[2].w = 0.0f;
-    m[3].x = 0.0f; m[3].y = 0.0f; m[3].z = 0.0f; m[3].w = 1.0f;
-#endif
 }
 
 /* a x b (VU0 OPMULA/OPMSUB), w 0 (inlined) */
 static inline void Vec4_Cross(Vec4 *r, const Vec4 *a, const Vec4 *b)
 {
-#ifdef __MWERKS__
     VU0_CROSS(r, a, b);
-#else
-    float x = a->y * b->z - a->z * b->y;
-    float y = a->z * b->x - a->x * b->z;
-    float z = a->x * b->y - a->y * b->x;
-
-    r->x = x;
-    r->y = y;
-    r->z = z;
-    r->w = 0.0f;
-#endif
 }
 
 /* 0x002dacc0 (72 B) a PhysicsBody of kind 2, at rest */
@@ -204,7 +186,7 @@ void PhysicsBody_SetAwake(struct PhysicsRigidBody *, int);
 void PhysicsBody_SetField260(struct PhysicsRigidBody *, float);
 void PhysicsBody_SetField40(struct PhysicsRigidBody *, struct Vec4 const *);
 void PhysicsBody_SetField50(struct PhysicsRigidBody *, struct Vec4 const *);
-void PhysicsBody_SetFieldB0(struct PhysicsRigidBody *, struct Vec4 const *);
+void PhysicsBody_SetFieldB0(struct PhysicsRigidBody *, Vec4Arg);
 void PhysicsBody_SetInertia(struct PhysicsRigidBody *, struct Vec4 const *);
 void PhysicsBody_SetMass(struct PhysicsRigidBody *, float);
 void PhysicsBody_SetMaxSpeed(struct PhysicsRigidBody *, float);

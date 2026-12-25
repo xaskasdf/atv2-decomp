@@ -1273,13 +1273,12 @@ void MediusNetworkConnection_Connect(MediusNetworkConnection *self)
         self->base.connectState = 2;
 }
 
-/* a request's word stored through its address: the original's inline asm
-   (the value's register first, then the address's) */
+/* a request's word stored through its address (the value's register first,
+   then the address's; a plain store takes no address register) */
 #define REQ_SET_WORD(dst, v) \
     { \
-        s32 v_ = (v); \
-        s32 *p_ = &(dst); \
-        asm { sw v_, 0(p_) } \
+        s32 *p_; \
+        *(p_ = &(dst)) = (v); \
     }
 
 /* 0x00316170 (216 B) the session's name asked (30 s) */

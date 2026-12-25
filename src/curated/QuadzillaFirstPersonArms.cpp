@@ -11,6 +11,7 @@
  *
  * Checked against the disassembly.
  */
+#include "curated/class_fields.h"
 #include "curated/vu0.h"
 #include "curated/game_object.h"
 #include "curated/first_person_arms.h"
@@ -111,23 +112,6 @@ QuadzillaFirstPersonArm *QuadzillaFirstPersonArm_ctor(QuadzillaFirstPersonArm *v
     return self;
 }
 
-/* 0x003131f0 (172 B) vtable slot 0 (GameObject slot 0: thunk 0x314030):
-   the IK chain; flag non-zero: the GameObject too (above 0: deleted) */
-QuadzillaFirstPersonArm *QuadzillaFirstPersonArm_dtor(QuadzillaFirstPersonArm *self, short flag)
-{
-    if (self != NULL) {
-        Arm_SetBase(self, FPARM_VTABLE, FPARM_GO_VTABLE, 0x2a8);
-        if (self->ik != NULL)
-            Mem_Delete(self->ik);
-        Character_dtor((Character *)self, 0);
-        if (flag)
-            GameObject_dtor(&self->go, 0);
-        if (flag > 0)
-            Mem_Delete(self);
-    }
-    return self;
-}
-
 /* 0x003132a0 (192 B) the arm of rider (its quad noted, lean followed)
    from mcf, its model put into the scene's space (its tree bounds
    rebuilt); the GameObject, NULL when it does not load */
@@ -202,24 +186,6 @@ QuadzillaFirstPersonLeftArm *QuadzillaFirstPersonLeftArm_ctor(QuadzillaFirstPers
     self->clutchMask = NULL;
     self->clutchPos = 0.0f;
     self->field_2b4 = 0;
-    return self;
-}
-
-/* 0x003134b0 (176 B) vtable slot 0 (GameObject slot 0: thunk 0x314060):
-   the clutch's bones */
-QuadzillaFirstPersonLeftArm *QuadzillaFirstPersonLeftArm_dtor(QuadzillaFirstPersonLeftArm *self,
-                                                              short flag)
-{
-    if (self != NULL) {
-        Arm_SetBase(ARM(self), FPARM_LEFT_VTABLE, FPARM_LEFT_GO_VTABLE, 0x2b8);
-        if (self->clutchMask != NULL)
-            Mem_Free(self->clutchMask, kFile, 130);
-        QuadzillaFirstPersonArm_dtor(ARM(self), 0);
-        if (flag)
-            GameObject_dtor(&self->go, 0);
-        if (flag > 0)
-            Mem_Delete(self);
-    }
     return self;
 }
 
@@ -355,26 +321,6 @@ QuadzillaFirstPersonRightArm *QuadzillaFirstPersonRightArm_ctor(QuadzillaFirstPe
     return self;
 }
 
-/* 0x00313a40 (196 B) vtable slot 0 (GameObject slot 0: thunk 0x314090):
-   the levers' bones */
-QuadzillaFirstPersonRightArm *QuadzillaFirstPersonRightArm_dtor(QuadzillaFirstPersonRightArm *self,
-                                                                short flag)
-{
-    if (self != NULL) {
-        Arm_SetBase(ARM(self), FPARM_RIGHT_VTABLE, FPARM_RIGHT_GO_VTABLE, 0x2c0);
-        if (self->throttleMask != NULL)
-            Mem_Free(self->throttleMask, kFile, 236);
-        if (self->brakeMask != NULL)
-            Mem_Free(self->brakeMask, kFile, 237);
-        QuadzillaFirstPersonArm_dtor(ARM(self), 0);
-        if (flag)
-            GameObject_dtor(&self->go, 0);
-        if (flag > 0)
-            Mem_Delete(self);
-    }
-    return self;
-}
-
 /* 0x00313b10 (384 B) the right arm (loaded or not): "RightHand" and the
    rest as the left's; the throttle's bones ("throttle", "RightThumb"),
    the brake's ("RightLever", "RightFingers"), the motions "BrakeR",
@@ -448,259 +394,78 @@ void QuadzillaFirstPersonRightArm_Update(QuadzillaFirstPersonRightArm *self, flo
     (void)s_axisX;
 }
 
-/* 0x00314010 (16 B) GameObject vtable slot 16: this through the virtual
-   base's offset */
-#ifdef __MWERKS__
-/* compiler-made virtual-base thunk: this += *(this + 0x30) - 0x2a8 */
-asm int QuadzillaFirstPersonArm_Render3DThunk(GameObject *go)
-{
-    .set noreorder
-    lw t9, 0x30(a0)
-    addiu a0, a0, -680
-    j QuadzillaFirstPersonArm_Render3D
-    addu a0, a0, t9
-}
-#else
-int QuadzillaFirstPersonArm_Render3DThunk(GameObject *go)
-{
-    return QuadzillaFirstPersonArm_Render3D(ARM((u8 *)go - 0x2a8 + GO_DELTA(go)));
-}
-#endif
+/* ---- the classes, for the compiler ---- */
+#include "curated/classes.h"
 
-/* 0x00314020 (16 B) GameObject vtable slot 12 */
-#ifdef __MWERKS__
-/* compiler-made virtual-base thunk: this += *(this + 0x30) - 0x2a8 */
-asm int QuadzillaFirstPersonArm_TickThunk(GameObject *go, float dt)
-{
-    .set noreorder
-    lw t9, 0x30(a0)
-    addiu a0, a0, -680
-    j QuadzillaFirstPersonArm_Tick
-    addu a0, a0, t9
-}
-#else
-int QuadzillaFirstPersonArm_TickThunk(GameObject *go, float dt)
-{
-    return QuadzillaFirstPersonArm_Tick(ARM((u8 *)go - 0x2a8 + GO_DELTA(go)), dt);
-}
-#endif
+class QuadzillaFirstPersonArm : public Character {
+    u8 fields[0x70];                            /* +0x238 */
+public:                                         /* +0x2a8 the GameObject */
+    virtual ~QuadzillaFirstPersonArm();
+    virtual void Loaded();
+    virtual int  BuildIK();
+    virtual int  Render3D();
+    virtual int  Tick(float dt);
+};
 
-/* 0x00314030 (16 B) GameObject vtable slot 0 */
-#ifdef __MWERKS__
-/* compiler-made virtual-base thunk: this += *(this + 0x30) - 0x2a8 */
-asm QuadzillaFirstPersonArm *QuadzillaFirstPersonArm_GameObjectDtor(GameObject *go, short flag)
-{
-    .set noreorder
-    lw t9, 0x30(a0)
-    addiu a0, a0, -680
-    j QuadzillaFirstPersonArm_dtor
-    addu a0, a0, t9
-}
-#else
-QuadzillaFirstPersonArm *QuadzillaFirstPersonArm_GameObjectDtor(GameObject *go, short flag)
-{
-    return QuadzillaFirstPersonArm_dtor(ARM((u8 *)go - 0x2a8 + GO_DELTA(go)), flag);
-}
-#endif
+class QuadzillaFirstPersonLeftArm : public QuadzillaFirstPersonArm {
+    u8 fields[0x10];                            /* +0x2a8 */
+public:                                         /* +0x2b8 the GameObject */
+    virtual ~QuadzillaFirstPersonLeftArm();
+    virtual void Loaded();
+    virtual int  BuildIK();
+};
 
-/* 0x00314040 (16 B) GameObject vtable slot 16 */
-#ifdef __MWERKS__
-/* compiler-made virtual-base thunk: this += *(this + 0x30) - 0x2b8 */
-asm int QuadzillaFirstPersonLeftArm_Render3DThunk(GameObject *go)
-{
-    .set noreorder
-    lw t9, 0x30(a0)
-    addiu a0, a0, -696
-    j QuadzillaFirstPersonArm_Render3D
-    addu a0, a0, t9
-}
-#else
-int QuadzillaFirstPersonLeftArm_Render3DThunk(GameObject *go)
-{
-    return QuadzillaFirstPersonArm_Render3D(ARM((u8 *)go - 0x2b8 + GO_DELTA(go)));
-}
-#endif
+class QuadzillaFirstPersonRightArm : public QuadzillaFirstPersonArm {
+    u8 fields[0x18];                            /* +0x2a8 */
+public:                                         /* +0x2c0 the GameObject */
+    virtual ~QuadzillaFirstPersonRightArm();
+    virtual void Loaded();
+    virtual int  BuildIK();
+};
 
-/* 0x00314050 (16 B) GameObject vtable slot 12 */
-#ifdef __MWERKS__
-/* compiler-made virtual-base thunk: this += *(this + 0x30) - 0x2b8 */
-asm int QuadzillaFirstPersonLeftArm_TickThunk(GameObject *go, float dt)
+/* 0x003131f0 (172 B) vtable slot 0 (GameObject slot 0: thunk 0x314030):
+   the IK chain */
+QuadzillaFirstPersonArm::~QuadzillaFirstPersonArm()
 {
-    .set noreorder
-    lw t9, 0x30(a0)
-    addiu a0, a0, -696
-    j QuadzillaFirstPersonArm_Tick
-    addu a0, a0, t9
-}
-#else
-int QuadzillaFirstPersonLeftArm_TickThunk(GameObject *go, float dt)
-{
-    return QuadzillaFirstPersonArm_Tick(ARM((u8 *)go - 0x2b8 + GO_DELTA(go)), dt);
-}
-#endif
+    QuadzillaFirstPersonArmFields *self = (QuadzillaFirstPersonArmFields *)this;
 
-/* 0x00314060 (16 B) GameObject vtable slot 0 */
-#ifdef __MWERKS__
-/* compiler-made virtual-base thunk: this += *(this + 0x30) - 0x2b8 */
-asm QuadzillaFirstPersonLeftArm *QuadzillaFirstPersonLeftArm_GameObjectDtor(GameObject *go, short flag)
-{
-    .set noreorder
-    lw t9, 0x30(a0)
-    addiu a0, a0, -696
-    j QuadzillaFirstPersonLeftArm_dtor
-    addu a0, a0, t9
+    if (self->ik != NULL)
+        Mem_Delete(self->ik);
 }
-#else
-QuadzillaFirstPersonLeftArm *QuadzillaFirstPersonLeftArm_GameObjectDtor(GameObject *go, short flag)
-{
-    return QuadzillaFirstPersonLeftArm_dtor(
-        (QuadzillaFirstPersonLeftArm *)((u8 *)go - 0x2b8 + GO_DELTA(go)), flag);
-}
-#endif
 
-/* 0x00314070 (16 B) GameObject vtable slot 16 */
-#ifdef __MWERKS__
-/* compiler-made virtual-base thunk: this += *(this + 0x30) - 0x2c0 */
-asm int QuadzillaFirstPersonRightArm_Render3DThunk(GameObject *go)
+/* 0x003134b0 (176 B) vtable slot 0 (GameObject slot 0: thunk 0x314060):
+   the clutch's bones */
+QuadzillaFirstPersonLeftArm::~QuadzillaFirstPersonLeftArm()
 {
-    .set noreorder
-    lw t9, 0x30(a0)
-    addiu a0, a0, -704
-    j QuadzillaFirstPersonArm_Render3D
-    addu a0, a0, t9
-}
-#else
-int QuadzillaFirstPersonRightArm_Render3DThunk(GameObject *go)
-{
-    return QuadzillaFirstPersonArm_Render3D(ARM((u8 *)go - 0x2c0 + GO_DELTA(go)));
-}
-#endif
+    QuadzillaFirstPersonLeftArmFields *self = (QuadzillaFirstPersonLeftArmFields *)this;
 
-/* 0x00314080 (16 B) GameObject vtable slot 12 */
-#ifdef __MWERKS__
-/* compiler-made virtual-base thunk: this += *(this + 0x30) - 0x2c0 */
-asm int QuadzillaFirstPersonRightArm_TickThunk(GameObject *go, float dt)
-{
-    .set noreorder
-    lw t9, 0x30(a0)
-    addiu a0, a0, -704
-    j QuadzillaFirstPersonArm_Tick
-    addu a0, a0, t9
+    if (self->clutchMask != NULL)
+        Mem_Free(self->clutchMask, kFile, 130);
 }
-#else
-int QuadzillaFirstPersonRightArm_TickThunk(GameObject *go, float dt)
-{
-    return QuadzillaFirstPersonArm_Tick(ARM((u8 *)go - 0x2c0 + GO_DELTA(go)), dt);
-}
-#endif
 
-/* 0x00314090 (16 B) GameObject vtable slot 0 */
-#ifdef __MWERKS__
-/* compiler-made virtual-base thunk: this += *(this + 0x30) - 0x2c0 */
-asm QuadzillaFirstPersonRightArm *QuadzillaFirstPersonRightArm_GameObjectDtor(GameObject *go,
-                                                                          short flag)
+/* 0x00313a40 (196 B) vtable slot 0 (GameObject slot 0: thunk 0x314090):
+   the levers' bones */
+QuadzillaFirstPersonRightArm::~QuadzillaFirstPersonRightArm()
 {
-    .set noreorder
-    lw t9, 0x30(a0)
-    addiu a0, a0, -704
-    j QuadzillaFirstPersonRightArm_dtor
-    addu a0, a0, t9
-}
-#else
-QuadzillaFirstPersonRightArm *QuadzillaFirstPersonRightArm_GameObjectDtor(GameObject *go,
-                                                                          short flag)
-{
-    return QuadzillaFirstPersonRightArm_dtor(
-        (QuadzillaFirstPersonRightArm *)((u8 *)go - 0x2c0 + GO_DELTA(go)), flag);
-}
-#endif
+    QuadzillaFirstPersonRightArmFields *self = (QuadzillaFirstPersonRightArmFields *)this;
 
-/* the vtables (the original's compiler-made tables, as data from tools/gen_vtables.py: typeinfo, offset
-   to top, the slots) */
-static const void *BaseObject_typeinfo[2] = { "BaseObject", 0 };          /* 0x0043d950 */
-static const void *GameObject_typeinfo_bases[] = {           /* 0x0043d968 */
-    (void *)BaseObject_typeinfo, 0, 0, 0,
-};
-static const void *GameObject_typeinfo[2] = { "GameObject", GameObject_typeinfo_bases };          /* 0x0043d978 */
-static const void *Character_typeinfo_bases[] = {            /* 0x0043d990 */
-    (void *)BaseObject_typeinfo, (void *)568, (void *)GameObject_typeinfo, (void *)568, 0, 0,
-};
-static const void *Character_typeinfo[2] = { "Character", Character_typeinfo_bases };           /* 0x0043d9a8 */
-static const void *QuadzillaFirstPersonArm_typeinfo_bases[] = { /* 0x0043d9d0 */
-    (void *)BaseObject_typeinfo, (void *)680, (void *)GameObject_typeinfo, (void *)680, (void *)Character_typeinfo, 0, 0, 0,
-};
-static const void *QuadzillaFirstPersonArm_typeinfo[2] = { "QuadzillaFirstPersonArm", QuadzillaFirstPersonArm_typeinfo_bases }; /* 0x0043d9f0 */
-static const void *QuadzillaFirstPersonRightArm_typeinfo_bases[] = { /* 0x0043da00 */
-    (void *)BaseObject_typeinfo, (void *)704, (void *)GameObject_typeinfo, (void *)704, (void *)Character_typeinfo, 0, (void *)QuadzillaFirstPersonArm_typeinfo, 0, 0, 0,
-};
-static const void *QuadzillaFirstPersonRightArm_typeinfo[2] = { "QuadzillaFirstPersonRightArm", QuadzillaFirstPersonRightArm_typeinfo_bases }; /* 0x0043da28 */
-static const void *QuadzillaFirstPersonLeftArm_typeinfo_bases[] = { /* 0x0043da50 */
-    (void *)BaseObject_typeinfo, (void *)696, (void *)GameObject_typeinfo, (void *)696, (void *)Character_typeinfo, 0, (void *)QuadzillaFirstPersonArm_typeinfo, 0, 0, 0,
-};
-static const void *QuadzillaFirstPersonLeftArm_typeinfo[2] = { "QuadzillaFirstPersonLeftArm", QuadzillaFirstPersonLeftArm_typeinfo_bases }; /* 0x0043da78 */
-s64 BaseObject_RefCount(struct BaseObject *);
-void GameObject_DumpHierarchy(struct GameObject *, char const *, unsigned int, int);
-int GameObject_HandleEvent(struct GameObject *, int);
-int GameObject_HandlePacket(struct GameObject *, int, int, int, int, int);
-int GameObject_KeyUp(struct GameObject *, int, int);
-void GameObject_Kill(struct GameObject *);
-int GameObject_LostFocus(struct GameObject *);
-void GameObject_OnActivate(struct GameObject *);
-void GameObject_OnDeactivate(struct GameObject *);
-int GameObject_RenderPost3D(struct GameObject *);
-int GameObject_Restore(struct GameObject *);
-int GameObject_Slot13(struct GameObject *);
-int GameObject_TickInactive(struct GameObject *, float);
-void *QuadzillaFirstPersonRightArm_vtable[] = { /* 0x0045fae0 */
-    (void *)QuadzillaFirstPersonRightArm_typeinfo, 0, (void *)QuadzillaFirstPersonRightArm_dtor,
-    (void *)QuadzillaFirstPersonRightArm_Loaded, (void *)QuadzillaFirstPersonRightArm_BuildIK,
-    (void *)QuadzillaFirstPersonArm_Render3D, (void *)QuadzillaFirstPersonArm_Tick,
-};
-void *QuadzillaFirstPersonRightArm_vtable_2c0[] = { /* 0x0045fafc */
-    (void *)QuadzillaFirstPersonRightArm_typeinfo, (void *)-704,
-    (void *)QuadzillaFirstPersonRightArm_GameObjectDtor, (void *)BaseObject_AddRef,
-    (void *)GameObject_Release, (void *)BaseObject_RefCount, (void *)GameObject_Deactivate,
-    (void *)GameObject_DeactivateTree, (void *)GameObject_Activate, (void *)GameObject_ActivateTree,
-    (void *)GameObject_OnDeactivate, (void *)GameObject_OnActivate, (void *)GameObject_Self,
-    (void *)GameObject_TickInactive, (void *)QuadzillaFirstPersonRightArm_TickThunk,
-    (void *)GameObject_Slot13, (void *)GameObject_PrepareGeom, (void *)GameObject_RenderPre3D,
-    (void *)QuadzillaFirstPersonRightArm_Render3DThunk, (void *)GameObject_RenderPost3D,
-    (void *)GameObject_Pause, (void *)GameObject_LostFocus, (void *)GameObject_Restore,
-    (void *)GameObject_HandleEvent, (void *)GameObject_KeyUp, (void *)GameObject_KeyDown,
-    (void *)GameObject_HandlePacket, (void *)GameObject_Kill, (void *)GameObject_DumpHierarchy,
-};
-void *QuadzillaFirstPersonLeftArm_vtable[] = { /* 0x0045fb70 */
-    (void *)QuadzillaFirstPersonLeftArm_typeinfo, 0, (void *)QuadzillaFirstPersonLeftArm_dtor,
-    (void *)QuadzillaFirstPersonLeftArm_Loaded, (void *)QuadzillaFirstPersonLeftArm_BuildIK,
-    (void *)QuadzillaFirstPersonArm_Render3D, (void *)QuadzillaFirstPersonArm_Tick,
-};
-void *QuadzillaFirstPersonLeftArm_vtable_2b8[] = { /* 0x0045fb8c */
-    (void *)QuadzillaFirstPersonLeftArm_typeinfo, (void *)-696,
-    (void *)QuadzillaFirstPersonLeftArm_GameObjectDtor, (void *)BaseObject_AddRef, (void *)GameObject_Release,
-    (void *)BaseObject_RefCount, (void *)GameObject_Deactivate, (void *)GameObject_DeactivateTree,
-    (void *)GameObject_Activate, (void *)GameObject_ActivateTree, (void *)GameObject_OnDeactivate,
-    (void *)GameObject_OnActivate, (void *)GameObject_Self, (void *)GameObject_TickInactive,
-    (void *)QuadzillaFirstPersonLeftArm_TickThunk, (void *)GameObject_Slot13, (void *)GameObject_PrepareGeom,
-    (void *)GameObject_RenderPre3D, (void *)QuadzillaFirstPersonLeftArm_Render3DThunk,
-    (void *)GameObject_RenderPost3D, (void *)GameObject_Pause, (void *)GameObject_LostFocus,
-    (void *)GameObject_Restore, (void *)GameObject_HandleEvent, (void *)GameObject_KeyUp,
-    (void *)GameObject_KeyDown, (void *)GameObject_HandlePacket, (void *)GameObject_Kill,
-    (void *)GameObject_DumpHierarchy,
-};
-void *QuadzillaFirstPersonArm_vtable[] = {    /* 0x0045fc00 */
-    (void *)QuadzillaFirstPersonArm_typeinfo, 0, (void *)QuadzillaFirstPersonArm_dtor,
-    (void *)QuadzillaFirstPersonArm_Loaded, (void *)QuadzillaFirstPersonArm_BuildIK,
-    (void *)QuadzillaFirstPersonArm_Render3D, (void *)QuadzillaFirstPersonArm_Tick,
-};
-void *QuadzillaFirstPersonArm_vtable_2a8[] = { /* 0x0045fc1c */
-    (void *)QuadzillaFirstPersonArm_typeinfo, (void *)-680, (void *)QuadzillaFirstPersonArm_GameObjectDtor,
-    (void *)BaseObject_AddRef, (void *)GameObject_Release, (void *)BaseObject_RefCount,
-    (void *)GameObject_Deactivate, (void *)GameObject_DeactivateTree, (void *)GameObject_Activate,
-    (void *)GameObject_ActivateTree, (void *)GameObject_OnDeactivate, (void *)GameObject_OnActivate,
-    (void *)GameObject_Self, (void *)GameObject_TickInactive, (void *)QuadzillaFirstPersonArm_TickThunk,
-    (void *)GameObject_Slot13, (void *)GameObject_PrepareGeom, (void *)GameObject_RenderPre3D,
-    (void *)QuadzillaFirstPersonArm_Render3DThunk, (void *)GameObject_RenderPost3D, (void *)GameObject_Pause,
-    (void *)GameObject_LostFocus, (void *)GameObject_Restore, (void *)GameObject_HandleEvent,
-    (void *)GameObject_KeyUp, (void *)GameObject_KeyDown, (void *)GameObject_HandlePacket,
-    (void *)GameObject_Kill, (void *)GameObject_DumpHierarchy,
-};
+    if (self->throttleMask != NULL)
+        Mem_Free(self->throttleMask, kFile, 236);
+    if (self->brakeMask != NULL)
+        Mem_Free(self->brakeMask, kFile, 237);
+}
+
+/* made by the compiler from the classes
+   0x0045fae0 __vt__28QuadzillaFirstPersonRightArm
+   0x0045fb70 __vt__27QuadzillaFirstPersonLeftArm
+   0x0045fc00 __vt__23QuadzillaFirstPersonArm
+   0x00314010 (16 B) QuadzillaFirstPersonArm_Render3D_thunk680
+   0x00314020 (16 B) QuadzillaFirstPersonArm_Tick_thunk680
+   0x00314030 (16 B) QuadzillaFirstPersonArm_dtor_thunk680
+   0x00314040 (16 B) QuadzillaFirstPersonArm_Render3D_thunk696
+   0x00314050 (16 B) QuadzillaFirstPersonArm_Tick_thunk696
+   0x00314060 (16 B) QuadzillaFirstPersonLeftArm_dtor_thunk696
+   0x00314070 (16 B) QuadzillaFirstPersonArm_Render3D_thunk704
+   0x00314080 (16 B) QuadzillaFirstPersonArm_Tick_thunk704
+   0x00314090 (16 B) QuadzillaFirstPersonRightArm_dtor_thunk704
+*/

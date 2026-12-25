@@ -21,6 +21,7 @@
 #include "curated/light.h"                /* LightManager_ShadeNormals */
 #include "curated/vec4_make.h"
 #include "curated/v4.h"
+#include "curated/vu0_ops.h"
 
 /* the vector header's per-TU block (unused here; dynamically initialised: the original's __sinit) */
 static V4 s_origin = V4(0.0f, 0.0f, 0.0f, 1.0f);     /* 0x004864a0 (not used) */
@@ -279,27 +280,6 @@ Particle *Particle_ctor(Particle *self)
     VU0_SET_DEFAULT(&self->vel);
     return self;
 }
-
-#ifdef __MWERKS__
-/* p->xyz += v->xyz * *k (VU0; the scale read through its address) */
-#define VU0_ADD_SCALED(k, v, p) \
-    __asm__ __volatile__( \
-    "lw $8, 0(%0)\n" \
-    "lqc2 $vf1, 0(%2)\n" \
-    "lqc2 $vf2, 0(%1)\n" \
-    "qmtc2 $8, $vf4\n" \
-    "vmulx.xyz $vf5, $vf2, $vf4x\n" \
-    "vadd.xyz $vf1, $vf1, $vf5\n" \
-    "sqc2 $vf1, 0(%2)\n" \
-    : : "r"(k), "r"(v), "r"(p) : "$8", "memory")
-#else
-#define VU0_ADD_SCALED(k, v, p) \
-    do { \
-        (p)->x += (v)->x * *(k); \
-        (p)->y += (v)->y * *(k); \
-        (p)->z += (v)->z * *(k); \
-    } while (0)
-#endif
 
 /* a geometry's material (inlined) */
 static inline PSXSurfaceMaterial *Particles_MaterialOf(const PSXSurfaceGeometry *g)
@@ -668,32 +648,6 @@ static inline void Particles_Frame(Vec4 m[4], const Vec4 *pos, const Vec4 *up, c
     VU0_BASIS_C(m, &x, &y, &z, pos, 1, 1);
 }
 
-#ifdef __MWERKS__
-/* the view matrix into vf1..vf4, kept for PARTICLES_VIEW_Z (VU0) */
-#define PARTICLES_VIEW_LOAD(m) \
-    __asm__ __volatile__( \
-    "lqc2 $vf1, 0(%0)\n" \
-    "lqc2 $vf2, 16(%0)\n" \
-    "lqc2 $vf3, 32(%0)\n" \
-    "lqc2 $vf4, 48(%0)\n" \
-    : : "r"(m) : "memory")
-/* *out = the view depth (z) of v through the loaded matrix (VU0) */
-#define PARTICLES_VIEW_Z(out, v) \
-    __asm__ __volatile__( \
-    "lqc2 $vf5, 0(%1)\n" \
-    "vmulax.wxyz $ACC, $vf1, $vf5x\n" \
-    "vmadday.wxyz $ACC, $vf2, $vf5y\n" \
-    "vmaddaz.wxyz $ACC, $vf3, $vf5z\n" \
-    "vmaddw.wxyz $vf6, $vf4, $vf0w\n" \
-    "vaddz.x $vf6, $vf0, $vf6z\n" \
-    "qmfc2 $8, $vf6\n" \
-    "sw $8, 0(%0)\n" \
-    : : "r"(out), "r"(v) : "$8", "memory")
-#else
-#define PARTICLES_VIEW_LOAD(m) ((void)0)
-#define PARTICLES_VIEW_Z(out, v) (*(out) = view[0].z * (v)->x + view[1].z * (v)->y + view[2].z * (v)->z + view[3].z)
-#endif
-
 /* 0x00144ac0 (1228 B) vtable slot 14: the material's pass, the particles
    in front of the camera bucketed by depth (far buckets first), and the
    quad's corners lit as a camera-facing quad 100 ft ahead */
@@ -727,11 +681,11 @@ int Particles_PrepareGeom(Particles *self)
     self->minBucket = 0x7fffffff;
     self->maxBucket = 0;
     self->frameStamp++;
-    PARTICLES_VIEW_LOAD(view);
+    VU0_LOADMAT(view);
     self->field_1d0 = 0;
     for (i = 0; i < self->count; i++) {
         p = self->particles[i];
-        PARTICLES_VIEW_Z(&z, &p->pos);
+        VU0_LOADED_DEPTH(&z, view, &p->pos);
         if (!(z < 16777000.0f))
             continue;
         FTOI_STORE(n, z * scale);
@@ -926,37 +880,11 @@ void Particles_BuildPackets(Particles *self)
                 if (p->props & PEP_FADES) {
                     alpha = base * (1.0f - p->age * p->invLife);
                 } else if (p->props & PEP_FADE_NON_LINEAR) {
-#ifdef __MWERKS__
-                    /* (the original's VU0: (h / w)^3 through Q) */
+                    /* the age, thinned by (height / width)^3 */
                     float *pb = &base;
                     float *pa = &alpha;
 
-                    asm {
-                        lw $t0, 60(p)
-                        lw $t1, 56(p)
-                        lwc1 $f1, 44(p)
-                        lwc1 $f2, 52(p)
-                        lwc1 $f3, 0(pb)
-                        qmtc2 $t0, $vf1
-                        qmtc2 $t1, $vf2
-                        vmul.x $vf3, $vf1, $vf1
-                        vmul.x $vf4, $vf2, $vf2
-                        vmul.x $vf3, $vf3, $vf1
-                        vmul.x $vf4, $vf4, $vf2
-                        vdiv $Q, $vf3x, $vf4x
-                        vwaitq
-                        vaddq.x $vf5, $vf0, $Q
-                        qmfc2 $t0, $vf5
-                        mtc1 $t0, $f5
-                        mul.s $f4, $f1, $f2
-                        mul.s $f4, $f4, $f3
-                        mul.s $f4, $f4, $f5
-                        swc1 $f4, 0(pa)
-                    }
-#else
-                    alpha = p->age * p->invLife * base *
-                            ((p->height * p->height * p->height) / (p->width * p->width * p->width));
-#endif
+                    VU0_FADE_BY_SHAPE(pa, p, pb);
                 } else if (p->props & PEP_FOG) {
                     FogParticleEmitter *fog = (FogParticleEmitter *)p->owner;
                     Vec4 *eye = CAM_VEC(g_renderer->camera, CAM_POS);

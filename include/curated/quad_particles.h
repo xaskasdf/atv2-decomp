@@ -52,7 +52,7 @@ void  QuadRearTireDustParticleEmitter_Copy(QuadRearTireDustParticleEmitter *self
                                            const QuadRearTireDustParticleEmitter *src,
                                            s32 withPos);                        /* 0x001d9700 */
 void  QuadRearTireDustParticleEmitter_SetSurface(QuadRearTireDustParticleEmitter *self,
-                                                 const Vec4 *pos, s32 surface, float f); /* 0x001d9840 */
+                                                 Vec4Arg pos, s32 surface, float f); /* 0x001d9840 */
 
 /* QuadDirtChunkParticleEmitter (vtable 0x455c00 : MassParticleEmitter,
    0x850 B) and QuadDirtSprayParticleEmitter (vtable 0x455b60, the same):
@@ -67,13 +67,13 @@ QuadDirtParticleEmitter *QuadDirtChunkParticleEmitter_ctor(QuadDirtParticleEmitt
                                                            int active);         /* 0x001d9f10 */
 QuadDirtParticleEmitter *QuadDirtChunkParticleEmitter_dtor(QuadDirtParticleEmitter *self,
                                                            short flag);         /* 0x001da120 */
-void  QuadDirtChunkParticleEmitter_SetSurface(QuadDirtParticleEmitter *self, const Vec4 *pos,
+void  QuadDirtChunkParticleEmitter_SetSurface(QuadDirtParticleEmitter *self, Vec4Arg pos,
                                               s32 surface);                     /* 0x001da200 */
 QuadDirtParticleEmitter *QuadDirtSprayParticleEmitter_ctor(QuadDirtParticleEmitter *self,
                                                            int active);         /* 0x001da380 */
 QuadDirtParticleEmitter *QuadDirtSprayParticleEmitter_dtor(QuadDirtParticleEmitter *self,
                                                            short flag);         /* 0x001da550 */
-void  QuadDirtSprayParticleEmitter_SetSurface(QuadDirtParticleEmitter *self, const Vec4 *pos,
+void  QuadDirtSprayParticleEmitter_SetSurface(QuadDirtParticleEmitter *self, Vec4Arg pos,
                                               s32 surface);                     /* 0x001da630 */
 
 /* QuadSmokeParticleEmitter (vtable 0x455ac0 : ParticleEmitter, 0x660 B):

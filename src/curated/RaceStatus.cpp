@@ -22,6 +22,7 @@
 #include "curated/psx_render.h"         /* Mem_*, memset */
 #include "curated/vec4_make.h"
 #include "curated/v4.h"                 /* V4: the vector class */
+#include "curated/float_ops.h"
 
 extern float sqrtf(float x);                                                    /* sqrt.s */
 extern float fabsf(float x);                                                    /* abs.s */
@@ -75,17 +76,7 @@ static inline float Vec4_Distance(const Vec4 *a, const Vec4 *b)
 /* v at length 1, its w kept (VU0 RSQRT; inlined) */
 static inline void Vec4_Normalize(Vec4 *r, const Vec4 *v)
 {
-#ifdef __MWERKS__
     VU0_NORMALIZE(r, v);
-#else
-    float d = v->x * v->x + v->y * v->y + v->z * v->z;
-    float k = d > 0.0f ? 1.0f / SQRTF(d) : 3.4028235e38f;
-
-    r->x = v->x * k;
-    r->y = v->y * k;
-    r->z = v->z * k;
-    r->w = v->w;
-#endif
 }
 
 /* RSF_OVER unless a player (or a peer playing) still races; done the
@@ -814,13 +805,11 @@ int RaceStatus_Begin(RaceStatus *self)
    on the track (one the track won't take: NULL, left in the list, as the
    original) */
 GateClass *RaceStatus_AddGate(RaceStatus *self, float f70, float height, float f78, float range,
-                              s32 kind, const Vec4 *pos, const Vec4 *dir, const Vec4 *size)
+                              s32 kind, Vec4Arg p, Vec4Arg d, Vec4Arg s)
 {
-    Vec4 p, d, s;
     GateClass *g;
     void *mem;
 
-    VEC4_COPY_SQD3(&p, pos, &d, dir, &s, size);
     if (self->gateTail == NULL)
         return NULL;
     mem = Mem_New(0x90, kFile, 658);
@@ -861,14 +850,12 @@ int RaceStatus_RemoveGate(RaceStatus *self, GateClass *gate)
 
 /* 0x002487c0 (236 B) a trigger (as AddGate's gate, not on the track) */
 GateClass *RaceStatus_AddTrigger(RaceStatus *self, float f70, float height, float f78,
-                                 float range, s32 kind, const Vec4 *pos, const Vec4 *dir,
-                                 const Vec4 *size)
+                                 float range, s32 kind, Vec4Arg p, Vec4Arg d,
+                                 Vec4Arg s)
 {
-    Vec4 p, d, s;
     GateClass *g;
     void *mem;
 
-    VEC4_COPY_SQD3(&p, pos, &d, dir, &s, size);
     if (self->triggerTail == NULL)
         return NULL;
     mem = Mem_New(0x90, kFile, 721);
@@ -2181,13 +2168,12 @@ int RaceStatus_ClearTricks(RaceStatus *self, RaceRecord *rec)
     return 1;
 }
 
-/* a value brought down to a multiple of step, and to the nearest one:
-   the original's inline asm (the quotient kept in $f5) */
+/* a value brought down to a multiple of step, and to the nearest one */
 static inline float Float_FloorTo(float value, float step)
 {
     float r;
 
-    asm { div.s $f5, value, step; cvt.w.s $f5, $f5; cvt.s.w $f5, $f5; mul.s r, $f5, step }
+    FLOOR_TO_VAR(r, value, step);
     return r;
 }
 
@@ -2195,7 +2181,7 @@ static inline float Float_RoundTo(float value, float step)
 {
     float r;
 
-    asm { div.s $f5, value, step; lui $v0, 0x3f00; mtc1 $v0, $f0; add.s $f5, $f0, $f5; cvt.w.s $f5, $f5; cvt.s.w $f5, $f5; mul.s r, $f5, step }
+    ROUND_TO_VAR(r, value, step);
     return r;
 }
 

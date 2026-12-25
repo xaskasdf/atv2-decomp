@@ -35,6 +35,7 @@
 #include "curated/game_random.h"        /* rand */
 #include "curated/psx_render.h"         /* Mem_*, snprintf, strcpy, g_materialTable */
 #include "curated/v4.h"
+#include "curated/float_ops.h"
 
 extern "C" int   stricmp(const char *a, const char *b);                             /* FUN_0036f6b0 */
 extern "C" char *strncpy(char *dst, const char *src, u32 n);                        /* 0x00370160 */
@@ -54,7 +55,7 @@ extern void  SoultreeObject_Invalidate(SoultreeObject *self);                  /
 extern int   PSXRenderableObject_Render3D(void *self);                          /* 0x001b2390 */
 extern void  SoultreeObject_InsertInSpace(SoultreeNode *self, void *space, s32 mode); /* 0x00168080 */
 extern void  SoultreeObject_GetTreeBounds(SoultreeNode *self, Vec4 *center, Vec4 *half); /* 0x00167a00 */
-extern void  SoultreeObject_SetPositionVal(SoultreeNode *self, const Vec4 *p);  /* 0x001657c0 */
+extern void  SoultreeObject_SetPositionVal(SoultreeNode *self, Vec4Arg p);  /* 0x001657c0 */
 extern void  SoultreeObject_SetOrientation(SoultreeNode *self, const Vec4 *fwd, const Vec4 *up,
                                            s32 mode, s32 keep, s32 exact);      /* 0x00164dd0 */
 extern void  Terrain_GetGround(struct Terrain *self, Vec4 *pos, Vec4 *normal, s32 unused,
@@ -128,41 +129,22 @@ static inline void Vec4_Default(Vec4 *v)
 
 static inline float Dot3(const Vec4 *a, const Vec4 *b)
 {
-#ifdef __MWERKS__
     float r_;
 
     VU0_DOT3_TO(r_, a, b);
     return r_;
-#else
-    return a->x * b->x + a->y * b->y + a->z * b->z;
-#endif
 }
 
 /* xyz scaled to unit length (vrsqrt) */
 static inline void Normalize3(Vec4 *v)
 {
-#ifdef __MWERKS__
     VU0_NORMALIZE(v, v);
-#else
-    float k = 1.0f / SQRTF(Dot3(v, v));
-
-    v->x = v->x * k;
-    v->y = v->y * k;
-    v->z = v->z * k;
-#endif
 }
 
 /* a x b, w 0 (vopmula/vopmsub) */
 static inline void Cross3(Vec4 *out, const Vec4 *a, const Vec4 *b)
 {
-#ifdef __MWERKS__
     VU0_CROSS(out, a, b);
-#else
-    out->x = a->y * b->z - a->z * b->y;
-    out->y = a->z * b->x - a->x * b->z;
-    out->z = a->x * b->y - a->y * b->x;
-    out->w = 0.0f;
-#endif
 }
 
 /* the texture drawn at LOD 10 (inlined) */
@@ -2247,7 +2229,7 @@ int RunwayLights_Tick(RunwayLights *self, float dt)
     self->pos.z += step.z;
     Terrain_GetGround(self->terrain, &self->pos, &normal, 0, NULL);
     self->pos.y += 1.5f;
-    SoultreeObject_SetPositionVal((SoultreeNode *)self, &self->pos);
+    SoultreeObject_SetPositionVal((SoultreeNode *)self, VEC4_ARG(&self->pos));
     SoultreeObject_SetOrientation((SoultreeNode *)self, &self->dir, &normal, 1, 0, 0);
     return GameObject_Tick(&self->base.base.node.go, dt);
 }
@@ -2660,10 +2642,6 @@ static inline void Compass_Spot(QuadzillaCompass *self, const Vec4 *heading, Vec
     *x = self->center.x + dist * *s;
     *y = self->center.y - dist * *c;
 }
-
-/* min(a, b) stored straight into dst (the FMIN asm on a named local) */
-#define FMIN_TO(dst, a, b) \
-    __asm__ __volatile__("min.s $f8, %0, %1\n" "nop\n" "swc1 $f8, 0(%2)\n" : : "f"(a), "f"(b), "r"(&(dst)) : "memory")
 
 /* 0x002e6e80 (1780 B) vtable slot 16: when drawn, the dial turned to the
    player's heading, the needle, the active racers' icons and the targets'
@@ -3789,7 +3767,7 @@ int MarkerLights_Tick(MarkerLights *self, float dt)
     a = 3.1415927f * (self->time / 0.9f);
     Vec4_Default(&up);
     *(V4 *)&up = *(const V4 *)&self->up * FastCos(a) + *(const V4 *)&self->side * FastSin(a);
-    SoultreeObject_SetPositionVal((SoultreeNode *)self, &self->pos);
+    SoultreeObject_SetPositionVal((SoultreeNode *)self, VEC4_ARG(&self->pos));
     SoultreeObject_SetOrientation((SoultreeNode *)self, &self->dir, &up, 1, 0, 0);
     if (self->scale != 1.0f) {
         self->base.base.node.local[0].x *= self->scale;
@@ -4494,6 +4472,8 @@ void *QuadzillaHillScoreHud_vtable[] = {      /* 0x0045ea10 */
     (void *)GameObject_KeyUp, (void *)GameObject_KeyDown, (void *)GameObject_HandlePacket,
     (void *)GameObject_Kill, (void *)GameObject_DumpHierarchy, (void *)QuadzillaOverlay_Place,
 };
+void *MarkerLights_vtable[] = {               /* 0x0045ea90 */
+    (void *)MarkerLights_typeinfo, 0 };
 void *MarkerLights_vtable_8[] = {             /* 0x0045ea98 */
     (void *)MarkerLights_typeinfo, (void *)-8, (void *)MarkerLights_GO_dtor, (void *)BaseObject_AddRef,
     (void *)GameObject_Release, (void *)BaseObject_RefCount, (void *)SoultreeObject_DeactivateThunk,
@@ -4588,6 +4568,8 @@ void *QuadzillaRadar_vtable[] = {             /* 0x0045ede0 */
     (void *)GameObject_KeyDown, (void *)GameObject_HandlePacket, (void *)GameObject_Kill,
     (void *)GameObject_DumpHierarchy, (void *)QuadzillaRadar_Place,
 };
+void *RunwayLights_vtable[] = {               /* 0x0045ee60 */
+    (void *)RunwayLights_typeinfo, 0 };
 void *RunwayLights_vtable_8[] = {             /* 0x0045ee68 */
     (void *)RunwayLights_typeinfo, (void *)-8, (void *)RunwayLights_GO_dtor, (void *)BaseObject_AddRef,
     (void *)GameObject_Release, (void *)BaseObject_RefCount, (void *)SoultreeObject_DeactivateThunk,
@@ -4608,6 +4590,8 @@ void *RunwayLights_vtable_8[] = {             /* 0x0045ee68 */
     (void *)PSXRenderableObject_IsVisible, (void *)PSXRenderableObject_virtual_46,
     (void *)RunwayLights_Render3D, (void *)RunwayLights_Tick,
 };
+void *HeadingArrow_vtable[] = {               /* 0x0045ef30 */
+    (void *)HeadingArrow_typeinfo, 0 };
 void *HeadingArrow_vtable_8[] = {             /* 0x0045ef38 */
     (void *)HeadingArrow_typeinfo, (void *)-8, (void *)HeadingArrow_GO_dtor, (void *)BaseObject_AddRef,
     (void *)GameObject_Release, (void *)BaseObject_RefCount, (void *)SoultreeObject_DeactivateThunk,

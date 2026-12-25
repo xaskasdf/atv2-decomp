@@ -28,6 +28,7 @@
 #include "curated/light.h"                      /* LightManager_FindByType */
 #include "curated/vec4_make.h"
 #include "curated/v4.h"                 /* V4: the vector class */
+#include "curated/vu0_ops.h"
 
 extern int   Particles_Render3D(Particles *self);                               /* 0x001457b0 (vtable slot 16) */
 extern float PolyCos(float x);                                                  /* 0x001ab0e0 */
@@ -36,9 +37,9 @@ extern float FastAcos(float x);                                                 
 extern float fmodf(float x, float y);                                           /* 0x003694d8 */
 extern float sqrtf(float x);                                                    /* sqrt.s, rsqrt.s */
 extern float fabsf(float x);                                                    /* abs.s */
-extern float g_dat_004083a8;                    /* 2: the dust's sway speed */
-extern float g_dat_004083b0;                    /* pi / 2: the dust's sway rate */
-extern float g_dat_004083b8;                    /* 0.5: the sun's part of the water's colour */
+float g_dat_004083a8 = 2.0f;                        /* 0x004083a8 the dust's sway speed */
+float g_dat_004083b0 = 1.57079637f;                 /* 0x004083b0 pi / 2: the dust's sway rate */
+float g_dat_004083b8 = 0.5f;                        /* 0x004083b8 the sun's part of the water's colour */
 
 #define QPM_VTABLE              (QuadzillaParticleManager_vtable)
 #define DUST_VTABLE             (QuadRearTireDustParticleEmitter_vtable)
@@ -93,17 +94,7 @@ static inline float Dot3(const Vec4 *a, const Vec4 *b)
 /* a x b, w 0 (VU0 OPMULA, OPMSUB) (inlined) */
 static inline void Cross3(Vec4 *out, const Vec4 *a, const Vec4 *b)
 {
-#ifdef __MWERKS__
     VU0_CROSS(out, a, b);
-#else
-    Vec4 r;
-
-    r.x = a->y * b->z - a->z * b->y;
-    r.y = a->z * b->x - a->x * b->z;
-    r.z = a->x * b->y - a->y * b->x;
-    r.w = 0.0f;
-    *out = r;
-#endif
 }
 
 /* the frame set base + surface (1 .. 7), else base (a switch, inlined) */
@@ -279,14 +270,12 @@ void QuadRearTireDustParticleEmitter_Copy(QuadRearTireDustParticleEmitter *self,
 
 /* 0x001d9840 (380 B) the position, and on a new surface its frame set */
 void QuadRearTireDustParticleEmitter_SetSurface(QuadRearTireDustParticleEmitter *self,
-                                                const Vec4 *pos, s32 surface, float f)
+                                                Vec4Arg p, s32 surface, float f)
 {
     ParticleEmitter *pe = &self->base;
     ParticleFrameSet *fs;
-    Vec4 p;
-    VEC4_COPY_SQD(&p, pos);
 
-    ParticleEmitter_SetPosition(pe, &p);
+    ParticleEmitter_SetPosition(pe, VEC4_ARG(&p));
     self->field_220 = f;
     if (self->surface == surface)
         return;
@@ -457,15 +446,13 @@ QuadDirtParticleEmitter *QuadDirtChunkParticleEmitter_Init(QuadDirtParticleEmitt
 }
 
 /* 0x001da200 (360 B) the position, and on a new surface its frame set */
-void QuadDirtChunkParticleEmitter_SetSurface(QuadDirtParticleEmitter *self, const Vec4 *pos,
+void QuadDirtChunkParticleEmitter_SetSurface(QuadDirtParticleEmitter *self, Vec4Arg p,
                                              s32 surface)
 {
     ParticleEmitter *pe = &self->base.base;
     ParticleFrameSet *fs;
-    Vec4 p;
-    VEC4_COPY_SQD(&p, pos);
 
-    ParticleEmitter_SetPosition(pe, &p);
+    ParticleEmitter_SetPosition(pe, VEC4_ARG(&p));
     if (self->surface == surface)
         return;
     fs = SurfaceFrameSet(pe, FS_DIRT_CHUNK, surface);
@@ -554,15 +541,13 @@ QuadDirtParticleEmitter *QuadDirtSprayParticleEmitter_Init(QuadDirtParticleEmitt
 
 /* 0x001da630 (368 B) the position (gravity 2), and on a new surface its
    frame set */
-void QuadDirtSprayParticleEmitter_SetSurface(QuadDirtParticleEmitter *self, const Vec4 *pos,
+void QuadDirtSprayParticleEmitter_SetSurface(QuadDirtParticleEmitter *self, Vec4Arg p,
                                              s32 surface)
 {
     ParticleEmitter *pe = &self->base.base;
     ParticleFrameSet *fs;
-    Vec4 p;
-    VEC4_COPY_SQD(&p, pos);
 
-    ParticleEmitter_SetPosition(pe, &p);
+    ParticleEmitter_SetPosition(pe, VEC4_ARG(&p));
     pe->gravity = 2.0f;
     if (self->surface == surface)
         return;
@@ -1021,33 +1006,7 @@ int QuadWaterSprayParticleEmitter_Emit(QuadWaterSprayParticleEmitter *self, floa
                 const Vec4 *pd = &self->dir;    /* (hoisted by the back end, after the ring's) */
                 /* (VU0) the position on the ring; the speed's part by the place in
                    the fan, (half - |half - min(i + quarter, half)|) / half */
-                asm volatile {
-                    swc1 place, cI.x
-                    lqc2 $vf1, 0(pv)
-                    lqc2 $vf2, 0(pd)
-                    lqc2 $vf3, 0(po)
-                    lqc2 $vf4, cQuarter
-                    lqc2 $vf5, cRise
-                    lqc2 $vf6, cSpread
-                    lqc2 $vf7, cHalf
-                    lqc2 $vf8, cRadius
-                    lqc2 $vf9, cI
-                    vmul.xyz $vf16, $vf1, $vf8
-                    vadd.xyz $vf17, $vf3, $vf16
-                    sqc2 $vf17, 0(part)
-                    vadd.x $vf18, $vf9, $vf4
-                    vmini.x $vf19, $vf18, $vf7
-                    vsub.x $vf20, $vf7, $vf19
-                    vabs.x $vf21, $vf20
-                    vsub.x $vf22, $vf7, $vf21
-                    vdiv $Q, $vf22x, $vf7x
-                    vwaitq
-                    vmulq.xz $vf23, $vf6, $Q
-                    vmul.xz $vf1, $vf1, $vf23
-                    vmulq.y $vf1, $vf5, $Q
-                    vadd.xyz $vf1, $vf1, $vf2
-                    sqc2 $vf1, 0(pv)
-                }
+                VU0_RING_FAN(part, pv, pd, po, place, cI, cQuarter, cRise, cSpread, cHalf, cRadius);
 
                 if (!(self->randIndex < 12))
                     self->randIndex = 0;

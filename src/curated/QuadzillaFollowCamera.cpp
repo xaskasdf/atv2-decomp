@@ -57,32 +57,13 @@ static inline void Vec4_Default(Vec4 *v)
 /* v / |v|, w kept (VU0 RSQRT) (inlined) */
 static inline void Normalized(Vec4 *out, const Vec4 *v)
 {
-#ifdef __MWERKS__
     VU0_NORMALIZE(out, v);
-#else
-    float k = RSQRTF(1.0f, v->x * v->x + v->y * v->y + v->z * v->z);
-
-    out->x = k * v->x;
-    out->y = v->y * k;
-    out->z = v->z * k;
-    out->w = v->w;
-#endif
 }
 
 /* a x b, w 0 (VU0 OPMULA, OPMSUB) (inlined) */
 static inline void Cross3(Vec4 *out, const Vec4 *a, const Vec4 *b)
 {
-#ifdef __MWERKS__
     VU0_CROSS(out, a, b);
-#else
-    Vec4 r;
-
-    r.x = a->y * b->z - a->z * b->y;
-    r.y = a->z * b->x - a->x * b->z;
-    r.z = a->x * b->y - a->y * b->x;
-    r.w = 0.0f;
-    *out = r;
-#endif
 }
 
 /* the angle within -pi .. pi, once (inlined) */
@@ -112,19 +93,14 @@ QuadzillaFollowCamera *QuadzillaFollowCamera_ctor(QuadzillaFollowCamera *self)
 /* 0x00319b70 (160 B) the ground and water, the presets ("FollowCamPresets.pb"
    for the event's screen layout, else count of them or copyFrom's; a
    reverse speed of 5); the heights. 0 when the presets cannot be had */
-int QuadzillaFollowCamera_Init(QuadzillaFollowCamera *self, const Vec4 *pos, void *space,
+int QuadzillaFollowCamera_Init(QuadzillaFollowCamera *self, Vec4Arg p, void *space,
                                s32 count, const FollowPreset *presets, struct Terrain *terrain,
                                struct Water *water, SimpleFollowCam *copyFrom, float fovTime,
                                float maxHeight, float rollTime, float minHeight)
 {
-    Vec4 p;
-    Vec4 *pp = &p;                          /* the copy's `this`, passed on */
-
-    VEC4_COPY_SQD(pp, pos);
-
     self->terrain = terrain;
     self->water = water;
-    if (!SimpleFollowCam_Init(&self->base, pp, space, count, presets, "FollowCamPresets.pb", 0,
+    if (!SimpleFollowCam_Init(&self->base, &p, space, count, presets, "FollowCamPresets.pb", 0,
                               EVENT_LAYOUT(), copyFrom, fovTime, rollTime, 5.0f))
         return 0;
     self->minHeight = minHeight;
@@ -173,11 +149,9 @@ int QuadzillaFollowCamera_CheckPos(QuadzillaFollowCamera *self, Vec4 *pos, s32 a
 
 /* 0x00319d50 (180 B) vtable slot 9: 0.6 of how far the ground is above p,
    else the last offset decaying */
-float QuadzillaFollowCamera_GroundOffset(QuadzillaFollowCamera *self, const Vec4 *p)
+float QuadzillaFollowCamera_GroundOffset(QuadzillaFollowCamera *self, Vec4Arg q)
 {
-    Vec4 q;
 
-    VEC4_COPY_SQ(&q, p);
     Vec4 ground;
     static float s_decay = 0.02f;    /* 0x004b7ec0, guarded (gp-0x7958) */
 
@@ -199,7 +173,7 @@ struct Vec4ToLocal : Vec4 {
 struct FollowPosition : V4 {
     FollowPosition(QuadzillaFollowCamera *c, const Vec4 *offset, const Vec4 *tpos, s32 reversing) : V4(V4_UNSET)
     {
-        QuadzillaFollowCamera_GetPosition(this, c, offset, tpos, reversing);
+        QuadzillaFollowCamera_GetPosition(this, c, VEC4_ARG(offset), VEC4_ARG(tpos), reversing);
     }
 };
 
@@ -355,11 +329,10 @@ void QuadzillaFollowCamera_GetLookAt(Vec4 *ret, QuadzillaFollowCamera *self, con
    (reversing, longer the faster the quad backs: by its backward speed
    over 33) */
 Vec4 *QuadzillaFollowCamera_GetPosition(Vec4 *ret, QuadzillaFollowCamera *self,
-                                        const Vec4 *offset, const Vec4 *tpos, s32 reversing)
+                                        Vec4Arg c, Vec4Arg p, s32 reversing)
 {
     SimpleFollowCam *sfc = &self->base;
-    Vec4 c, p, local;
-    VEC4_COPY_SQD2(&c, offset, &p, tpos);
+    Vec4 local;
     float d, k;
 
     if (reversing && PRESET(self)->lookBack == 0) {

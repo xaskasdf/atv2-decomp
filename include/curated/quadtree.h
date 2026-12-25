@@ -34,6 +34,7 @@ __attribute__((aligned(16)))           /* the original type (by-value copies: lq
                                           another, unaligned 4-float type our headers call Vec4 too */
 #endif
 Vec4;
+#include "curated/vec4_arg.h"
 #endif
 
 typedef struct NodePool NodePool;       /* fixed-size element pool (psx_render.h) */

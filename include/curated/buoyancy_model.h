@@ -50,7 +50,7 @@ BuoyancyModel *BuoyancyModel_SetBody(BuoyancyModel *self, PhysicsRigidBody *body
 void  BuoyancyModel_SetParams(BuoyancyModel *self, float maxDepth, float fastStiffness,
                               float fastDamping, float stiffness, float damping,
                               float fastSpeed, float drag);                     /* 0x0033da90 */
-void  BuoyancyModel_AddPoint(BuoyancyModel *self, const Vec4 *p,
+void  BuoyancyModel_AddPoint(BuoyancyModel *self, Vec4Arg p,
                              struct SoultreeNode *node);                        /* 0x0033dbd0 */
 int   BuoyancyModel_Step(BuoyancyModel *self, float dt);                        /* 0x0033dd90 */
 

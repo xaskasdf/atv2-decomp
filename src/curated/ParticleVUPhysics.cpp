@@ -44,7 +44,7 @@ extern int   DIntr(void);                                                       
 extern int   EIntr(void);                                                       /* 0x00362e28 */
 
 extern u32   g_dat_00408360;                    /* the data the tables' entries take */
-extern s32   g_dat_00408390;                    /* the particles are drawn */
+s32 g_dat_00408390 = 1;                             /* 0x00408390 the particles are drawn */
 extern s32   g_terrainSync;                     /* 0x00489030: sync the frame around the draw */
 extern s32   g_stringTableMiss;                 /* 0x004a2520: set when a name is not found */
 extern volatile u32 g_timer0Overflows;          /* 0x00488f38 */
@@ -95,7 +95,7 @@ ParticleVUPhysics *ParticleVUPhysics_ctor(ParticleVUPhysics *volatile self)
             VU0_SET_DEFAULT(p);
             p++;
         } while (p < (end = PVU_V4(u0) + 2));
-        __asm__ __volatile__("sqc2 $vf0, 0(%0)" : : "r"(end) : "memory");   /* scale, right after the array */
+        VU0_STORE_DEFAULT(end);   /* scale, right after the array */
     }
     VU0_SET_DEFAULT(PVU_V4(groundX));
     DmaRenderItem_ctor(&self->header);

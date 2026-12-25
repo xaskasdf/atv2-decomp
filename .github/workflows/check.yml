@@ -22,8 +22,9 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 tools/check_repo.py
+      - run: python3 tools/test_ops.py
 
-  # the compiler and the bytes without source come from a private repository. Never run this on pull_request:
+  # the game's compilers and the RSA key come from a private repository. Never run this on pull_request:
   # it would run a stranger's code next to them. Nothing it builds is uploaded or cached.
   full:
     if: github.repository == 'xaskasdf/atv2-decomp' && github.event_name != 'pull_request'
@@ -40,13 +41,20 @@ jobs:
           ssh-key: ${{ secrets.BUILD_INPUTS_KEY }}
           persist-credentials: false
           path: build/inputs
-      - name: Compiler and wibo
+      - name: Compilers and wibo
         run: |
           (cd build/inputs && sha256sum -c SHA256SUMS)
-          mkdir -p compiler/mwcps2-3.0.3-020716 ~/bin
+          mkdir -p compiler/mwcps2-3.0.3-020716 compiler/mwcps2-2.3-991202 ~/bin
           cp build/inputs/mwccps2.exe compiler/mwcps2-3.0.3-020716/
+          cp build/inputs/mwccmips.exe compiler/mwcps2-2.3-991202/
           curl -fsSL --retry 3 -o ~/bin/wibo https://github.com/decompals/wibo/releases/download/1.3.0/wibo-x86_64
           echo "450e321223362a4c09ddc8606f9d6a5722965c290661be20012a4933740dd3c3  $HOME/bin/wibo" | sha256sum -c
           chmod +x ~/bin/wibo
+          mkdir -p inputs && cp build/inputs/rsa_key.bin inputs/
+          sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends libc6-i386
+          sh tools/get_compilers.sh
+          python3 tools/derive_compiler.py
       - name: Build the executable and compare its hash
-        run: python3 tools/link_map.py build/inputs/externals.bin build/ci/SCUS_972.11
+        run: python3 tools/link_map.py build/ci/SCUS_972.11
+      - name: The same with a new RSA key
+        run: KEY=generated python3 tools/link_map.py build/ci/own_key.elf

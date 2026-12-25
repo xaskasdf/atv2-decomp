@@ -90,16 +90,7 @@ static inline void Vec4_Default(Vec4 *v)
 /* v / |v|, w kept (VU0 RSQRT) (inlined) */
 static inline void Normalized(Vec4 *out, const Vec4 *v)
 {
-#ifdef __MWERKS__
     VU0_NORMALIZE(out, v);
-#else
-    float k = RSQRTF(1.0f, v->y * v->y + v->x * v->x + v->z * v->z);
-
-    out->x = k * v->x;
-    out->y = v->y * k;
-    out->z = v->z * k;
-    out->w = v->w;
-#endif
 }
 
 /* a x b, w 0 (VU0 OPMULA, OPMSUB) (inlined) */

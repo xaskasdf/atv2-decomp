@@ -11,6 +11,7 @@
 #include "curated/vu0.h"
 #include "curated/keyframe.h"
 #include "curated/v4.h"
+#include "curated/float_ops.h"
 
 extern float FastSin(float x);                                                  /* 0x001aafe0 */
 extern float FastAcosPrecise(float x);                                          /* 0x001ab720 */
@@ -86,7 +87,7 @@ QuatTables *QuatTables_ctor(QuatTables *self)
     if (lenSq == 0.0f) { \
         *(axis) = s_origin; \
     } else { \
-        { float r_; __asm__ __volatile__("rsqrt.s $f8, %1, %2\n" "swc1 $f8, 0(%0)\n" : : "r"(&r_), "f"(1.0f), "f"(lenSq) : "memory"); k = r_; } \
+        { float r_; RSQRTF_STORE(&r_, 1.0f, lenSq); k = r_; } \
         (axis)->x = (axis)->x * k; \
         (axis)->y = (axis)->y * k; \
         (axis)->z = (axis)->z * k; \

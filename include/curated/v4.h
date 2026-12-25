@@ -48,7 +48,7 @@ struct V4 : Vec4 {
    functions below keep the plain V4 (SpringCollisionModel_ApplyForce,
    QuadzillaCameraWreck_GetView against MarkerLights_SetTarget) */
 struct V4M : V4 {
-    V4M() : V4(V4_UNSET) { __asm__ __volatile__("sqc2 $vf0, %0\n" : "=m"(*(Vec4 *)this)); }
+    V4M() : V4(V4_UNSET) { VU0_STORE_DEFAULT_M(*(Vec4 *)this); }
 };
 
 /* a V4 whose default constructor holds the store of vf0 itself, one inline
@@ -58,7 +58,7 @@ struct V4M : V4 {
    vectors the original colours in the order of their first use
    (DynamicRayCollisionObject_GetBounds, BBT_CapsuleWalk's edges) */
 struct V4D : V4 {
-    V4D() : V4(V4_UNSET) { __asm__ __volatile__("sqc2 $vf0, 0(%0)\n" : : "r"(this) : "memory"); }
+    V4D() : V4(V4_UNSET) { VU0_STORE_DEFAULT(this); }
     V4D &operator=(const V4 &o) { *(Vec4 *)this = o; return *this; }
 };
 

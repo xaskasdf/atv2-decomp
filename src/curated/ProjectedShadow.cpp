@@ -59,49 +59,19 @@ static inline void Vec4_Default(Vec4 *v)
 /* v / |v|, w kept (VU0 RSQRT) (inlined) */
 static inline void Normalized(Vec4 *out, const Vec4 *v)
 {
-#ifdef __MWERKS__
     VU0_NORMALIZE(out, v);
-#else
-    float k = RSQRTF(1.0f, v->x * v->x + v->y * v->y + v->z * v->z);
-
-    out->x = v->x * k;
-    out->y = v->y * k;
-    out->z = v->z * k;
-    out->w = v->w;
-#endif
 }
 
 /* a x b, w 0 (VU0 OPMULA, OPMSUB) (inlined) */
 static inline void Cross3(Vec4 *out, const Vec4 *a, const Vec4 *b)
 {
-#ifdef __MWERKS__
-    VU0_CROSS2(out, a, b);
-#else
-    Vec4 r;
-
-    r.x = a->y * b->z - a->z * b->y;
-    r.y = a->z * b->x - a->x * b->z;
-    r.z = a->x * b->y - a->y * b->x;
-    r.w = 0.0f;
-    *out = r;
-#endif
+    VU0_CROSS(out, a, b);
 }
 
 /* v.x m[0] + v.y m[1] + v.z m[2], w 1 (a direction; VU0) */
 static inline void Mat_RotateVec(Vec4 *out, const Vec4 *v, const Vec4 *m)
 {
-#ifdef __MWERKS__
     VU0_ROTATE(out, v, m);
-#else
-    Vec4 a = *v;
-    Vec4 r;
-
-    r.x = m[0].x * a.x + m[1].x * a.y + m[2].x * a.z;
-    r.y = m[0].y * a.x + m[1].y * a.y + m[2].y * a.z;
-    r.z = m[0].z * a.x + m[1].z * a.y + m[2].z * a.z;
-    r.w = 1.0f;
-    *out = r;
-#endif
 }
 
 /* a direction rotated by m: v taken by value, the result built in a
@@ -118,52 +88,20 @@ static inline void Mat_RotateV(Vec4 *out, Vec4 v, const Vec4 *m)
 /* the same plus m[3] (a point), w 1 */
 static inline void Mat_TransformPoint(Vec4 *out, const Vec4 *v, const Vec4 *m)
 {
-#ifdef __MWERKS__
     VU0_TRANSFORM(out, v, m);
-#else
-    Vec4 a = *v;
-    Vec4 r;
-
-    r.x = m[0].x * a.x + m[1].x * a.y + m[2].x * a.z + m[3].x;
-    r.y = m[0].y * a.x + m[1].y * a.y + m[2].y * a.z + m[3].y;
-    r.z = m[0].z * a.x + m[1].z * a.y + m[2].z * a.z + m[3].z;
-    r.w = 1.0f;
-    *out = r;
-#endif
 }
 
 /* the identity (VU0: vf0 and its rotations) */
 static inline void Mat_Identity(Vec4 *m)
 {
-#ifdef __MWERKS__
     VU0_IDENTITY(m);
-#else
-    m[0].x = 1.0f; m[0].y = 0.0f; m[0].z = 0.0f; m[0].w = 0.0f;
-    m[1].x = 0.0f; m[1].y = 1.0f; m[1].z = 0.0f; m[1].w = 0.0f;
-    m[2].x = 0.0f; m[2].y = 0.0f; m[2].z = 1.0f; m[2].w = 0.0f;
-    m[3].x = 0.0f; m[3].y = 0.0f; m[3].z = 0.0f; m[3].w = 1.0f;
-#endif
 }
 
 /* rows a times b: out[i] = a[i].x b[0] + a[i].y b[1] + a[i].z b[2] +
    a[i].w b[3], all four components (VU0) */
 static inline void Mat_Mul(Vec4 *out, const Vec4 *a, const Vec4 *b)
 {
-#ifdef __MWERKS__
     VU0_MATMUL(out, a, b);
-#else
-    Vec4 r[4];
-    s32 i;
-
-    for (i = 0; i < 4; i++) {
-        r[i].x = a[i].x * b[0].x + a[i].y * b[1].x + a[i].z * b[2].x + a[i].w * b[3].x;
-        r[i].y = a[i].x * b[0].y + a[i].y * b[1].y + a[i].z * b[2].y + a[i].w * b[3].y;
-        r[i].z = a[i].x * b[0].z + a[i].y * b[1].z + a[i].z * b[2].z + a[i].w * b[3].z;
-        r[i].w = a[i].x * b[0].w + a[i].y * b[1].w + a[i].z * b[2].w + a[i].w * b[3].w;
-    }
-    for (i = 0; i < 4; i++)
-        out[i] = r[i];
-#endif
 }
 
 /* 0x001fa140 (52 B) */

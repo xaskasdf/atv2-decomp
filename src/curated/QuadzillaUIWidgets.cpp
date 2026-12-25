@@ -70,7 +70,7 @@ extern void  SoultreeObject_SetOrientation(SoultreeNode *self, const Vec4 *fwd, 
                                            s32 mode, s32 keep, s32 exact);      /* 0x00164dd0 */
 extern void  SoultreeObject_GetAxesIn(SoultreeNode *self, SoultreeNode *space, Vec4 *fwd,
                                       Vec4 *up);                                /* 0x00165420 */
-extern void  SoultreeObject_SetPositionVal(SoultreeNode *self, const Vec4 *p);  /* 0x001657c0 */
+extern void  SoultreeObject_SetPositionVal(SoultreeNode *self, Vec4Arg p);  /* 0x001657c0 */
 extern void  SoultreeObject_GetPositionIn(SoultreeNode *self, SoultreeNode *space, Vec4 *p); /* 0x00165af0 */
 extern void  SoultreeObject_SetLocalMatrix(SoultreeNode *self, const Vec4 *m);  /* 0x00165c40 */
 extern void  SoultreeObject_GetMatrixIn(SoultreeNode *self, SoultreeNode *space, Vec4 *m); /* 0x00165cd0 */
@@ -2159,7 +2159,7 @@ int QuadzillaUIWidgetSoultreeCharacter_Load(QuadzillaUIWidgetSoultreeCharacter *
             g_ = self->character->vbase;
         GameObject_AddChild(&self->base.base, g_, (u32)-1);
     }
-    SoultreeObject_SetPositionVal(self->character->model, &self->position);
+    SoultreeObject_SetPositionVal(self->character->model, VEC4_ARG(&self->position));
     SoultreeObject_SetOrientation(self->character->model, &self->look, &self->up, 1, 0, 0);
     strcpy(self->motionName, self->character->motions[0].motion->name);
     self->current = Character_FindEntry(self->character, MotionLibrary_Find(g_motionLibrary, self->motionName,
@@ -2204,7 +2204,7 @@ int QuadzillaUIWidgetSoultreeCharacter_Load(QuadzillaUIWidgetSoultreeCharacter *
         Vec4_Default(&fwd);
         Vec4_Default(&up);
         SoultreeObject_GetAxesIn(bone, NULL, &fwd, &up);        /* not used (as the original) */
-        SoultreeObject_SetPositionVal(self->dependants[i]->model, &pos);
+        SoultreeObject_SetPositionVal(self->dependants[i]->model, VEC4_ARG(&pos));
         SoultreeObject_SetOrientation(self->dependants[i]->model, &self->look, &self->up, 1, 0, 0);
         strcpy(name, self->dependantName[i]);
         {
@@ -2330,7 +2330,7 @@ void QuadzillaUIWidgetSoultreeCharacter_Animate(QuadzillaUIWidgetSoultreeCharact
         pos.x += w.x;
         pos.y += w.y;
         pos.z += w.z;
-        SoultreeObject_SetPositionVal(self->dependants[i]->model, &pos);
+        SoultreeObject_SetPositionVal(self->dependants[i]->model, VEC4_ARG(&pos));
         if (self->hasTranslation[i] == 0) {
             Vec4_Default(&fwd);
             Vec4_Default(&up);

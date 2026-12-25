@@ -76,16 +76,7 @@ int Mat4_Invert(Vec4 *dst, const Vec4 *src)
         return 0;
     inv = 1.0f / det;
     Mat4_Adjoint(dst, src, 1);
-#ifdef __MWERKS__
     VU0_MatScale(dst, inv);
-#else
-    for (i = 0; i < 4; i++) {
-        dst[i].x = dst[i].x * inv;
-        dst[i].y = dst[i].y * inv;
-        dst[i].z = dst[i].z * inv;
-        dst[i].w = dst[i].w * inv;
-    }
-#endif
     return 1;
 }
 
@@ -107,25 +98,7 @@ void Mat_RotationZ(Vec4 *m, float angle)
 /* out = a x b for a rigid a (rows 0-2 without their w; VU0) */
 static inline void Mat_MulRigid(Vec4 *out, const Vec4 *a, const Vec4 *b)
 {
-#ifdef __MWERKS__
     VU0_MATMUL_RIGID(out, a, b);
-#else
-    Vec4 r[4];
-    s32  i;
-
-    for (i = 0; i < 3; i++) {
-        r[i].x = a[i].x * b[0].x + a[i].y * b[1].x + a[i].z * b[2].x;
-        r[i].y = a[i].x * b[0].y + a[i].y * b[1].y + a[i].z * b[2].y;
-        r[i].z = a[i].x * b[0].z + a[i].y * b[1].z + a[i].z * b[2].z;
-        r[i].w = a[i].x * b[0].w + a[i].y * b[1].w + a[i].z * b[2].w;
-    }
-    r[3].x = a[3].x * b[0].x + a[3].y * b[1].x + a[3].w * b[3].x + a[3].z * b[2].x;
-    r[3].y = a[3].x * b[0].y + a[3].y * b[1].y + a[3].w * b[3].y + a[3].z * b[2].y;
-    r[3].z = a[3].x * b[0].z + a[3].y * b[1].z + a[3].z * b[2].z + a[3].w * b[3].z;
-    r[3].w = a[3].x * b[0].w + a[3].y * b[1].w + a[3].z * b[2].w + a[3].w * b[3].w;
-    for (i = 0; i < 4; i++)
-        out[i] = r[i];
-#endif
 }
 
 /* 0x00325c10 (312 B) the view from pos with the axes x, y, z: the move

@@ -46,7 +46,7 @@ float Noise1(float arg)
         Noise_Init();
     }
     t = (float)N + arg;
-    FTOI_STORE_F(s_cell, t);
+    FTOI_STORE_S(s_cell, t);
     bx0 = s_cell & BM;
     bx1 = (bx0 + 1) & BM;
     rx0 = t - (float)s_cell;

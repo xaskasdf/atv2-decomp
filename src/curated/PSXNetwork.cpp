@@ -258,8 +258,9 @@ void PSXNetwork_LoadInet(PSXNetwork *self)
 {
     if (!(SBIT_OF(self->flags, 0, 0))) {
         LoadModule("INET.IRX");
-        LoadModuleArgs("NETCNF.IRX", 0x54, "icon=cdrom0:\\NETCONF\\SETAPP\\SYS_NET.ICO;1", NULL);
-        LoadModuleArgs("INETCTL.IRX", 0x12, "-verbose", NULL);
+        LoadModuleArgs("NETCNF.IRX", 0x54, "icon=cdrom0:\\NETCONF\\SETAPP\\SYS_NET.ICO;1\0"
+                       "iconsys=cdrom0:\\NETCONF\\SETAPP\\ICON.SYS;1", NULL);
+        LoadModuleArgs("INETCTL.IRX", 0x12, "-verbose\0-no_auto", NULL);
         SBIT_OF(self->flags, 0, 0) = 1;
     }
 }

@@ -366,8 +366,8 @@ typedef struct QuadVehicle {
 
 QuadVehicle *QuadVehicle_ctor(QuadVehicle *self, int active);                  /* 0x001dc9a0 */
 QuadVehicle *QuadVehicle_dtor(QuadVehicle *self, short flag);                  /* 0x001dcbe0 */
-QuadVehicle *QuadVehicle_Init(QuadVehicle *self, const char *name, const Vec4 *pos,
-                              const Vec4 *dir, const Vec4 *vel, const Vec4 *spin,
+QuadVehicle *QuadVehicle_Init(QuadVehicle *self, const char *name, Vec4Arg pos,
+                              Vec4Arg dir, Vec4Arg vel, Vec4Arg spin,
                               struct Terrain *terrain, struct Water *water,
                               SoultreeNode *model);                             /* 0x001dcc70 */
 void  QuadVehicle_Place(QuadVehicle *self, const Vec4 *pos, const Vec4 *dir,

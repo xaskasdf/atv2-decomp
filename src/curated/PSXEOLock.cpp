@@ -127,6 +127,8 @@ AutoLock *AutoLock_dtor(AutoLock *self, short flag)
 /* the vtables (the original's compiler-made tables, as data from tools/gen_vtables.py: typeinfo, offset
    to top, the slots) */
 static const void *EOLock_typeinfo[2] = { "EOLock", 0 };              /* 0x004475f0 */
+void *EOLock_vtable[4] = {                    /* 0x00460da0 pure */
+    (void *)EOLock_typeinfo, 0, 0, 0 };
 static const void *PSXEOLock_typeinfo_bases[] = {            /* 0x004475f8 */
     (void *)EOLock_typeinfo, 0, 0, 0,
 };

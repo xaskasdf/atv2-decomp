@@ -22,6 +22,7 @@
 #include "curated/age_manager.h"
 #include "curated/vec4_make.h"
 #include "curated/v4.h"
+#include "curated/mmi_ops.h"
 
 /* the vector header's per-TU block (unused here; dynamically initialised: the original's __sinit) */
 static V4 s_origin = V4(0.0f, 0.0f, 0.0f, 1.0f);     /* 0x00489110 (not used) */
@@ -77,7 +78,10 @@ typedef struct TerrainDetail {
 } TerrainDetail;
 
 extern TerrainDetail *g_terrainDetailTable;     /* 0x0048a1b8: 0x00404d30 */
-extern TerrainDetail g_terrainDetails[];         /* 0x00404d30 the detail settings */
+TerrainDetail g_terrainDetails[10] = {           /* 0x00404d30 the detail settings */
+    { 7, 4096, 0, 1 }, { 6, 2048, 0, 1 }, { 5, 1024, 0, 1 }, { 4, 1024, 0, 1 }, { 4, 1024, 0, 1 },
+    { 3, 512, 0, 1 },  { 3, 512, 0, 1 },  { 2, 512, 0, 1 },  { 2, 256, 0, 1 },  { 1, 256, 0, 1 },
+};
 extern s32   g_terrainDetailValue;              /* 0x00404d18 */
 extern s32   g_texSequential;                   /* 0x00489000: the textures come from a ".tri" */
 extern s32   g_terrainTexWidth;                 /* 0x00475f00 the last texture's width */
@@ -600,7 +604,6 @@ DmaTag *Terrain_BuildSetupPacket(Terrain *self)
    frame is synced while g_terrainSync is set */
 int Terrain_Render3D(Terrain *self)
 {
-    u8     *setup;
     Camera *cam;
     float   k;
     Vec4   *p;
@@ -616,36 +619,26 @@ int Terrain_Render3D(Terrain *self)
     static u32 s_unused2 = 0;                               /* 0x00489188, guarded */
     (void)s_unused;
     (void)s_unused2;
-    setup = (u8 *)self->setupPacket;
     cam = g_renderer->camera;
-    p = (Vec4 *)(setup + 0x170);
-    asm {
-        lq $t0, 256(cam)
-        lq $t1, 272(cam)
-        lq $t2, 288(cam)
-        lq $t3, 304(cam)
-        sq $t0, 0(p)
-        sq $t1, 16(p)
-        sq $t2, 32(p)
-        sq $t3, 48(p)
-    }
+    p = (Vec4 *)((u8 *)self->setupPacket + 0x170);
+    Mat44_CopyT(p, (u8 *)cam + 0x100);
     k = 1.0f / self->scale;
-    asm { addiu p, p, 64 }
+    p += 4;
     p->x = CAM_F32(cam, 0x140);
     p->y = CAM_F32(cam, 0x154);
     p->z = CAM_F32(cam, 0x168);
     p->w = CAM_F32(cam, 0x344);
-    asm { addiu p, p, 16 }
+    p++;
     p->x = CAM_F32(cam, 0x170);
     p->y = CAM_F32(cam, 0x174);
     p->z = CAM_F32(cam, 0x178);
     p->w = CAM_F32(cam, 0x348);
-    asm { addiu p, p, 16 }
+    p++;
     p->x = CAM_F32(cam, 0x180) * k;
     p->y = CAM_F32(cam, 0x184) * k;
     p->z = CAM_F32(cam, 0x188) * k;
     p->w = 0.0f;
-    asm { addiu p, p, 16 }
+    p++;
     p->x = 2e-05f * self->scale;
     p->y = -(16.0f * k);
     p->z = g_renderer->vuConstZ * k;

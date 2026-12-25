@@ -2,7 +2,7 @@
 
 Compiles every curated TU (src/curated/<TU>.cpp, the ones config/units.txt
 registers) with the original compiler (MWCC: the repo's default flags plus
--Cpp_exceptions off; C++ mode by the .cpp extension) and compares each function that carries a
+-Cpp_exceptions off; C++ mode by the .cpp extension; zlib's units with their own: tools/zlib_units.py) and compares each function that carries a
 `/* 0x00ADDR (SIZE B` header against the ELF:
 
   exact      same size, every word equal once the relocated immediates are
@@ -17,10 +17,11 @@ registers) with the original compiler (MWCC: the repo's default flags plus
   size_diff  different size
   missing    no compiled symbol for it (inlined, or a name mismatch)
 
+`form` says how the function is written: the rule is category() in tools/asm_share.py.
+
 `similarity` compares the instruction sequence by opcode class only
 (registers and immediates ignored), 0..1, as a hint of how far off it is.
 
-Run in ~/atv2decomp/matching:
     python3 tools/curated_baseline.py [TU ...]
 Writes config/curated_baseline.csv and prints a summary per TU.
 """
@@ -29,15 +30,22 @@ import collections
 import csv
 import difflib
 import glob
+import hashlib
 import os
 import re
 import struct
+import shutil
 import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import asm_share  # noqa: E402
 import build  # noqa: E402
+import objcache  # noqa: E402
+import progress  # noqa: E402
+import cxx_names  # noqa: E402
+import zlib_units  # noqa: E402
 
 OUT_DIR = os.environ.get('OUT_DIR', 'build/obj')
 # The repo's default flags plus -Cpp_exceptions off: the original was built
@@ -57,11 +65,22 @@ FLAGS = ['-c', '-O3,p', '-opt', 'intrinsics', '-inline', 'level=8', '-nosyspath'
 MWCC = os.path.join(build.COMPILER_DIR, 'mwccps2.exe')
 
 hdr = re.compile(r'^/\* 0x00([0-9a-f]{6}) \((\d+) B')
+MADE = re.compile(r'^   0x00([0-9a-f]{6}) \((\d+) B\) (\w+)$')          # a thunk, in the list after a class
+member = re.compile(r'^(?:[A-Za-z_][\w \*&]*[ \*&])?(\w+)::(~?)(\w+)\s*\(')
 fdef = re.compile(r'^[A-Za-z_][\w \*&:<>,]*?\b(\w+)\s*\(')
 
 
 def registered_tus():
     return open('config/units.txt').read().split()
+
+
+def unit_source(tu):
+    return zlib_units.source(tu) if zlib_units.is_unit(tu) else 'src/curated/%s.cpp' % tu
+
+
+def unit_functions(tu):
+    """[(name, addr, size)] of a unit: from its comments, for zlib from config/zlib.csv"""
+    return zlib_units.functions(tu) if zlib_units.is_unit(tu) else curated_functions('src/curated/%s.cpp' % tu)
 
 
 def curated_functions(path):
@@ -73,6 +92,13 @@ def curated_functions(path):
         if m:
             pending = (int(m.group(1), 16), int(m.group(2)))
             continue
+        m = MADE.match(line)
+        if m:
+            out.append((m.group(3), int(m.group(1), 16), int(m.group(2))))
+        m = member.match(line)
+        if pending and m:
+            out.append(('%s_%s' % (m.group(1), 'dtor' if m.group(2) else m.group(3)),) + pending)
+            pending = None
         if pending and line and not line.startswith((' ', '\t', '/*', '#', '*', '{')):
             m = fdef.match(line)
             # 'struct X *Name(...)' returns a struct pointer: a definition, not a declaration
@@ -81,6 +107,52 @@ def curated_functions(path):
                 out.append((m.group(1), pending[0], pending[1]))
             pending = None
     return out
+
+
+def compiler(tu):
+    return (zlib_units.COMPILER, zlib_units.FLAGS) if zlib_units.is_unit(tu) else (MWCC, FLAGS)
+
+
+def cached(tu):
+    """where the cache has the object for the unit's source as it is now"""
+    program, flags = compiler(tu)
+    return objcache.key(unit_source(tu), [f[2:] for f in flags if f.startswith('-I')], flags,
+                        objcache.file_hash(program)) + '.o'
+
+
+def need_objects(tus, obj_dir):
+    """stop unless every unit has its object, made from its source as it is now. Without this a comparison would
+    be about nothing, or about an older source"""
+    bad = []
+    for tu in tus:
+        obj, out = os.path.join(obj_dir, tu + '.o'), cached(tu)
+        if not os.path.isfile(obj):
+            bad.append(tu + ': no object')
+        elif not os.path.isfile(out) or objcache.file_hash(out) != objcache.file_hash(obj):
+            bad.append(tu + ': the object is not from the present source')
+    if bad or not tus:
+        sys.exit('%s: %d of %d objects are missing or old; run make\n%s' % (obj_dir, len(bad), len(tus), '\n'.join(bad[:20])))
+
+
+def compile_unit(tu, obj_dir):
+    """compile a unit, or take its object from the cache -> (whether it compiled, what the compiler said)"""
+    source, obj, out = unit_source(tu), os.path.join(obj_dir, tu + '.o'), cached(tu)
+    os.makedirs(objcache.CACHE, exist_ok=True)
+    if os.path.exists(obj):
+        os.remove(obj)
+    said = ''
+    if not os.path.exists(out):
+        tmp = '%s.%d.o' % (out, os.getpid())
+        program, flags = compiler(tu)
+        r = subprocess.run([build.WIBO, program] + flags + [source, '-o', tmp], capture_output=True, encoding='utf-8',
+                           errors='replace')
+        said = re.sub(r"### mwcc\w+\.exe Usage Warning:\n#   Environment variable 'MWCIncludes' not found\n", '',
+                      r.stdout + r.stderr).strip()
+        if r.returncode != 0 or not os.path.isfile(tmp):
+            return False, said or 'no object'
+        os.replace(tmp, out)
+    shutil.copyfile(out, obj)
+    return True, said
 
 
 def parse_obj(path):
@@ -115,7 +187,7 @@ def parse_obj(path):
         return out
     for j in range(0, symtab[5], symtab[9] or 16):
         st_name, st_value, st_size, st_info, _, st_shndx = struct.unpack_from('<IIIBBH', data, symtab[4] + j)
-        if st_info & 0xf != 2 or st_shndx not in text:
+        if st_info & 0xf not in (2, 13) or st_shndx not in text:         # 13: MWCC's own, a thunk for one
             continue
         o = strtab[4] + st_name
         name = data[o:data.index(b'\0', o)].decode()
@@ -123,7 +195,7 @@ def parse_obj(path):
         size = st_size or s[5]
         body = data[s[4] + st_value:s[4] + st_value + size]
         rel = {off - st_value: t for off, t in relocs[st_shndx].items() if st_value <= off < st_value + size}
-        base = name.split('__F')[0] if '__F' in name else name
+        base = cxx_names.plain(name)
         out.setdefault(base, (body, rel))
     return out
 
@@ -148,6 +220,10 @@ def trim_pad(orig, body, addr):
     return orig
 
 
+def hash_of(value):
+    return hashlib.sha256(repr(value).encode()).hexdigest()
+
+
 STARTS = None
 
 
@@ -168,9 +244,8 @@ def next_start(addr):
                     continue
                 st.add(a)
         for tu in registered_tus():
-            p = 'src/curated/%s.cpp' % tu
-            if os.path.exists(p):
-                st.update(a for n, a, z in curated_functions(p))
+            if os.path.exists(unit_source(tu)):
+                st.update(a for n, a, z in unit_functions(tu))
         STARTS = sorted(st)
     i = bisect.bisect_right(STARTS, addr)
     return STARTS[i] if i < len(STARTS) else None
@@ -195,59 +270,82 @@ def words(b):
     return [struct.unpack_from('<I', b, i)[0] for i in range(0, len(b) - len(b) % 4, 4)]
 
 
-def main():
-    tus = sys.argv[1:] or registered_tus()
-    os.makedirs(OUT_DIR, exist_ok=True)
-    elf = build.load_elf()
-    rows = []
-    errors = {}
-    for tu in tus:
-        obj = os.path.join(OUT_DIR, tu + '.o')
-        r = subprocess.run([build.WIBO, MWCC] + FLAGS + ['src/curated/%s.cpp' % tu, '-o', obj],
-                           capture_output=True, text=True)
-        out = (r.stdout + r.stderr).replace('### mwccps2.exe Usage Warning:\n#   Environment variable \'MWCIncludes\' not found\n', '')
-        funcs = curated_functions('src/curated/%s.cpp' % tu)
-        if r.returncode != 0 or not os.path.isfile(obj):
-            errors[tu] = out.strip()
-            for name, addr, size in funcs:
-                rows.append([tu, name, '0x%06x' % addr, size, '', 'compile_error', '', ''])
+def compare_unit(tu, obj, elf):
+    """a row for each function of a unit"""
+    funcs, forms, rows = unit_functions(tu), progress.unit_forms(tu), []
+    objf, share = parse_obj(obj), {} if zlib_units.is_unit(tu) else asm_share.counts(tu, unit_source(tu), *compiler(tu))
+    for name, addr, size in funcs:
+        if name not in objf:
+            rows.append([tu, name, '0x%06x' % addr, size, '', 'missing', '', '', forms.get(name, 'C')])
             continue
-        objf = parse_obj(obj)
-        for name, addr, size in funcs:
-            if name not in objf:
-                rows.append([tu, name, '0x%06x' % addr, size, '', 'missing', '', ''])
-                continue
-            body, rel = objf[name]
-            size0 = size
-            # the words up to the next 16-byte boundary: padding or a lost delay slot
-            orig = fit_orig(elf, addr, size, body)
-            size = len(orig)
-            ow, cw = words(orig), words(body)
-            sim = difflib.SequenceMatcher(None, [opclass(w) for w in ow], [opclass(w) for w in cw],
-                                          autojunk=False).ratio()
-            diff = ''
-            if len(body) == size:
-                bad = [i for i in range(len(ow)) if not build._words_match(ow[i], cw[i], 4 * i, rel)]
-                diff = len(bad)
-                if not bad:
-                    status = 'exact'
-                elif build.compare_function(elf, name, addr, size, body, rel):
-                    status = 'gate'
-                else:
-                    status = 'same_size'
+        body, rel = objf[name]
+        size0 = size
+        # the words up to the next 16-byte boundary: padding or a lost delay slot
+        orig = fit_orig(elf, addr, size, body)
+        size = len(orig)
+        ow, cw = words(orig), words(body)
+        oc, cc = [opclass(w) for w in ow], [opclass(w) for w in cw]
+        sim = 1.0 if oc == cc else difflib.SequenceMatcher(None, oc, cc, autojunk=False).ratio()
+        diff = ''
+        if len(body) == size:
+            bad = [i for i in range(len(ow)) if not build._words_match(ow[i], cw[i], 4 * i, rel)]
+            diff = len(bad)
+            if not bad:
+                status = 'exact'
             elif build.compare_function(elf, name, addr, size, body, rel):
                 status = 'gate'
             else:
-                status = 'size_diff'
-            rows.append([tu, name, '0x%06x' % addr, size0, len(body), status, diff, '%.3f' % sim])
+                status = 'same_size'
+        elif build.compare_function(elf, name, addr, size, body, rel):
+            status = 'gate'
+        else:
+            status = 'size_diff'
+        rows.append([tu, name, '0x%06x' % addr, size0, len(body), status, diff, '%.3f' % sim,
+                     progress.measured(forms.get(name, 'C'), cw, share.get(name))])
+    return rows
+
+
+def main(tus=()):
+    tus = list(tus) or registered_tus()
+    os.makedirs(OUT_DIR, exist_ok=True)
+    elf = build.load_elf()
+    next_start(0)
+    here = objcache.of_files('tools/curated_baseline.py', 'tools/build.py', 'tools/progress.py', 'tools/asm_share.py', 'tools/zlib_units.py',
+                             'tools/cxx_names.py', 'config/zlib.csv', build.ELF_PATH,
+                             *sorted(glob.glob('include/**/*.h', recursive=True))), hash_of(STARTS)
+    done_before, now = objcache.found('compared', here) or {}, {}
+
+    def compile_and_count(tu):
+        result = compile_unit(tu, OUT_DIR)
+        if result[0] and not zlib_units.is_unit(tu):
+            asm_share.counts(tu, unit_source(tu), *compiler(tu))
+        return result
+
+    def compared(tu, obj):
+        key = objcache.of_files(unit_source(tu), obj)
+        now[tu] = key, done_before[tu][1] if done_before.get(tu, ('',))[0] == key else compare_unit(tu, obj, elf)
+        return now[tu][1]
+    rows = []
+    errors = {}
+    for tu, (good, out) in zip(tus, objcache.each(compile_and_count, tus)):
+        obj = os.path.join(OUT_DIR, tu + '.o')
+        if not good:
+            errors[tu] = out
+            forms = progress.unit_forms(tu)
+            for name, addr, size in unit_functions(tu):
+                rows.append([tu, name, '0x%06x' % addr, size, '', 'compile_error', '', '', forms.get(name, 'C')])
+            continue
+        rows += compared(tu, obj)
         done = collections.Counter(r[5] for r in rows if r[0] == tu)
         print('%-36s %4d fns  exact %4d  gate %3d  same_size %4d  size_diff %4d  missing %3d' %
               (tu, sum(done.values()), done['exact'], done['gate'], done['same_size'],
                done['size_diff'], done['missing']), flush=True)
+    if any(done_before.get(tu) != x for tu, x in now.items()):
+        objcache.keep('compared', here, dict(done_before, **now))
     with open(os.environ.get('OUT_CSV', 'config/curated_baseline.csv'), 'w', newline='') as fo:
         w = csv.writer(fo, lineterminator='\n')
         w.writerow(['tu', 'function', 'address', 'size', 'compiled_size', 'status', 'diff_words',
-                    'similarity'])
+                    'similarity', 'form'])
         w.writerows(sorted(rows, key=lambda r: r[2]))
     with open(os.path.join(OUT_DIR, 'errors.txt'), 'w') as fo:
         for tu, e in errors.items():
@@ -264,7 +362,8 @@ def main():
               sum(1 for r in rows if r[7] != '' and r[5] not in ('exact',) and float(r[7]) >= 0.95))
     if errors:
         print('compile errors in:', ' '.join(sorted(errors)))
+    return rows, errors
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(bool(main(sys.argv[1:])[1]))

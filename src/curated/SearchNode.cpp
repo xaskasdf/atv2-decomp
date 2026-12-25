@@ -42,6 +42,7 @@ s32  g_drawPortals = 0;                         /* 0x004985a0 */
 s32  g_drawDepth = 0;                           /* 0x004985a8 */
 static s32 s_renderDepth = 0;                   /* 0x004985b0 Render's recursion */
 static s32 s_debugChannel = -1;                 /* 0x00404ff8 */
+s32 g_dat_00405000 = 1;                             /* 0x00405000 the search nodes' screen parts clip (PSXRenderableObject_IsVisible) */
 
 #define SM_CALL(m, slot)        VIRTUAL_CALL((m), vptr, (slot), void (*)(SearchMethod *))(m)
 
@@ -451,22 +452,7 @@ void SearchNode_ViewProjection(float l, float r, float b, float t, Vec4 *out)
     w = h;
     h *= CAM_F32(cam, 0x208);
     Mat_Frustum(w * l, w * r, h * b, h * t, CAM_F32(cam, 0x20c), CAM_F32(cam, 0x210), frustum, 0);
-#ifdef __MWERKS__
     VU0_MatMul(out, (const Vec4 *)((u8 *)cam + 0xc0), frustum);
-#else
-    const Vec4 *view = (const Vec4 *)((u8 *)cam + 0xc0);
-
-    for (i = 0; i < 4; i++) {                               /* VU0: row i of view x frustum */
-        out[i].x = frustum[0].x * view[i].x + frustum[1].x * view[i].y +
-                   frustum[2].x * view[i].z + frustum[3].x * view[i].w;
-        out[i].y = frustum[0].y * view[i].x + frustum[1].y * view[i].y +
-                   frustum[2].y * view[i].z + frustum[3].y * view[i].w;
-        out[i].z = frustum[0].z * view[i].x + frustum[1].z * view[i].y +
-                   frustum[2].z * view[i].z + frustum[3].z * view[i].w;
-        out[i].w = frustum[0].w * view[i].x + frustum[1].w * view[i].y +
-                   frustum[2].w * view[i].z + frustum[3].w * view[i].w;
-    }
-#endif
 }
 
 /* the vtables (the original's compiler-made tables, as data from tools/gen_vtables.py: typeinfo, offset

@@ -41,13 +41,13 @@ extern void  SoultreeObject_SetOrientation(SoultreeNode *self, const Vec4 *fwd, 
 extern void  SoultreeObject_GetLocalAxes(SoultreeNode *self, Vec4 *fwd, Vec4 *up); /* 0x00165330 */
 extern void  SoultreeObject_GetAxesIn(SoultreeNode *self, SoultreeNode *space, Vec4 *fwd,
                                       Vec4 *up);                                /* 0x00165420 */
-extern void  SoultreeObject_SetPositionVal(SoultreeNode *self, const Vec4 *p);  /* 0x001657c0 */
+extern void  SoultreeObject_SetPositionVal(SoultreeNode *self, Vec4Arg p);  /* 0x001657c0 */
 extern void  SoultreeObject_SetPosition(SoultreeObject *self, const Vec4 *p);   /* 0x00165800 */
 extern void  SoultreeObject_GetPosition(SoultreeNode *self, Vec4 *p);           /* 0x00165ad0 */
 extern void  SoultreeObject_SetLocalMatrix(SoultreeObject *self, const Vec4 *m); /* 0x00165c40 */
 extern void  SoultreeObject_GetLocal(SoultreeObject *self, Vec4 *m);            /* 0x00165ca0 */
 extern void  SoultreeObject_Rotate(SoultreeNode *self, const Vec4 *axis, float angle); /* 0x00165fc0 */
-extern void  SoultreeObject_SetAxisAngleV(SoultreeNode *self, const Vec4 *axis, float angle); /* 0x001662b0 */
+extern void  SoultreeObject_SetAxisAngleV(SoultreeNode *self, Vec4Arg axis, float angle); /* 0x001662b0 */
 extern void  SoultreeObject_InsertInSpace(SoultreeNode *self, void *space, s32 mode); /* 0x00168080 */
 extern void  SoultreeObject_RemoveFromSpace(SoultreeNode *self);                /* 0x00168180 */
 extern TextOverlay *TextOverlay_Init(TextOverlay *self, const char *font, const char *text,
@@ -148,32 +148,13 @@ static inline u32 Timer_Ms(void)
 /* a x b, w 0 (VU0 OPMULA, OPMSUB) (inlined) */
 static inline void Cross3(Vec4 *out, const Vec4 *a, const Vec4 *b)
 {
-#ifdef __MWERKS__
     VU0_CROSS(out, a, b);
-#else
-    Vec4 r;
-
-    r.x = a->y * b->z - a->z * b->y;
-    r.y = a->z * b->x - a->x * b->z;
-    r.z = a->x * b->y - a->y * b->x;
-    r.w = 0.0f;
-    *out = r;
-#endif
 }
 
 /* v / |v|, w kept (VU0 RSQRT) (inlined) */
 static inline void Normalized(Vec4 *out, const Vec4 *v)
 {
-#ifdef __MWERKS__
     VU0_NORMALIZE(out, v);
-#else
-    float k = 1.0f / SQRTF(v->x * v->x + v->y * v->y + v->z * v->z);
-
-    out->x = v->x * k;
-    out->y = v->y * k;
-    out->z = v->z * k;
-    out->w = v->w;
-#endif
 }
 
 /* a rotation (and position) from fwd (z) and up (y), as soultree.cpp's,
@@ -406,7 +387,7 @@ int UIWidgetSoultree_Tick(UIWidgetSoultree *self, float dt)
 void UIWidgetSoultree_Ready(UIWidgetSoultree *self)
 {
     UIWidget_Ready(&self->base);
-    SoultreeObject_SetPositionVal(&self->model->node, &self->position);
+    SoultreeObject_SetPositionVal(&self->model->node, VEC4_ARG(&self->position));
     SoultreeObject_SetOrientation(&self->model->node, &self->look, &self->up, 0, 1, 0);
 }
 
@@ -443,11 +424,11 @@ void UIWidgetSoultree_Spin(UIWidgetSoultree *self, float dt)
             self->angle -= TWO_PI;
         if (self->model != NULL) {
             Vec4_Set(&axis, 0.0f, 0.0f, 1.0f, 1.0f);
-            SoultreeObject_SetAxisAngleV(&self->model->node, &axis, self->angle);
+            SoultreeObject_SetAxisAngleV(&self->model->node, VEC4_ARG(&axis), self->angle);
         } else {
             /* (the same with no model: as the original) */
             Vec4_Set(&axis2, 0.0f, 0.0f, 1.0f, 1.0f);
-            SoultreeObject_SetAxisAngleV(&self->model->node, &axis2, self->angle);
+            SoultreeObject_SetAxisAngleV(&self->model->node, VEC4_ARG(&axis2), self->angle);
         }
     }
 }
@@ -520,7 +501,7 @@ int UIWidgetSoultreeLightweight_Tick(UIWidgetSoultreeLightweight *self, float dt
 void UIWidgetSoultreeLightweight_Ready(UIWidgetSoultreeLightweight *self)
 {
     UIWidget_Ready(&self->base);
-    SoultreeObject_SetPositionVal(&self->model->node, &self->position);
+    SoultreeObject_SetPositionVal(&self->model->node, VEC4_ARG(&self->position));
     SoultreeObject_SetOrientation(&self->model->node, &self->look, &self->up, 1, 0, 0);
 }
 
@@ -556,7 +537,7 @@ void UIWidgetSoultreeLightweight_Spin(UIWidgetSoultreeLightweight *self, float d
             self->angle -= TWO_PI;
         if (self->model != NULL) {
             Vec4_Set(&axis, 0.0f, 0.0f, 1.0f, 1.0f);
-            SoultreeObject_SetAxisAngleV(&self->model->node, &axis, self->angle);
+            SoultreeObject_SetAxisAngleV(&self->model->node, VEC4_ARG(&axis), self->angle);
         }
     }
 }
@@ -749,7 +730,7 @@ static inline void Character_Play(UIWidgetSoultreeCharacter *self, const char *m
 void UIWidgetSoultreeCharacter_Ready(UIWidgetSoultreeCharacter *self)
 {
     UIWidget_Ready(&self->base);
-    SoultreeObject_SetPositionVal(self->character->model, &self->position);
+    SoultreeObject_SetPositionVal(self->character->model, VEC4_ARG(&self->position));
     SoultreeObject_SetOrientation(self->character->model, &self->look, &self->up, 1, 0, 0);
     Character_Play(self, self->initialMotion);
 }
@@ -837,7 +818,10 @@ static inline TextOverlay *OverlayText_NewLine(UIWidgetOverlayText *self, s32 i,
 /* shown at alpha, steady, for good (the defaults) (inlined) */
 static inline void OverlayText_ShowLine(TextOverlay *t, s32 alpha)
 {
-    TextOverlay_Show(t, alpha, 0, 0xff, 0.0f, -1.0f, 1.0f, 0.0f, -1.0f, 1.0f, 0.0f, 0.0f, 0.0f,
+    float fadeDelay = -1.0f;                /* named: with a plain -1.0f the order of the arguments' moves
+                                               depends on how much the headers before this define */
+
+    TextOverlay_Show(t, alpha, 0, 0xff, 0.0f, -1.0f, 1.0f, 0.0f, fadeDelay, 1.0f, 0.0f, 0.0f, 0.0f,
                      0.0f);
 }
 

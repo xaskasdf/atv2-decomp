@@ -88,7 +88,7 @@ extern void Search_Update(SearchPlacement *p, SearchableObject *obj, const Vec4 
 extern SoultreeNode *PSXRenderableObject_ctor(SoultreeNode *self, int active);  /* FUN_001b10d0 */
 extern void SoultreeObject_GetPositionIn(SoultreeNode *self, SoultreeNode *space, Vec4 *p); /* 0x00165af0 */
 extern void SoultreeObject_GetPosition(SoultreeNode *self, Vec4 *p);             /* 0x00165ad0: local */
-extern void SoultreeObject_SetPositionVal(SoultreeNode *self, const Vec4 *p);    /* 0x001657c0 */
+extern void SoultreeObject_SetPositionVal(SoultreeNode *self, Vec4Arg p);    /* 0x001657c0 */
 extern void SoultreeObject_GetAxesIn(SoultreeNode *self, SoultreeNode *space, Vec4 *fwd,
                                      Vec4 *up);                                /* 0x00165420 */
 extern void SoultreeObject_SetPositionIn(SoultreeNode *self, SoultreeNode *space,
@@ -136,7 +136,7 @@ extern SpringCollisionDetectionModel *SpringCollisionDetectionModel_ctor(
 extern void SpringCollisionDetectionModel_Init(SpringCollisionDetectionModel *self,
                                                SpringCollisionModel *springs,
                                                struct Terrain *terrain, s32 dynamic, s32 fixed,
-                                               const Vec4 *origin, void *space); /* 0x00193830 */
+                                               Vec4Arg origin, void *space); /* 0x00193830 */
 extern void SpringCollisionDetectionModel_SetCollision(SpringCollisionDetectionModel *self,
                                                        CollisionObject *coll); /* 0x00193ac0 */
 
@@ -319,7 +319,7 @@ PhysicsObject *PhysicsObject_Create(PhysicsObject *self, Vec4 pos, Vec4 axisA,
     GameObject_AddChild(&self->base, UPCAST_M(self->model, go), 0);
     if (Vec4_EqualXYZ(&self->position, &s_origin))
         SoultreeObject_GetPosition(self->model, &self->position);
-    SoultreeObject_SetPositionVal(self->model, &s_origin);
+    SoultreeObject_SetPositionVal(self->model, VEC4_ARG(&s_origin));
     PhysicsObject_Init(self, detectArg, water, name, renderSpace, collisionSpace);
     return self;
 }
@@ -409,7 +409,7 @@ void PhysicsObject_Init(PhysicsObject *self, void *detectArg, void *water, const
         mem = (__typeof__(mem))SpringCollisionDetectionModel_ctor((SpringCollisionDetectionModel *)mem, 1);
     self->detection = (__typeof__(self->detection))mem;
     SpringCollisionDetectionModel_Init(self->detection, self->springs, (struct Terrain *)detectArg,
-                                       0, 0, &s_origin, NULL);
+                                       0, 0, VEC4_ARG(&s_origin), NULL);
     self->detection->field_64 = 1;
     SpringCollisionDetectionModel_SetCollision(self->detection, self->meshColl);
     GameObject_AddChild(&self->base, &self->detection->base, 0);
@@ -605,16 +605,7 @@ static inline float Length3(const Vec4 *v)
 /* v / |v| (VU0 rsqrt), w kept */
 static inline void Normalize3(Vec4 *out, const Vec4 *v)
 {
-#ifdef __MWERKS__
     VU0_NORMALIZE(out, v);
-#else
-    float inv = 1.0f / SQRTF(v->x * v->x + v->y * v->y + v->z * v->z);
-
-    out->x = v->x * inv;
-    out->y = v->y * inv;
-    out->z = v->z * inv;
-    out->w = v->w;
-#endif
 }
 
 /* v.xyz += d.xyz (inlined) */

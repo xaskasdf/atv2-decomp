@@ -38,61 +38,28 @@ static inline void Vec4_Default(Vec4 *v)
 /* xyz . xyz (VU0) */
 static inline float Dot3(const Vec4 *a, const Vec4 *b)
 {
-#ifdef __MWERKS__
     float r_;
 
     VU0_DOT3_TO(r_, a, b);
     return r_;
-#else
-    return (a->x * b->x + a->y * b->y) + a->z * b->z;
-#endif
 }
 
 /* the rows of the identity (VU0) */
 static inline void Mat_Identity(Vec4 *m)
 {
-#ifdef __MWERKS__
     VU0_IDENTITY(m);
-#else
-    Vec4_Default(&m[3]);
-    m[2].x = 0.0f; m[2].y = 0.0f; m[2].z = 1.0f; m[2].w = 0.0f;
-    m[0].x = 1.0f; m[0].y = 0.0f; m[0].z = 0.0f; m[0].w = 0.0f;
-    m[1].x = 0.0f; m[1].y = 1.0f; m[1].z = 0.0f; m[1].w = 0.0f;
-#endif
 }
 
 /* v.x m[0] + v.y m[1] + v.z m[2], w 1 (a direction) */
 static inline void Mat_RotateVec(Vec4 *out, const Vec4 *v, const Vec4 *m)
 {
-#ifdef __MWERKS__
     VU0_ROTATE(out, v, m);
-#else
-    Vec4 a = *v;
-    Vec4 r;
-
-    r.x = m[0].x * a.x + m[1].x * a.y + m[2].x * a.z;
-    r.y = m[0].y * a.x + m[1].y * a.y + m[2].y * a.z;
-    r.z = m[0].z * a.x + m[1].z * a.y + m[2].z * a.z;
-    r.w = 1.0f;
-    *out = r;
-#endif
 }
 
 /* the same plus m[3] (a point), w 1 */
 static inline void Mat_TransformPoint(Vec4 *out, const Vec4 *v, const Vec4 *m)
 {
-#ifdef __MWERKS__
     VU0_TRANSFORM(out, v, m);
-#else
-    Vec4 a = *v;
-    Vec4 r;
-
-    r.x = m[0].x * a.x + m[1].x * a.y + m[2].x * a.z + m[3].x;
-    r.y = m[0].y * a.x + m[1].y * a.y + m[3].y + m[2].y * a.z;
-    r.z = m[0].z * a.x + m[1].z * a.y + m[3].z + m[2].z * a.z;
-    r.w = 1.0f;
-    *out = r;
-#endif
 }
 
 /* 0x0032aa50 (128 B) */
@@ -388,6 +355,8 @@ int GameObject_RenderPost3D(struct GameObject *);
 int GameObject_Restore(struct GameObject *);
 int GameObject_Slot13(struct GameObject *);
 int GameObject_TickInactive(struct GameObject *, float);
+void *RadiusLineCollisionObject_vtable[] = {  /* 0x004602b0 */
+    (void *)RadiusLineCollisionObject_typeinfo, 0 };
 void *RadiusLineCollisionObject_vtable_8[] = { /* 0x004602b8 */
     (void *)RadiusLineCollisionObject_typeinfo, (void *)-8, (void *)RadiusLineCollisionObject_DtorThunk,
     (void *)BaseObject_AddRef, (void *)GameObject_Release, (void *)BaseObject_RefCount,

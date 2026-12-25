@@ -908,10 +908,8 @@ void PhysicsBody_SetField260(PhysicsRigidBody *self, float v)
 }
 
 /* 0x0011dff0 (32 B) PhysicsBody's slot 33 (through a copy) */
-void PhysicsBody_SetFieldB0(PhysicsRigidBody *self, const Vec4 *v)
+void PhysicsBody_SetFieldB0(PhysicsRigidBody *self, Vec4Arg t)
 {
-    Vec4 t;
-    VEC4_COPY_SQ(&t, v);
 
     self->field_b0 = t;
 }

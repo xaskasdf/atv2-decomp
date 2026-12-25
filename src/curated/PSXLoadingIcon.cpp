@@ -21,6 +21,7 @@
 #include "curated/psx_video_card.h"     /* PSXVideoCard */
 #include "curated/data_access.h"        /* DataAccess_Mount */
 #include "curated/parameter_block.h"
+#include "curated/ee_ops.h"
 
 extern void *__construct_new_array(void *block, void *ctor, void *dtor, u32 size,
                                    u32 count);                                  /* 0x0034d200 */
@@ -73,88 +74,6 @@ static const char kFile[] = "PSXLoadingIcon.cpp";
 
 static PSXLoadingIcon *s_running;               /* 0x004b7da8 the one animating */
 
-/* the interrupted code's FPU registers (all 32) and control registers ($0,
-   $31: a quadword each, by $t0 and $t1) kept round the handler's float
-   work (inline asm) */
-typedef unsigned int FpuControl __attribute__((mode(TI)));
-#define FPU_SAVE(regs, ctl) \
-    __asm__ __volatile__( \
-    "swc1 $f0, 0(%0)\n" \
-    "swc1 $f1, 4(%0)\n" \
-    "swc1 $f2, 8(%0)\n" \
-    "swc1 $f3, 12(%0)\n" \
-    "swc1 $f4, 16(%0)\n" \
-    "swc1 $f5, 20(%0)\n" \
-    "swc1 $f6, 24(%0)\n" \
-    "swc1 $f7, 28(%0)\n" \
-    "swc1 $f8, 32(%0)\n" \
-    "swc1 $f9, 36(%0)\n" \
-    "swc1 $f10, 40(%0)\n" \
-    "swc1 $f11, 44(%0)\n" \
-    "swc1 $f12, 48(%0)\n" \
-    "swc1 $f13, 52(%0)\n" \
-    "swc1 $f14, 56(%0)\n" \
-    "swc1 $f15, 60(%0)\n" \
-    "swc1 $f16, 64(%0)\n" \
-    "swc1 $f17, 68(%0)\n" \
-    "swc1 $f18, 72(%0)\n" \
-    "swc1 $f19, 76(%0)\n" \
-    "swc1 $f20, 80(%0)\n" \
-    "swc1 $f21, 84(%0)\n" \
-    "swc1 $f22, 88(%0)\n" \
-    "swc1 $f23, 92(%0)\n" \
-    "swc1 $f24, 96(%0)\n" \
-    "swc1 $f25, 100(%0)\n" \
-    "swc1 $f26, 104(%0)\n" \
-    "swc1 $f27, 108(%0)\n" \
-    "swc1 $f28, 112(%0)\n" \
-    "swc1 $f29, 116(%0)\n" \
-    "swc1 $f30, 120(%0)\n" \
-    "swc1 $f31, 124(%0)\n" \
-    "cfc1 $8, $0\n" \
-    "cfc1 $9, $31\n" \
-    "sq $8, 0(%1)\n" \
-    "sq $9, 16(%1)\n" \
-    : : "r"(regs), "r"(ctl) : "memory")
-#define FPU_RESTORE(regs, ctl) \
-    __asm__ __volatile__( \
-    "lwc1 $f0, 0(%0)\n" \
-    "lwc1 $f1, 4(%0)\n" \
-    "lwc1 $f2, 8(%0)\n" \
-    "lwc1 $f3, 12(%0)\n" \
-    "lwc1 $f4, 16(%0)\n" \
-    "lwc1 $f5, 20(%0)\n" \
-    "lwc1 $f6, 24(%0)\n" \
-    "lwc1 $f7, 28(%0)\n" \
-    "lwc1 $f8, 32(%0)\n" \
-    "lwc1 $f9, 36(%0)\n" \
-    "lwc1 $f10, 40(%0)\n" \
-    "lwc1 $f11, 44(%0)\n" \
-    "lwc1 $f12, 48(%0)\n" \
-    "lwc1 $f13, 52(%0)\n" \
-    "lwc1 $f14, 56(%0)\n" \
-    "lwc1 $f15, 60(%0)\n" \
-    "lwc1 $f16, 64(%0)\n" \
-    "lwc1 $f17, 68(%0)\n" \
-    "lwc1 $f18, 72(%0)\n" \
-    "lwc1 $f19, 76(%0)\n" \
-    "lwc1 $f20, 80(%0)\n" \
-    "lwc1 $f21, 84(%0)\n" \
-    "lwc1 $f22, 88(%0)\n" \
-    "lwc1 $f23, 92(%0)\n" \
-    "lwc1 $f24, 96(%0)\n" \
-    "lwc1 $f25, 100(%0)\n" \
-    "lwc1 $f26, 104(%0)\n" \
-    "lwc1 $f27, 108(%0)\n" \
-    "lwc1 $f28, 112(%0)\n" \
-    "lwc1 $f29, 116(%0)\n" \
-    "lwc1 $f30, 120(%0)\n" \
-    "lwc1 $f31, 124(%0)\n" \
-    "lq $8, 0(%1)\n" \
-    "lq $9, 16(%1)\n" \
-    "ctc1 $8, $0\n" \
-    "ctc1 $9, $31\n" \
-    : : "r"(regs), "r"(ctl) : "memory")
 
 /* 0x0030fcd0 (480 B) the vertical blank's end: the running icon stepped
    and sent again unless the GIF channel is still busy; the FPU state
@@ -169,7 +88,7 @@ int PSXLoadingIcon_VblankHandler(int cause)
     if (s_running->packets != NULL && (D2_CHCR & DMA_STR) == 0)
         PSXLoadingIcon_Animate(s_running);
     FPU_RESTORE(fpr, fcr);
-    __asm__ __volatile__("sync.l\n\tei");
+    EE_SYNC_ENABLE_INTERRUPTS();
     return -1;
 }
 

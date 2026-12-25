@@ -87,17 +87,7 @@ static inline void Vec4_Default(Vec4 *v)
 /* v at length 1, its w kept (VU0 RSQRT; inlined) */
 static inline void Vec4_Normalize(Vec4 *r, const Vec4 *v)
 {
-#ifdef __MWERKS__
     VU0_NORMALIZE(r, v);
-#else
-    float d = v->x * v->x + v->y * v->y + v->z * v->z;
-    float k = !(d <= 0.0f) ? 1.0f / SQRTF_INTR(d) : 3.4028235e38f;
-
-    r->x = k * v->x;
-    r->y = v->y * k;
-    r->z = v->z * k;
-    r->w = v->w;
-#endif
 }
 
 /* |a - b| (0 for a == b; inlined) */
@@ -360,7 +350,7 @@ GameObject *HockeyEvent_Initialize(HockeyEvent *self)
                 }
                 HockeyEvent_FaceOff(self);
                 QuadzillaCameraHockey_Init(self->base.controllers[0]->hockey, self->puck->base.body, self,
-                                           &self->teams[0].goal->position, &self->teams[1].goal->position);
+                                           VEC4_ARG(&self->teams[0].goal->position), VEC4_ARG(&self->teams[1].goal->position));
                 GO_CALL(self->hatTrick, GO_SLOT_DEACTIVATE, void (*)(GameObject *))(&self->hatTrick->base);
                 RetrieveTweak_Run(NULL);
                 return &self->base.base;

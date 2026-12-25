@@ -12,6 +12,7 @@
  *
  * Checked against the disassembly.
  */
+#include "curated/class_fields.h"
 #include "curated/vu0.h"
 #include "curated/game_object.h"
 #include "curated/vcall.h"
@@ -33,6 +34,7 @@
 #include "curated/psx_control.h"        /* ControlInterface (the trick buttons) */
 #include "curated/game_random.h"        /* rand, Noise1 */
 #include "curated/v4.h"                 /* V4: the vector class */
+#include "curated/vu0_ops.h"
 
 extern float fabsf(float x);                                                    /* abs.s */
 extern float sqrtf(float x);                                                    /* sqrt.s */
@@ -169,29 +171,15 @@ static inline float ClipDistance(const Vec4 *p, s32 axis, s32 side)
     return p->w + v;
 }
 
-#ifdef __MWERKS__
 /* VU0 CLIPw.xyz: the sides of the view volume p is out of (bits 0 .. 5),
    through vi18 and a local (inlined) */
 static inline u32 Vec4_ClipVU0(const Vec4 *p)
 {
     u32 f;
 
-    __asm__ __volatile__(
-    "lqc2 $vf1, 0(%1)\n"
-    "vclipw.xyz $vf1, $vf1w\n"
-    "vnop\n"
-    "vnop\n"
-    "vnop\n"
-    "vnop\n"
-    "cfc2.ni $8, $vi18\n"
-    "andi $8, $8, 0x3f\n"
-    "sw $8, 0(%0)\n"
-        : : "r"(&f), "r"(p) : "$8", "memory");
+    VU0_CLIP_FLAGS_TO(&f, p);
     return f;
 }
-#else
-#define Vec4_ClipVU0 Vec4_ClipFlags
-#endif
 
 extern Vec4 *Vec4_ctor(Vec4 *self);                                             /* 0x0011a3d0 */
 extern void *__construct_array(void *array, void *ctor, void *dtor, u32 size, u32 count); /* 0x0034d0d0 */
@@ -451,41 +439,6 @@ void *QuadzillaRider_ctor(void *volatile rider, s32 vbase, int active)
     return self;
 }
 #undef self
-
-/* 0x002d6210 (368 B) vtable slot 0 (GameObject slot 0: a thunk): the IK
-   chains, the hair's constraints, the head mask; flag non-zero: the
-   GameObject too (above 0: deleted) */
-QuadzillaRider *QuadzillaRider_dtor(QuadzillaRider *self, short flag)
-{
-    s32 i;
-
-    if (self != NULL) {
-        QuadzillaRider_SetBase(self);
-        if (self->ikLeft != NULL)
-            Mem_Delete(self->ikLeft);
-        if (self->ikRight != NULL)
-            Mem_Delete(self->ikRight);
-        for (i = 0; i < RIDER_HAIR; i++) {
-            if (self->hairLinks[i] != NULL)
-                if (self->hairLinks[i] != NULL)                 /* delete: its own test */
-                    CONSTRAINT_DELETE(self->hairLinks[i]);
-        }
-        if (self->hairPlanes[0] != NULL)
-            if (self->hairPlanes[0] != NULL)                 /* delete: its own test */
-                CONSTRAINT_DELETE(self->hairPlanes[0]);
-        if (self->hairPlanes[1] != NULL)
-            if (self->hairPlanes[1] != NULL)                 /* delete: its own test */
-                CONSTRAINT_DELETE(self->hairPlanes[1]);
-        if (self->headMask != NULL)
-            Mem_Free(self->headMask, kFile, 300);
-        Character_dtor(CHAR(self), 0);
-        if (flag)
-            GameObject_dtor(&self->go, 0);
-        if (flag > 0)
-            Mem_Delete(self);
-    }
-    return self;
-}
 
 /* a - b (x, y, z), w 1, as a temporary */
 struct RiderVec4Diff : Vec4 {
@@ -831,9 +784,9 @@ static inline void QuadzillaRider_AddPoint(QuadzillaRider *self, float x, float 
     offset.w = 1.0f;
     node = SoultreeObject_FindByName(self->wrecker->rider->model, bone);
     if (floats)
-        Wrecker_AddFloatPoint(self->wrecker, &offset, node);
+        Wrecker_AddFloatPoint(self->wrecker, VEC4_ARG(&offset), node);
     else
-        Wrecker_AddPoint(self->wrecker, &offset, node);
+        Wrecker_AddPoint(self->wrecker, VEC4_ARG(&offset), node);
 }
 
 /* the character's entry of name's motion ("M_"/"F_" put before)
@@ -1431,16 +1384,7 @@ s32 QuadzillaRider_StickDirection(QuadzillaRider *self)
 /* v / |v| (the length of xyz; VU0 RSQRT, the w scaled too) (inlined) */
 static inline void Vec4_Normalize3(Vec4 *v)
 {
-#ifdef __MWERKS__
     VU0_NORMALIZE(v, v);
-#else
-    float k = 1.0f / SQRTF(v->x * v->x + v->y * v->y + v->z * v->z);
-
-    v->x *= k;
-    v->y *= k;
-    v->z *= k;
-    v->w *= k;
-#endif
 }
 
 /* 0x002d9a20 (484 B) the hair's nodes on its particles: each at its
@@ -1852,104 +1796,46 @@ int QuadzillaRider_Mount(QuadzillaRider *self, QuadzillaVehicle *quad, const Vec
     return 1;
 }
 
-/* the rider from its GameObject (the thunks') */
-#define RIDER_FROM_GO(go)       ((QuadzillaRider *)((u8 *)(go) - 0x5c8 + GO_DELTA(go)))
+/* ---- the class, for the compiler ---- */
+#include "curated/classes.h"
 
-/* 0x002dac90 (16 B) GameObject vtable slot 16 */
-#ifdef __MWERKS__
-/* compiler-made virtual-base thunk: this += *(this + 0x30) - 0x5c8 */
-asm int QuadzillaRider_Render3DThunk(GameObject *go)
-{
-    .set noreorder
-    lw t9, 0x30(a0)
-    addiu a0, a0, -1480
-    j QuadzillaRider_Render3D
-    addu a0, a0, t9
-}
-#else
-int QuadzillaRider_Render3DThunk(GameObject *go)
-{
-    return QuadzillaRider_Render3D(RIDER_FROM_GO(go));
-}
-#endif
+class QuadzillaRider : public Character {
+    u8 fields[0x390];                           /* +0x238 */
+public:                                         /* +0x5c8 the GameObject */
+    virtual ~QuadzillaRider();
+    virtual int Tick(float dt);                 /* QuadzillaRider_GOTick */
+    virtual int Render3D();
+};
 
-/* 0x002daca0 (16 B) GameObject vtable slot 12 */
-#ifdef __MWERKS__
-/* compiler-made virtual-base thunk: this += *(this + 0x30) - 0x5c8 */
-asm int QuadzillaRider_TickThunk(GameObject *go, float dt)
+/* 0x002d6210 (368 B) vtable slot 0 (GameObject slot 0: a thunk): the IK
+   chains, the hair's constraints, the head mask */
+QuadzillaRider::~QuadzillaRider()
 {
-    .set noreorder
-    lw t9, 0x30(a0)
-    addiu a0, a0, -1480
-    j QuadzillaRider_GOTick
-    addu a0, a0, t9
-}
-#else
-int QuadzillaRider_TickThunk(GameObject *go, float dt)
-{
-    return QuadzillaRider_GOTick(RIDER_FROM_GO(go), dt);
-}
-#endif
+    QuadzillaRiderFields *self = (QuadzillaRiderFields *)this;
+    s32 i;
 
-/* 0x002dacb0 (16 B) GameObject vtable slot 0 */
-#ifdef __MWERKS__
-/* compiler-made virtual-base thunk: this += *(this + 0x30) - 0x5c8 */
-asm QuadzillaRider *QuadzillaRider_GameObjectDtor(GameObject *go, short flag)
-{
-    .set noreorder
-    lw t9, 0x30(a0)
-    addiu a0, a0, -1480
-    j QuadzillaRider_dtor
-    addu a0, a0, t9
+    if (self->ikLeft != NULL)
+        Mem_Delete(self->ikLeft);
+    if (self->ikRight != NULL)
+        Mem_Delete(self->ikRight);
+    for (i = 0; i < RIDER_HAIR; i++) {
+        if (self->hairLinks[i] != NULL)
+            if (self->hairLinks[i] != NULL)                 /* delete: its own test */
+                CONSTRAINT_DELETE(self->hairLinks[i]);
+    }
+    if (self->hairPlanes[0] != NULL)
+        if (self->hairPlanes[0] != NULL)                 /* delete: its own test */
+            CONSTRAINT_DELETE(self->hairPlanes[0]);
+    if (self->hairPlanes[1] != NULL)
+        if (self->hairPlanes[1] != NULL)                 /* delete: its own test */
+            CONSTRAINT_DELETE(self->hairPlanes[1]);
+    if (self->headMask != NULL)
+        Mem_Free(self->headMask, kFile, 300);
 }
-#else
-QuadzillaRider *QuadzillaRider_GameObjectDtor(GameObject *go, short flag)
-{
-    return QuadzillaRider_dtor(RIDER_FROM_GO(go), flag);
-}
-#endif
 
-/* the vtables (the original's compiler-made tables, as data from tools/gen_vtables.py: typeinfo, offset
-   to top, the slots) */
-static const void *BaseObject_typeinfo[2] = { "BaseObject", 0 };          /* 0x0043a450 */
-static const void *GameObject_typeinfo_bases[] = {           /* 0x0043a468 */
-    (void *)BaseObject_typeinfo, 0, 0, 0,
-};
-static const void *GameObject_typeinfo[2] = { "GameObject", GameObject_typeinfo_bases };          /* 0x0043a478 */
-static const void *Character_typeinfo_bases[] = {            /* 0x0043a490 */
-    (void *)BaseObject_typeinfo, (void *)568, (void *)GameObject_typeinfo, (void *)568, 0, 0,
-};
-static const void *Character_typeinfo[2] = { "Character", Character_typeinfo_bases };           /* 0x0043a4a8 */
-static const void *QuadzillaRider_typeinfo_bases[] = {       /* 0x0043a4b0 */
-    (void *)BaseObject_typeinfo, (void *)1480, (void *)GameObject_typeinfo, (void *)1480, (void *)Character_typeinfo, 0, 0, 0,
-};
-static const void *QuadzillaRider_typeinfo[2] = { "QuadzillaRider", QuadzillaRider_typeinfo_bases };      /* 0x0043a4d0 */
-s64 BaseObject_RefCount(struct BaseObject *);
-void GameObject_DumpHierarchy(struct GameObject *, char const *, unsigned int, int);
-int GameObject_HandleEvent(struct GameObject *, int);
-int GameObject_HandlePacket(struct GameObject *, int, int, int, int, int);
-int GameObject_KeyUp(struct GameObject *, int, int);
-void GameObject_Kill(struct GameObject *);
-int GameObject_LostFocus(struct GameObject *);
-void GameObject_OnActivate(struct GameObject *);
-void GameObject_OnDeactivate(struct GameObject *);
-int GameObject_RenderPost3D(struct GameObject *);
-int GameObject_Restore(struct GameObject *);
-int GameObject_Slot13(struct GameObject *);
-int GameObject_TickInactive(struct GameObject *, float);
-void *QuadzillaRider_vtable[] = {             /* 0x0045e8b0 */
-    (void *)QuadzillaRider_typeinfo, 0, (void *)QuadzillaRider_dtor, (void *)QuadzillaRider_GOTick,
-    (void *)QuadzillaRider_Render3D,
-};
-void *QuadzillaRider_vtable_5c8[] = {         /* 0x0045e8c4 */
-    (void *)QuadzillaRider_typeinfo, (void *)-1480, (void *)QuadzillaRider_GameObjectDtor,
-    (void *)BaseObject_AddRef, (void *)GameObject_Release, (void *)BaseObject_RefCount,
-    (void *)GameObject_Deactivate, (void *)GameObject_DeactivateTree, (void *)GameObject_Activate,
-    (void *)GameObject_ActivateTree, (void *)GameObject_OnDeactivate, (void *)GameObject_OnActivate,
-    (void *)GameObject_Self, (void *)GameObject_TickInactive, (void *)QuadzillaRider_TickThunk,
-    (void *)GameObject_Slot13, (void *)GameObject_PrepareGeom, (void *)GameObject_RenderPre3D,
-    (void *)QuadzillaRider_Render3DThunk, (void *)GameObject_RenderPost3D, (void *)GameObject_Pause,
-    (void *)GameObject_LostFocus, (void *)GameObject_Restore, (void *)GameObject_HandleEvent,
-    (void *)GameObject_KeyUp, (void *)GameObject_KeyDown, (void *)GameObject_HandlePacket,
-    (void *)GameObject_Kill, (void *)GameObject_DumpHierarchy,
-};
+/* made by the compiler from the class
+   0x0045e8b0 __vt__14QuadzillaRider
+   0x002dac90 (16 B) QuadzillaRider_Render3D_thunk1480
+   0x002daca0 (16 B) QuadzillaRider_Tick_thunk1480
+   0x002dacb0 (16 B) QuadzillaRider_dtor_thunk1480
+*/

@@ -21,6 +21,7 @@
 #include "curated/vtables.h"
 #include "curated/vcall.h"
 #include "curated/psx_video_card.h"
+#include "curated/ee_ops.h"
 
 /* a struct assigned through pointers of its own: both addresses are made before the load
    (inlined) */
@@ -144,7 +145,7 @@ static int VSyncHandler(int cause)
     g_vsyncCount++;
     GS_CSR = 8;
     GS_IMR = 0xfffff7ffULL;
-    __asm__ __volatile__("sync.l\n\tei");
+    EE_SYNC_ENABLE_INTERRUPTS();
     return -1;
 }
 
@@ -516,7 +517,7 @@ int PSXVideoCard_SetDisplayBuffer(PSXVideoCard *self, s16 buffer)
                   (u64)(s64)((self->base.width - 1) * self->magh) << 32 |
                   (u64)(s64)(height - 1) << 44;
     GS_BGCOLOR = 0;
-    __asm__ __volatile__("sync.l");
+    EE_SYNC_L();
     return 1;
 }
 
@@ -1129,7 +1130,7 @@ void PSXVideoCard_SaveDisplay(PSXVideoCard *self, s32 freeze)
                       (u64)(s64)((0x9ff + self->base.width) / self->base.width - 1) << 23 |
                       (u64)(s64)((self->base.width - 1) * self->magh) << 32 |
                       (u64)(s64)(self->base.height - 1) << 44;
-        __asm__ __volatile__("sync.l");
+        EE_SYNC_L();
         BIT_OF(self->flags315, 0, 2) = 1;
         self->pmodeAlpha = 0xff;
         g_vsyncCount = 0;

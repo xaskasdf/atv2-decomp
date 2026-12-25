@@ -12,6 +12,7 @@
  * Checked against the disassembly.
  */
 #include "curated/psx_render.h"                 /* Mem_AllocTemp, Mem_Free, memcpy */
+#include "curated/float_ops.h"
 
 extern double acos(double x);                                                   /* 0x003694a8: j 0x364530 */
 extern double cos(double x);                                                    /* 0x003684d0 */
@@ -313,7 +314,7 @@ static inline float RSQRTF_S(float a, float b)
 {
     float r;
 
-    __asm__ __volatile__("rsqrt.s $f8, %0, %1\n" "swc1 $f8, 0(%2)\n" : : "f"(a), "f"(b), "r"(&r) : "memory");
+    RSQRTF_STORE_VF(&r, a, b);
     return r;
 }
 #else

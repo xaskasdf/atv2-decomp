@@ -30,6 +30,7 @@ __attribute__((aligned(16)))           /* the original type (by-value copies: lq
                                           another, unaligned 4-float type our headers call Vec4 too */
 #endif
 Vec4;
+#include "curated/vec4_arg.h"
 #endif
 
 struct QuadzillaEvent;
@@ -102,7 +103,7 @@ void *QuadzillaRacers_CreateRider(QuadzillaRacers *self, struct QuadzillaScene *
 struct QuadzillaVehicle *QuadzillaRacers_CreateVehicle(QuadzillaRacers *self,
                                                        struct QuadzillaScene *scene,
                                                        struct Terrain *terrain,
-                                                       const Vec4 *pos, const Vec4 *dir,
+                                                       Vec4Arg pos, Vec4Arg dir,
                                                        struct QuadzillaEvent *event,
                                                        s32 quad, s32 i); /* 0x001f9690 */
 void  QuadzillaRacers_NearestAhead(QuadzillaRacers *self, struct QuadzillaVehicle *quad,

@@ -42,6 +42,7 @@
 #include "curated/quadzilla_settings.h"
 #include "curated/quadzilla_scene.h"     /* QuadzillaScene (its surfaces' rows) */
 #include "curated/v4.h"
+#include "curated/float_ops.h"
 
 /* a struct assigned through pointers of its own: both addresses are made before the load
    (inlined) */
@@ -74,11 +75,11 @@ extern SpringCollisionDetectionModel *SpringCollisionDetectionModel_ctor(
 extern void  SpringCollisionDetectionModel_Init(SpringCollisionDetectionModel *self,
                                                 SpringCollisionModel *springs,
                                                 struct Terrain *terrain, s32 dynamic, s32 fixed,
-                                                const Vec4 *origin, void *space); /* 0x00193830 */
+                                                Vec4Arg origin, void *space); /* 0x00193830 */
 extern void  SpringCollisionModel_SetSprings(SpringCollisionModel *self, float maxDepth,
                                              float stiffness, float damping, float stiffness2,
                                              float damping2, float d0, float d4, float d8); /* 0x001942c0 */
-extern void  SpringCollisionModel_AddPoint(SpringCollisionModel *self, const Vec4 *p, s32 flag,
+extern void  SpringCollisionModel_AddPoint(SpringCollisionModel *self, Vec4Arg p, s32 flag,
                                            SoultreeNode *node, float radius);   /* 0x001943d0 */
 extern void  SpringCollisionModel_AddCollisionPoints(SpringCollisionModel *self,
                                                      CollisionObject *coll, s32 flag,
@@ -155,10 +156,6 @@ static inline float QV_RSqrtF(float a, float b)
 {
     return RSQRTF(a, b);
 }
-/* FTOI_STORE with the value evaluated before the destination address (the rumble) */
-#define FTOI_STORE_VF(dst, f) \
-    __asm__ __volatile__("cvt.w.s $f8, %0\n" "mfc1 $9, $f8\n" "nop\n" "sw $9, 0(%1)\n" \
-                         : : "f"(f), "r"(&(dst)) : "memory")
 
 static inline float QV_FMax(float a, float b)
 {
@@ -773,30 +770,28 @@ QuadzillaVehicle *QuadzillaVehicle_Init(QuadzillaVehicle *self, void *scene, s32
     (V4 &)p = (V4 &)self->base.base.tires[0]->offset +
               (const V4 &)s_axisY * (self->base.base.tires[0]->travel - self->base.base.tires[0]->radius) +
               (V4 &)body;
-    SpringCollisionModel_AddPoint(self->base.base.springs2, &p, 0, self->base.base.body->model, 0.0f);
+    SpringCollisionModel_AddPoint(self->base.base.springs2, VEC4_ARG(&p), 0, self->base.base.body->model, 0.0f);
     (V4 &)p = (V4 &)self->base.base.tires[1]->offset +
               (const V4 &)s_axisY * (self->base.base.tires[1]->travel - self->base.base.tires[1]->radius) +
               (V4 &)body;
-    SpringCollisionModel_AddPoint(self->base.base.springs2, &p, 0, self->base.base.body->model, 0.0f);
+    SpringCollisionModel_AddPoint(self->base.base.springs2, VEC4_ARG(&p), 0, self->base.base.body->model, 0.0f);
     (V4 &)p = (V4 &)self->base.base.tires[2]->offset +
               (const V4 &)s_axisY * (self->base.base.tires[2]->travel - self->base.base.tires[2]->radius) +
               (V4 &)body;
-    SpringCollisionModel_AddPoint(self->base.base.springs2, &p, 0, self->base.base.body->model, 0.0f);
+    SpringCollisionModel_AddPoint(self->base.base.springs2, VEC4_ARG(&p), 0, self->base.base.body->model, 0.0f);
     (V4 &)p = (V4 &)self->base.base.tires[3]->offset +
               (const V4 &)s_axisY * (self->base.base.tires[3]->travel - self->base.base.tires[3]->radius) +
               (V4 &)body;
-    SpringCollisionModel_AddPoint(self->base.base.springs2, &p, 0, self->base.base.body->model, 0.0f);
+    SpringCollisionModel_AddPoint(self->base.base.springs2, VEC4_ARG(&p), 0, self->base.base.body->model, 0.0f);
     {
-        float z = 0.0f;
-
-        SpringCollisionModel_SetSprings(self->base.base.springs2, 1.0f, 3.0f, 0.0f, 0.0f, 0.0f, z, 0.0f, 0.0f);
+        SpringCollisionModel_SetSprings(self->base.base.springs2, 1.0f, 3.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
     }
     obj = Mem_New(0x80, kFile, 516);
     if (obj != NULL)
         obj = SpringCollisionDetectionModel_ctor((SpringCollisionDetectionModel *)obj, 1);
     self->base.base.detection2 = (SpringCollisionDetectionModel *)obj;
     SpringCollisionDetectionModel_Init(self->base.base.detection2, self->base.base.springs2,
-                                       self->base.base.terrain, 0, 0, &(const Vec4 &)V4(0.0f, 2.5f, 0.0f, 1.0f), NULL);
+                                       self->base.base.terrain, 0, 0, (const Vec4Arg &)V4(0.0f, 2.5f, 0.0f, 1.0f), NULL);
     GameObject_AddChild(&self->base.base.base, (GameObject *)self->base.base.detection2,
                         GOEVENT_ALL);
     {
@@ -1532,15 +1527,7 @@ void QuadzillaVehicle_SetLodScale(QuadzillaVehicle *self, float scale)
 /* v / |v| (xyz; VU0 RSQRT), w kept (inlined) */
 static inline void Normalize3(Vec4 *v)
 {
-#ifdef __MWERKS__
     VU0_NORMALIZE(v, v);
-#else
-    float k = 1.0f / SQRTF(v->x * v->x + v->y * v->y + v->z * v->z);
-
-    v->x *= k;
-    v->y *= k;
-    v->z *= k;
-#endif
 }
 
 /* x, y and z equal (inlined) */
@@ -2958,7 +2945,7 @@ static inline void FormatRaceTime(char *p, float t)
 {
     s32 n;
 
-    FTOI_STORE_F(n, 0.5f + 100.0f * t);
+    FTOI_STORE(n, 0.5f + 100.0f * t);
     if (n < 0) {
         *p++ = '-';
         n = (n < 0) ? -n : n;

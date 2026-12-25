@@ -106,16 +106,7 @@ static inline void Vec4_Default(Vec4 *v)
 /* v / |v|, w kept (VU0 RSQRT) (inlined) */
 static inline void Normalized(Vec4 *out, const Vec4 *v)
 {
-#ifdef __MWERKS__
     VU0_NORMALIZE(out, v);
-#else
-    float k = 1.0f / SQRTF(v->x * v->x + v->y * v->y + v->z * v->z);
-
-    out->x = v->x * k;
-    out->y = v->y * k;
-    out->z = v->z * k;
-    out->w = v->w;
-#endif
 }
 
 /* the ms clock: timer 0 counts at 576 kHz, 0xe100 a wrap (inlined) */
@@ -317,11 +308,7 @@ QuadzillaCameraController *QuadzillaCameraController_Init(QuadzillaCameraControl
         presets[i].maxFollowDist = 100.0f;
         presets[i].minFov = 40.0f;
         presets[i].maxFov = 110.0f;
-        {
-            float fl_ = 0.3f;
-
-            presets[i].lookFilters = Vec4Make(fl_, 0.3f, 0.3f, 1.0f);
-        }
+        presets[i].lookFilters = Vec4Make(0.3f, 0.3f, 0.3f, 1.0f);
         presets[i].posFilters = Vec4Make(0.225f, 0.225f, 0.225f, 1.0f);
     }
     fc = (QuadzillaFollowCamera *)Mem_New(0x110, kFile, 192);
@@ -330,7 +317,9 @@ QuadzillaCameraController *QuadzillaCameraController_Init(QuadzillaCameraControl
     self->follow = fc;
     start = (SCENE_START(((u8 *)scene)) != NULL) ? *SCENE_START(((u8 *)scene)) : (Vec4 &)s_origin;
     copyFollow = (self->player == 0) ? NULL : &EVENT_CONTROLLER0(self->event)->follow->base;
-    if (!QuadzillaFollowCamera_Init(self->follow, &start, SCENE_SPACE(((u8 *)scene)), 7, presets,
+    (void)0;                                /* two empty statements of the original (asserts compiled out?) */
+    (void)0;
+    if (!QuadzillaFollowCamera_Init(self->follow, VEC4_ARG(&start), SCENE_SPACE(((u8 *)scene)), 7, presets,
                                     SCENE_TERRAIN(((u8 *)scene)), SCENE_WATER(((u8 *)scene)), copyFollow, 0.55f,
                                     indoor ? 130.0f : FLT_BIG, 0.6f, 2.0f))
         return NULL;
@@ -348,7 +337,7 @@ QuadzillaCameraController *QuadzillaCameraController_Init(QuadzillaCameraControl
         fp = QuadzillaCameraFirstPerson_ctor(fp);
     self->firstPerson = fp;
     copyFp = (self->player == 0) ? NULL : &EVENT_CONTROLLER0(self->event)->firstPerson->base;
-    if (!QuadzillaCameraFirstPerson_Init(self->firstPerson, SCENE_TERRAIN(((u8 *)scene)), &s_origin, copyFp,
+    if (!QuadzillaCameraFirstPerson_Init(self->firstPerson, SCENE_TERRAIN(((u8 *)scene)), VEC4_ARG(&s_origin), copyFp,
                                          100.0f, 0.2f))
         return NULL;
     self->firstPerson->water = SCENE_WATER(((u8 *)scene));

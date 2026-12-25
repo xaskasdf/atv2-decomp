@@ -69,34 +69,13 @@ static inline void Vec4_SetW1(Vec4 *v)
 /* the rows of the identity (VU0) */
 static inline void Mat_Identity(Vec4 *m)
 {
-#ifdef __MWERKS__
     VU0_IDENTITY(m);
-#else
-    Vec4_SetW1(&m[3]);
-    m[2].x = 0.0f; m[2].y = 0.0f; m[2].z = 1.0f; m[2].w = 0.0f;
-    m[0].x = 1.0f; m[0].y = 0.0f; m[0].z = 0.0f; m[0].w = 0.0f;
-    m[1].x = 0.0f; m[1].y = 1.0f; m[1].z = 0.0f; m[1].w = 0.0f;
-#endif
 }
 
 /* out = a x b, 4 x 4 (rows) */
 static inline void Mat_Mul4(Vec4 *out, const Vec4 *a, const Vec4 *b)
 {
-#ifdef __MWERKS__
     VU0_MATMUL(out, a, b);
-#else
-    Vec4 r[4];
-    s32  i;
-
-    for (i = 0; i < 4; i++) {
-        r[i].x = a[i].x * b[0].x + a[i].y * b[1].x + a[i].z * b[2].x + a[i].w * b[3].x;
-        r[i].y = a[i].x * b[0].y + a[i].y * b[1].y + a[i].z * b[2].y + a[i].w * b[3].y;
-        r[i].z = a[i].x * b[0].z + a[i].y * b[1].z + a[i].z * b[2].z + a[i].w * b[3].z;
-        r[i].w = a[i].x * b[0].w + a[i].y * b[1].w + a[i].z * b[2].w + a[i].w * b[3].w;
-    }
-    for (i = 0; i < 4; i++)
-        out[i] = r[i];
-#endif
 }
 
 /* xyz . xyz (VU0) */
@@ -108,16 +87,7 @@ static inline float Dot3(const Vec4 *a, const Vec4 *b)
 /* xyz / |xyz| (vrsqrt); w kept */
 static inline void Vec3_NormalizeW(Vec4 *out, const Vec4 *v)
 {
-#ifdef __MWERKS__
     VU0_NORMALIZE(out, v);
-#else
-    float q = 1.0f / SQRTF(Dot3(v, v));
-
-    out->x = v->x * q;
-    out->y = v->y * q;
-    out->z = v->z * q;
-    out->w = v->w;
-#endif
 }
 
 /* a x b, w 0 (VU0 outer product) */
@@ -434,7 +404,7 @@ void Camera_GetView(Camera *cam, Vec4 *pos, Vec4 *dir, Vec4 *up, float *roll, fl
 int Camera_LookAt(Camera *self, const Vec4 *target)
 {
     Vec4 t;
-    VEC4_COPY_SQ(&t, target);
+    VEC4_COPY_CTOR(&t, target);
     Vec4 side, d;
 
     bool same = t.x == self->pos.x && t.y == self->pos.y && t.z == self->pos.z;

@@ -292,8 +292,8 @@ typedef struct PSXWaterDisplacement {
 
 /* the colour and viewport preset a signature wave of each mode is drawn
    with (PSXWaterDisplacement.cpp) */
-extern const u32 *g_waveColors[4];               /* 0x00404f00 */
-extern s32   g_waveViewports[4];                /* 0x00404ee0 */
+extern const u32 *g_waveColors[6];               /* 0x00404f00 */
+extern s32   g_waveViewports[6];                /* 0x00404ee0 */
 
 PSXWaterDisplacement *PSXWaterDisplacement_ctor(PSXWaterDisplacement *self);   /* 0x0018e910 */
 PSXWaterDisplacement *PSXWaterDisplacement_dtor(PSXWaterDisplacement *self,

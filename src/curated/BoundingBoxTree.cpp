@@ -17,12 +17,12 @@
  * matrix code is written as plain float math, the axis-unrolled copies of
  * the normal blending as loops over an axis.
  */
-#define CURATED_FTOI_STORE_N                   /* FTOI_STORE_N (curated/game_object.h) */
 #include "curated/vu0.h"
 #include "curated/bounding_box_tree.h"
 #include "curated/psx_render.h"         /* Mem_*, __construct_new_array */
 #include "curated/vec4_make.h"
 #include "curated/v4.h"                 /* V4: the vector class */
+#include "curated/vu0_ops.h"
 
 /* the vector header's per-TU block (dynamically initialised: the static initializer 0x0044c2a0) */
 static V4 s_origin = V4(0.0f, 0.0f, 0.0f, 1.0f);     /* 0x00461ce0 (not used) */
@@ -71,62 +71,23 @@ static inline void Vec4_SetW1(Vec4 *v)
 /* the rows of the identity (VU0) */
 static inline void Mat_Identity(Vec4 *m)
 {
-#ifdef __MWERKS__
     VU0_IDENTITY(m);
-#else
-    Vec4_SetW1(&m[3]);
-    m[2].x = 0.0f; m[2].y = 0.0f; m[2].z = 1.0f; m[2].w = 0.0f;
-    m[0].x = 1.0f; m[0].y = 0.0f; m[0].z = 0.0f; m[0].w = 0.0f;
-    m[1].x = 0.0f; m[1].y = 1.0f; m[1].z = 0.0f; m[1].w = 0.0f;
-#endif
 }
 
 /* the inverse of a rigid transform: the rotation transposed (the rows'
    w kept), the position -p R^T */
 static inline void Mat_InvertRigid(Vec4 *out, const Vec4 *m)
 {
-#ifdef __MWERKS__
     VU0_INVERT_RIGID(out, m);
-#else
-    Vec4 r[4];
-    s32  i;
-
-    r[0].x = m[0].x; r[0].y = m[1].x; r[0].z = m[2].x; r[0].w = m[0].w;
-    r[1].x = m[0].y; r[1].y = m[1].y; r[1].z = m[2].y; r[1].w = m[1].w;
-    r[2].x = m[0].z; r[2].y = m[1].z; r[2].z = m[2].z; r[2].w = m[2].w;
-    {
-        Vec4 t_;
-        VEC4_SET(&t_, -(m[3].x * r[0].x + m[3].y * r[1].x + m[3].z * r[2].x), -(m[3].x * r[0].y + m[3].y * r[1].y + m[3].z * r[2].y), -(m[3].x * r[0].z + m[3].y * r[1].z + m[3].z * r[2].z), m[3].w);
-        r[3] = t_;
-    }
-    for (i = 0; i < 4; i++)
-        out[i] = r[i];
-#endif
 }
 
 /* v.x m[0] + v.y m[1] + v.z m[2] (+ m[3] for a point), w 1 */
 static inline void Mat_Apply(Vec4 *out, const Vec4 *v, const Vec4 *m, s32 point)
 {
-#ifdef __MWERKS__
     if (point)
         VU0_TRANSFORM(out, v, m);
     else
         VU0_ROTATE(out, v, m);
-#else
-    Vec4 a = *v;
-    Vec4 r;
-
-    r.x = m[0].x * a.x + m[1].x * a.y + m[2].x * a.z;
-    r.y = m[0].y * a.x + m[1].y * a.y + m[2].y * a.z;
-    r.z = m[0].z * a.x + m[1].z * a.y + m[2].z * a.z;
-    if (point) {
-        r.x += m[3].x;
-        r.y += m[3].y;
-        r.z += m[3].z;
-    }
-    r.w = 1.0f;
-    *out = r;
-#endif
 }
 
 /* hi and lo grown to p */
@@ -263,14 +224,10 @@ static inline void BuildTri_Copy(BuildTri *dst, const BuildTri *src)
 
 static inline float Dot3(const Vec4 *a, const Vec4 *b)
 {
-#ifdef __MWERKS__
     float r_;
 
     VU0_DOT3_TO(r_, a, b);
     return r_;
-#else
-    return (a->x * b->x + a->y * b->y) + a->z * b->z;
-#endif
 }
 
 static inline float Vec4_At(const Vec4 *v, s32 axis)
@@ -281,15 +238,7 @@ static inline float Vec4_At(const Vec4 *v, s32 axis)
 /* v scaled to unit length (VU0 rsqrt; w kept) */
 static inline void Vec4_Normalize(Vec4 *v)
 {
-#ifdef __MWERKS__
     VU0_NORMALIZE(v, v);
-#else
-    float k = RSQRTF(1.0f, Dot3(v, v));
-
-    v->x *= k;
-    v->y *= k;
-    v->z *= k;
-#endif
 }
 
 /* (1 - f) a + f b, w 1 */
@@ -306,51 +255,19 @@ static inline void Vec4_Lerp(Vec4 *out, const Vec4 *a, const Vec4 *b, float f)
 /* p into the space of the rigid transform m: (p - m[3]) . m[i], w 1 */
 static inline void Mat_ToLocal(Vec4 *out, const Vec4 *p, const Vec4 *m)
 {
-#ifdef __MWERKS__
     VU0_TOLOCAL(out, p, m);
-#else
-    Vec4 r;
-
-    r.x = p->x - m[3].x;
-    r.y = p->y - m[3].y;
-    r.z = p->z - m[3].z;
-    out->x = (r.x * m[0].x + r.y * m[0].y) + r.z * m[0].z;
-    out->y = (r.x * m[1].x + r.y * m[1].y) + r.z * m[1].z;
-    out->z = (r.z * m[2].z + r.x * m[2].x) + r.y * m[2].y;
-    out->w = 1.0f;
-#endif
 }
 
 /* v rotated likewise: v . m[i], w 1 */
 static inline void Mat_ToLocalDir(Vec4 *out, const Vec4 *v, const Vec4 *m)
 {
-#ifdef __MWERKS__
     VU0_TOLOCALDIR(out, v, m);
-#else
-    Vec4 r = *v;
-
-    out->x = (r.x * m[0].x + r.y * m[0].y) + r.z * m[0].z;
-    out->y = (r.y * m[1].y + r.x * m[1].x) + r.z * m[1].z;
-    out->z = (r.z * m[2].z + r.x * m[2].x) + r.y * m[2].y;
-    out->w = 1.0f;
-#endif
 }
 
 /* a x b, w 0 (VU0 outer product) */
 static inline void Vec4_Cross(Vec4 *out, const Vec4 *a, const Vec4 *b)
 {
-#ifdef __MWERKS__
     VU0_CROSS(out, a, b);
-#else
-    Vec4 r;
-
-    {
-        Vec4 t_;
-        VEC4_SET(&t_, a->y * b->z - b->y * a->z, a->z * b->x - b->z * a->x, a->x * b->y - b->x * a->y, 0.0f);
-        r = t_;
-    }
-    *out = r;
-#endif
 }
 
 /* a - b, w 1 */
@@ -509,8 +426,7 @@ static inline V4 V4_Abs(const V4 &v)
 {
     V4 r;
 
-    __asm__ __volatile__("lqc2 $vf4, 0(%1)\n" "vabs.xyz $vf6, $vf4\n" "sqc2 $vf6, 0(%0)\n"
-                         : : "r"(&r), "r"(&v) : "memory");
+    VU0_ABS3(&r, &v);
     return r;
 }
 
@@ -599,8 +515,7 @@ s32 Box_BoxHitSpr(const Vec4 *cA, const Vec4 *hA, Vec4 *cB, const Vec4 *hB, cons
 struct V4Abs : V4 {
     void SetAbs(const V4 &v)
     {
-        __asm__ __volatile__("lqc2 $vf4, 0(%1)\n" "vabs.xyz $vf6, $vf4\n" "sqc2 $vf6, 0(%0)\n"
-                             : : "r"(this), "r"(&v) : "memory");
+        VU0_ABS3(this, &v);
     }
 };
 
@@ -668,9 +583,7 @@ s32 Box_SegmentHit2(const Vec4 *center, const Vec4 *half, const Vec4 *a, const V
 struct V4Min : V4 {
     void SetMin(const V4 &a, const V4 &b)
     {
-        __asm__ __volatile__("lqc2 $vf4, 0(%1)\n" "lqc2 $vf5, 0(%2)\n" "vmini.xyzw $vf6, $vf4, $vf5\n"
-                             "sqc2 $vf6, 0(%0)\n"
-                             : : "r"(this), "r"(&a), "r"(&b) : "memory");
+        VU0_MIN4(this, &a, &b);
     }
 };
 
@@ -1054,26 +967,7 @@ static inline s32 Seg_TriHit(const Vec4 *seg, u32 key, const BoxTreeTri *tri, co
    a[3].w b[3] for the last row), all four components (VU0) */
 static inline void Mat_MulRows(Vec4 *out, const Vec4 *a, const Vec4 *b)
 {
-#ifdef __MWERKS__
     VU0_MATMUL_RIGID(out, a, b);
-#else
-    Vec4 r[4];
-    s32 i;
-
-    for (i = 0; i < 4; i++) {
-        {
-            Vec4 t_;
-            VEC4_SET(&t_, (a[i].x * b[0].x + a[i].y * b[1].x) + a[i].z * b[2].x, (a[i].x * b[0].y + a[i].y * b[1].y) + a[i].z * b[2].y, (a[i].x * b[0].z + a[i].y * b[1].z) + a[i].z * b[2].z, (a[i].x * b[0].w + a[i].y * b[1].w) + a[i].z * b[2].w);
-            r[i] = t_;
-        }
-    }
-    r[3].x += a[3].w * b[3].x;
-    r[3].y += a[3].w * b[3].y;
-    r[3].z += a[3].w * b[3].z;
-    r[3].w += a[3].w * b[3].w;
-    for (i = 0; i < 4; i++)
-        out[i] = r[i];
-#endif
 }
 
 /* a node's box as Vec4s (w 1) */
@@ -1100,19 +994,14 @@ static inline V4 V4_AbsCopy(const V4 &v)
 {
     V4 r = v;
 
-    __asm__ __volatile__("lqc2 $vf4, 0(%0)\n" "vabs.xyz $vf6, $vf4\n" "sqc2 $vf6, 0(%0)\n"
-                         : : "r"(&r) : "memory");
+    VU0_ABS3_SELF(&r);
     return r;
 }
 
 /* |v| per component (VU0's vabs) in place (inlined) */
 static inline V4 V4_AbsIn(V4 &v)
 {
-    __asm__ __volatile__("lqc2 $vf4, 0(%0)
-" "vabs.xyz $vf6, $vf4
-" "sqc2 $vf6, 0(%0)
-"
-                         : : "r"(&v) : "memory");
+    VU0_ABS3_SELF(&v);
     return v;
 }
 
@@ -1127,44 +1016,6 @@ static inline float V4_Sum3(const V4 &v)
 {
     return v.x + v.y + v.z;
 }
-
-/* the three corners into the space of m (points) and the normal (a
-   direction; its w 2, as the original), one VU0 sequence */
-#ifdef __MWERKS__
-#define VU0_APPLY_TRI(t0, t1, t2, tn, v0, v1, v2, n, m) \
-    __asm__ __volatile__( \
-    "lqc2 $vf4, 0(%8)\n" \
-    "lqc2 $vf5, 16(%8)\n" \
-    "lqc2 $vf6, 32(%8)\n" \
-    "lqc2 $vf7, 48(%8)\n" \
-    "lqc2 $vf8, 0(%3)\n" \
-    "lqc2 $vf9, 0(%4)\n" \
-    "lqc2 $vf10, 0(%5)\n" \
-    "lqc2 $vf11, 0(%7)\n" \
-    "vmulw.w $vf12, $vf0, $vf0w\n" \
-    "vmulax.xyz $ACC, $vf4, $vf8x\n" \
-    "vmadday.xyz $ACC, $vf5, $vf8y\n" \
-    "vmaddz.xyz $vf12, $vf6, $vf8z\n" \
-    "vadd.xyz $vf12, $vf12, $vf7\n" \
-    "sqc2 $vf12, 0(%0)\n" \
-    "vmulax.xyz $ACC, $vf4, $vf9x\n" \
-    "vmadday.xyz $ACC, $vf5, $vf9y\n" \
-    "vmaddz.xyz $vf12, $vf6, $vf9z\n" \
-    "vadd.xyz $vf12, $vf12, $vf7\n" \
-    "sqc2 $vf12, 0(%1)\n" \
-    "vmulax.xyz $ACC, $vf4, $vf10x\n" \
-    "vmadday.xyz $ACC, $vf5, $vf10y\n" \
-    "vmaddz.xyz $vf12, $vf6, $vf10z\n" \
-    "vadd.xyz $vf12, $vf12, $vf7\n" \
-    "sqc2 $vf12, 0(%2)\n" \
-    "vmulax.xyz $ACC, $vf4, $vf11x\n" \
-    "vmadday.xyz $ACC, $vf5, $vf11y\n" \
-    "vmaddz.xyz $vf12, $vf6, $vf11z\n" \
-    "vadd.wxyz $vf12, $vf12, $vf0\n" \
-    "sqc2 $vf12, 0(%6)\n" \
-        : : "r"(t0), "r"(t1), "r"(t2), "r"(v0), "r"(v1), "r"(v2), "r"(tn), "r"(n), "r"(m) \
-        : "memory")
-#endif
 
 /* the edge axis a x e for one of the three edges (written out per case) */
 #define SEP_EDGE_X(e) l->y = -(e).z; l->z = (e).y
@@ -1392,14 +1243,7 @@ static inline Vec4 Vec4_AbsV(const Vec4 &v)
     Vec4 r;
 
     VU0_SET_DEFAULT(&r);
-#ifdef __MWERKS__
-    __asm__ __volatile__("lqc2 $vf4, 0(%1)\n" "vabs.xyz $vf6, $vf4\n" "sqc2 $vf6, 0(%0)\n"
-                         : : "r"(&r), "r"(&v) : "memory");
-#else
-    r.x = FABSF(v.x);
-    r.y = FABSF(v.y);
-    r.z = FABSF(v.z);
-#endif
+    VU0_ABS3(&r, &v);
     return r;
 }
 
@@ -1667,22 +1511,6 @@ static inline float V4_DotTo(const V4 &n, const V4 &v)
     VU0_DOT3_TO(r, &n, &v);
     return r;
 }
-
-/* v . v with v already in vf4 (VU0) */
-#ifdef __MWERKS__
-#define VU0_LENSQ_NEXT(r, v) \
-    __asm__ __volatile__( \
-    "vmove.wxyz $vf5, $vf4\n" \
-    "vmul.xyz $vf5, $vf4, $vf5\n" \
-    "vaddw.x $vf6, $vf0, $vf0w\n" \
-    "vadday.x $ACC, $vf5, $vf5y\n" \
-    "vmaddz.x $vf5, $vf6, $vf5z\n" \
-    "qmfc2 $2, $vf5\n" \
-    "mtc1 $2, %0\n" \
-        : "=f"(r) : : "$2")
-#else
-#define VU0_LENSQ_NEXT(r, v) ((r) = VU0_DOT3((v), (v)))
-#endif
 
 /* the square of the length of v, which the last product left in vf4 */
 static inline float V4_LenSqNext(const V4 &v)
@@ -2007,20 +1835,6 @@ s32 BBT_BoxSegsWalk(const Vec4 *cA, const Vec4 *hA, const Vec4 *mA, u16 node,
     return 0;
 }
 
-/* a . b on xyz with a already in vf4 (the VU0_DOT3_TO before it loaded it) */
-#ifdef __MWERKS__
-#define VU0_DOT3_NEXT(r, b) \
-    __asm__ __volatile__( \
-    "lqc2 $vf5, 0(%1)\n" \
-    "vmul.xyz $vf5, $vf4, $vf5\n" \
-    "vaddw.x $vf6, $vf0, $vf0w\n" \
-    "vadday.x $ACC, $vf5, $vf5y\n" \
-    "vmaddz.x $vf5, $vf6, $vf5z\n" \
-    "qmfc2 $2, $vf5\n" \
-    "mtc1 $2, %0\n" \
-        : "=f"(r) : "r"(b) : "$2")
-#endif
-
 /* This temporary is passed by value and copied with lq/sq. Align it
    here. Changing the shared Vec4 layout moves fields of the ray set. */
 struct SegmentDirection : Vec4Diff {
@@ -2036,11 +1850,12 @@ static inline void V4_ToLocalDirTo(V4 &out, SegmentDirection v, const Vec4 *m)
     out = r;
 }
 
-static inline float V4_DotNext(const V4 &v)
+/* a . v, a the vector of the product before (inlined) */
+static inline float V4_DotNext(const V4 &a, const V4 &v)
 {
     float r;
 
-    VU0_DOT3_NEXT(r, &v);
+    VU0_DOT3_NEXT(r, &a, &v);
     return r;
 }
 
@@ -2063,14 +1878,14 @@ static inline float Seg_EdgeDistanceV(const V4 &a, const V4 &d, const V4 &p, con
     n.SetCross(d, c);
     n.SetNormalized(n);
     xp = -V4_DotTo(n, p);
-    xa = V4_DotNext(a);
-    xd = V4_DotNext(d);
+    xa = V4_DotNext(n, a);
+    xd = V4_DotNext(n, d);
     s = -(xp + xa) / xd;
     n.SetCross(e, c);
     n.SetNormalized(n);
     da = -V4_DotTo(n, a);
-    dp = V4_DotNext(p);
-    dd = V4_DotNext(e);
+    dp = V4_DotNext(n, p);
+    dd = V4_DotNext(n, e);
     t = -(da + dp) / dd;
     if (s >= 0.0f && s <= 1.0f && t >= 0.0f && t <= 1.0f)
         return Seg_LenD((d * s + a) - (e * t + p));
@@ -2100,7 +1915,7 @@ static inline s32 Capsule_TriHit(const Vec4 *seg, const BoxTreeTri *tri, const V
     V4_ToLocalTo(a, *(const V4 *)&seg[0], m);
     V4_ToLocalDirTo(dl, SegmentDirection(seg), m);
     VU0_DOT3_TO(dn, &n, &a);
-    VU0_DOT3_NEXT(dd, &dl);
+    VU0_DOT3_NEXT(dd, &n, &dl);
     s = -(tri->d + dn) / dd;
     s = FMIN(s, 1.0f);
     s = FMAX(s, 0.0f);
@@ -3060,11 +2875,11 @@ void BBT_BuildMesh(BoxTreeNode **outNodes, BoxTreeTri **outTris, Vec4 *frame, Ve
         (&(*outTris)[i])->v[1] = (u16)recs[i].v[1];
         (&(*outTris)[i])->v[2] = (u16)recs[i].v[2];
         (&(*outTris)[i])->d = recs[i].d;
-        FTOI_STORE_N(q, 32767.0f * recs[i].normal.x + 0.5f);
+        FTOI_STORE_S(q, 32767.0f * recs[i].normal.x + 0.5f);
         nrm[0] = (s16)q;
-        FTOI_STORE_N(q, 32767.0f * recs[i].normal.y + 0.5f);
+        FTOI_STORE_S(q, 32767.0f * recs[i].normal.y + 0.5f);
         nrm[1] = (s16)q;
-        FTOI_STORE_N(q, 32767.0f * recs[i].normal.z + 0.5f);
+        FTOI_STORE_S(q, 32767.0f * recs[i].normal.z + 0.5f);
         nrm[2] = (s16)q;
         {
             BoxTreeTri *o = &(*outTris)[i];

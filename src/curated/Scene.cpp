@@ -53,7 +53,7 @@ extern "C" u32   strlen(const char *s);                                         
 extern u32   strcspn(const char *s, const char *reject);                        /* 0x0036fb18 */
 extern "C" char *strncpy(char *dst, const char *src, u32 n);                        /* 0x00370160 */
 extern float sqrtf(float x);                                                    /* VU0 rsqrt */
-extern void  SoultreeObject_SetPositionVal(SoultreeNode *self, const Vec4 *p);  /* 0x001657c0 */
+extern void  SoultreeObject_SetPositionVal(SoultreeNode *self, Vec4Arg p);  /* 0x001657c0 */
 extern void  SoultreeObject_SetOrientation(SoultreeObject *self, const Vec4 *fwd, const Vec4 *up,
                                            s32 mode, s32 keep, s32 exact);      /* 0x00164dd0 */
 extern void  SoultreeObject_InsertInSpace(SoultreeObject *self, void *space, s32 mode); /* 0x00168080 */
@@ -2516,7 +2516,7 @@ int BasicScene_PrepareGeom(BasicScene *self)
         }
     }
     if (self->skyMounts != NULL) {
-        SoultreeObject_SetPositionVal(&self->skyMounts->node, &g_renderer->camera->pos);
+        SoultreeObject_SetPositionVal(&self->skyMounts->node, VEC4_ARG(&g_renderer->camera->pos));
         SoultreeObject_UpdateSearch(&self->skyMounts->node);
     }
     return GameObject_PrepareGeom(&self->base);
@@ -4444,7 +4444,7 @@ int StandardStaticModel_Create(StandardStaticModel *self, BasicScene *scene)
             self->model, self->data->file, 0, self->data->base.useDynamicLighting))) {
         BIT_OF(self->model->flags173, 0, 3) = self->data->base.shadowReceiver;
         Str_CopyMax(self->model->node.name, self->data->file, 0x3f);
-        SoultreeObject_SetPositionVal(&self->model->node, &self->data->base.pos);
+        SoultreeObject_SetPositionVal(&self->model->node, VEC4_ARG(&self->data->base.pos));
         SoultreeObject_SetOrientation(&self->model->node, &self->data->base.look,
                                       &self->data->base.up, 1, 0, 0);
         SoultreeObject_InsertInSpace(&self->model->node, scene->visSpaces[scene->zone], 1);
@@ -5033,6 +5033,8 @@ static const void *AmbientSounds_typeinfo_bases[] = {        /* 0x0042a750 */
 };
 static const void *AmbientSounds_typeinfo[2] = { "AmbientSounds", AmbientSounds_typeinfo_bases };       /* 0x0042a768 */
 static const void *BasicSound_typeinfo[2] = { "BasicSound", 0 };          /* 0x0042a790 */
+void *BasicSound_vtable[4] = {                /* 0x00456ca0 pure */
+    (void *)BasicSound_typeinfo, 0, 0, 0 };
 static const void *AmbientSound_typeinfo_bases[] = {         /* 0x0042a798 */
     (void *)BasicSound_typeinfo, 0, 0, 0,
 };

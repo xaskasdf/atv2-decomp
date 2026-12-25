@@ -17,6 +17,7 @@
 #include "curated/vtables.h"
 #include "curated/vcall.h"
 #include "curated/psx_render.h"                 /* g_gameConfig, Mem_*, strcpy, strcat */
+#include "curated/vu0_ops.h"
 
 extern int   rand(void);                                                        /* 0x0036e7a0 */
 extern int   ParameterBlock_SelectSection(ParameterBlock *pb, const char *name); /* FUN_00141810 */
@@ -112,55 +113,6 @@ SnowParticleEmitter *SnowParticleEmitter_Setup(SnowParticleEmitter *self, Partic
     return self;
 }
 
-#ifdef __MWERKS__
-/* VU0: a flake's velocity (min + (max - min) r + vel), its start (pos +
-   v r.w in x and z, pos.y) and lv.w = 1 / (lv.x *= r.y) */
-#define SNOW_VU0_EMIT(pos, minR, maxR, vel0, epos, r, vel, lv) \
-    __asm__ __volatile__( \
-    "lqc2 $vf6, 0(%7)\n" \
-    "lqc2 $vf1, 0(%1)\n" \
-    "lqc2 $vf2, 0(%2)\n" \
-    "lqc2 $vf3, 0(%5)\n" \
-    "vmuly.x $vf6, $vf6, $vf3y\n" \
-    "lqc2 $vf4, 0(%3)\n" \
-    "lqc2 $vf5, 0(%4)\n" \
-    "vadda.xyz $ACC, $vf1, $vf0\n" \
-    "vdiv $Q, $vf0w, $vf6x\n" \
-    "vsub.xyz $vf10, $vf2, $vf1\n" \
-    "vadd.y $vf15, $vf5, $vf0\n" \
-    "nop\n" \
-    "nop\n" \
-    "vmadda.xyz $ACC, $vf10, $vf3\n" \
-    "vmaddw.xyz $vf13, $vf4, $vf0w\n" \
-    "vadda.xyz $ACC, $vf5, $vf0\n" \
-    "vmulq.w $vf6, $vf0, $Q\n" \
-    "nop\n" \
-    "vmaddw.xz $vf15, $vf13, $vf3w\n" \
-    "sqc2 $vf15, 0(%0)\n" \
-    "sqc2 $vf13, 0(%6)\n" \
-    "sqc2 $vf6, 0(%7)\n" \
-    : : "r"(pos), "r"(minR), "r"(maxR), "r"(vel0), "r"(epos), "r"(r), "r"(vel), "r"(lv) : "memory")
-#else
-#define SNOW_VU0_EMIT(pos, minR, maxR, vel0, epos, r, vel, lv) \
-    do { \
-        (vel)->x = (minR)->x + ((maxR)->x - (minR)->x) * (r)->x + (vel0)->x; \
-        (vel)->y = (minR)->y + ((maxR)->y - (minR)->y) * (r)->y + (vel0)->y; \
-        (vel)->z = (minR)->z + ((maxR)->z - (minR)->z) * (r)->z + (vel0)->z; \
-        (pos)->x = (epos)->x + (vel)->x * (r)->w; \
-        (pos)->y = (epos)->y; \
-        (pos)->z = (epos)->z + (vel)->z * (r)->w; \
-        (lv)->x *= (r)->y; \
-        (lv)->w = ((lv)->x != 0.0f) ? 1.0f / (lv)->x : 3.4028235e38f; \
-    } while (0)
-#endif
-
-/* lv.x read back in asm (one that nothing after it moves above, as the
-   original's order shows) */
-#ifdef __MWERKS__
-#define SNOW_READ_BACK(f, m) asm volatile { lwc1 f, m }
-#else
-#define SNOW_READ_BACK(f, m) ((f) = (m))
-#endif
 
 /* the particles' colour, its alpha 1 (inlined) */
 static inline void SnowVU_SetColor(ParticleVUPhysics *vu, const Vec4 *c)
@@ -216,12 +168,7 @@ int SnowParticleEmitter_Tick(SnowParticleEmitter *self, float dt)
     vu->groundLevel = -10000.0f;
     vu->gravity = 0.0f;
     n = pe->emitRate * dt;
-    {
-        float r_;
-
-        __asm__ __volatile__("max.s $f8, %1, %2\n" "nop\n" "swc1 $f8, 0(%0)\n" : : "r"(&r_), "f"(pe->minPerFrame), "f"(n) : "memory");
-        n = r_;
-    }
+    n = FMAX(pe->minPerFrame, n);
 
     for (i = 0; (float)i < n; i++) {
         if (vu->count < vu->capacity) {
@@ -251,12 +198,12 @@ int SnowParticleEmitter_Tick(SnowParticleEmitter *self, float dt)
                 lv = t;
             }
             vp->size = pe->initialSize;
-            SNOW_VU0_EMIT(&vp->pos, &self->minRange, &self->maxRange, &pe->velocity, &pe->pos, &r,
+            VU0_EMIT_IN_RANGE(&vp->pos, &self->minRange, &self->maxRange, &pe->velocity, &pe->pos, &r,
                           &vp->vel, &lv);
             {
                 float life;
 
-                SNOW_READ_BACK(life, lv.x);
+                FLOAT_READ_BACK(life, lv.x);
                 vp->life = life;
             }
             vp->invLife = lv.w;

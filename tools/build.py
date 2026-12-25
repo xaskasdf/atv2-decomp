@@ -48,7 +48,7 @@ COMPILER_PROFILES = os.path.join(
     PROJECT_ROOT, "config", "compiler_profiles.json"
 )
 WIBO = os.environ.get("WIBO") or os.path.expanduser("~/bin/wibo")
-ASM_COMPILER = "/usr/local/sce/ee/gcc/bin/ee-gcc"
+ASM_COMPILER = os.path.join(PROJECT_ROOT, "compiler", "ee-gcc2.96", "bin", "ee-gcc")
 
 ELF_LOAD_VADDR = 0x100000
 ELF_LOAD_FOFFSET = 0x80

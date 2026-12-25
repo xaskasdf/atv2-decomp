@@ -29,6 +29,8 @@
 #include "curated/game_object.h"
 #include "curated/texture_cache.h"
 #include "curated/vtables.h"
+#include "curated/mmi_ops.h"
+#include "curated/ee_ops.h"
 
 /* a struct assigned through pointers of its own: both addresses are made before the load
    (inlined) */
@@ -156,6 +158,7 @@ s32 g_texNeedFlush;                                 /* 0x004943b0 */
 s32 g_texDecodeIndex;                               /* 0x004973c0 */
 s32 g_texRequestCount;                              /* 0x004973c8 */
 s32 g_lodBiasEnabled;                               /* 0x004973d0 */
+s32 g_lodBiasK = -100;                              /* 0x00404df0 TEX1.K when enabled */
 s32 g_texStat4973d8;                                /* 0x004973d8 */
 s32 g_texStatA;                                     /* 0x004973e0 */
 s32 g_texStatAPrev;                                 /* 0x004973e8 */
@@ -201,82 +204,7 @@ static PeakStatAlt s_texStat4(5000);               /* 0x00497500 */
 #define GS_BUSDIR               (*(volatile u64 *)0x12001040)
 #define DMA_TAG_END             0x70    /* byte 3 of an END tag */
 
-/* the FPU registers and FCR0/FCR31 kept across an interrupt handler */
-#define FPU_SAVE(regs, fcr)                                               \
-    __asm__ __volatile__(                                                 \
-        "swc1 $f0, 0x0(%0)\n\t"                                           \
-        "swc1 $f1, 0x4(%0)\n\t"                                           \
-        "swc1 $f2, 0x8(%0)\n\t"                                           \
-        "swc1 $f3, 0xc(%0)\n\t"                                           \
-        "swc1 $f4, 0x10(%0)\n\t"                                          \
-        "swc1 $f5, 0x14(%0)\n\t"                                          \
-        "swc1 $f6, 0x18(%0)\n\t"                                          \
-        "swc1 $f7, 0x1c(%0)\n\t"                                          \
-        "swc1 $f8, 0x20(%0)\n\t"                                          \
-        "swc1 $f9, 0x24(%0)\n\t"                                          \
-        "swc1 $f10, 0x28(%0)\n\t"                                         \
-        "swc1 $f11, 0x2c(%0)\n\t"                                         \
-        "swc1 $f12, 0x30(%0)\n\t"                                         \
-        "swc1 $f13, 0x34(%0)\n\t"                                         \
-        "swc1 $f14, 0x38(%0)\n\t"                                         \
-        "swc1 $f15, 0x3c(%0)\n\t"                                         \
-        "swc1 $f16, 0x40(%0)\n\t"                                         \
-        "swc1 $f17, 0x44(%0)\n\t"                                         \
-        "swc1 $f18, 0x48(%0)\n\t"                                         \
-        "swc1 $f19, 0x4c(%0)\n\t"                                         \
-        "swc1 $f20, 0x50(%0)\n\t"                                         \
-        "swc1 $f21, 0x54(%0)\n\t"                                         \
-        "swc1 $f22, 0x58(%0)\n\t"                                         \
-        "swc1 $f23, 0x5c(%0)\n\t"                                         \
-        "swc1 $f24, 0x60(%0)\n\t"                                         \
-        "swc1 $f25, 0x64(%0)\n\t"                                         \
-        "swc1 $f26, 0x68(%0)\n\t"                                         \
-        "swc1 $f27, 0x6c(%0)\n\t"                                         \
-        "swc1 $f28, 0x70(%0)\n\t"                                         \
-        "swc1 $f29, 0x74(%0)\n\t"                                         \
-        "swc1 $f30, 0x78(%0)\n\t"                                         \
-        "swc1 $f31, 0x7c(%0)\n\t"                                         \
-        "cfc1 $8, $0\n\tcfc1 $9, $31\n\tsq $8, 0(%1)\n\tsq $9, 0x10(%1)"  \
-        : : "r"(regs), "r"(fcr) : "$8", "$9", "memory")
 
-#define FPU_RESTORE(regs, fcr)                                            \
-    __asm__ __volatile__(                                                 \
-        "lwc1 $f0, 0x0(%0)\n\t"                                           \
-        "lwc1 $f1, 0x4(%0)\n\t"                                           \
-        "lwc1 $f2, 0x8(%0)\n\t"                                           \
-        "lwc1 $f3, 0xc(%0)\n\t"                                           \
-        "lwc1 $f4, 0x10(%0)\n\t"                                          \
-        "lwc1 $f5, 0x14(%0)\n\t"                                          \
-        "lwc1 $f6, 0x18(%0)\n\t"                                          \
-        "lwc1 $f7, 0x1c(%0)\n\t"                                          \
-        "lwc1 $f8, 0x20(%0)\n\t"                                          \
-        "lwc1 $f9, 0x24(%0)\n\t"                                          \
-        "lwc1 $f10, 0x28(%0)\n\t"                                         \
-        "lwc1 $f11, 0x2c(%0)\n\t"                                         \
-        "lwc1 $f12, 0x30(%0)\n\t"                                         \
-        "lwc1 $f13, 0x34(%0)\n\t"                                         \
-        "lwc1 $f14, 0x38(%0)\n\t"                                         \
-        "lwc1 $f15, 0x3c(%0)\n\t"                                         \
-        "lwc1 $f16, 0x40(%0)\n\t"                                         \
-        "lwc1 $f17, 0x44(%0)\n\t"                                         \
-        "lwc1 $f18, 0x48(%0)\n\t"                                         \
-        "lwc1 $f19, 0x4c(%0)\n\t"                                         \
-        "lwc1 $f20, 0x50(%0)\n\t"                                         \
-        "lwc1 $f21, 0x54(%0)\n\t"                                         \
-        "lwc1 $f22, 0x58(%0)\n\t"                                         \
-        "lwc1 $f23, 0x5c(%0)\n\t"                                         \
-        "lwc1 $f24, 0x60(%0)\n\t"                                         \
-        "lwc1 $f25, 0x64(%0)\n\t"                                         \
-        "lwc1 $f26, 0x68(%0)\n\t"                                         \
-        "lwc1 $f27, 0x6c(%0)\n\t"                                         \
-        "lwc1 $f28, 0x70(%0)\n\t"                                         \
-        "lwc1 $f29, 0x74(%0)\n\t"                                         \
-        "lwc1 $f30, 0x78(%0)\n\t"                                         \
-        "lwc1 $f31, 0x7c(%0)\n\t"                                         \
-        "lq $8, 0(%1)\n\tlq $9, 0x10(%1)\n\tctc1 $8, $0\n\tctc1 $9, $31"  \
-        : : "r"(regs), "r"(fcr)                                    \
-        : "$8", "$9", "$f20", "$f21", "$f22", "$f23", "$f24", "$f25", "$f26",   \
-          "$f27", "$f28", "$f29", "$f30", "$f31")
 
 /* --------------------------------------------------------------- part 1 */
 
@@ -413,7 +341,7 @@ static int TexCache_Vif1Handler(int channel)
         iEnableDmac(1);
     }
     FPU_RESTORE(fregs, fcr);
-    __asm__ __volatile__("sync.l\n\tei");
+    EE_SYNC_ENABLE_INTERRUPTS();
     return -1;
 }
 
@@ -457,7 +385,7 @@ static int TexCache_DmaHandler(int cause)
         g_textureCache->readIndex++;
     }
     FPU_RESTORE(fregs, fcr);
-    __asm__ __volatile__("sync.l\n\tei");
+    EE_SYNC_ENABLE_INTERRUPTS();
     return -1;
 }
 
@@ -863,12 +791,7 @@ int TexCachePool_CopyToSlot(TexCachePool *self, TexCacheSlot *slot)
             for (row = 0; row < 16; row++) {
                 p0 = src++;
                 p1 = src++;
-                asm {
-                    lq $t0, 0(p0)
-                    lq $t1, 0(p1)
-                    sq $t0, 0(dst)
-                    sq $t1, 16(dst)
-                }
+                QWORD_COPY2(dst, p0, p1);
                 dst += stride;
             }
         }

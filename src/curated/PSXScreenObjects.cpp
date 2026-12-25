@@ -1122,6 +1122,8 @@ void ScreenText_SetPosition(struct ScreenText *, float, float);
 void ScreenText_SetRotation(struct ScreenText *, float);
 void ScreenText_SetScale(struct ScreenText *, float);
 void ScreenText_SetSize(struct ScreenText *, float);
+void ScreenText_SetJustify(ScreenText *self, s32 justify);
+void ScreenText_virtual_25(ScreenText *self);
 void *PSXScreenText_vtable[] = {              /* 0x0045d910 */
     (void *)PSXScreenText_typeinfo, 0, (void *)PSXScreenText_dtor, (void *)PSXScreenText_Init,
     (void *)PSXScreenText_InitText, (void *)PSXScreenText_Draw, (void *)PSXScreenText_Slot4,
@@ -1131,4 +1133,6 @@ void *PSXScreenText_vtable[] = {              /* 0x0045d910 */
     (void *)ScreenText_GetAlpha, (void *)ScreenText_SetRotation, (void *)ScreenText_GetRotation,
     (void *)ScreenText_SetDrawPosition, (void *)PSXScreenText_GetDrawPosition, (void *)ScreenText_SetScale,
     (void *)ScreenText_GetScale, (void *)ScreenText_SetSize, (void *)PSXScreenText_GetDepth,
+    (void *)PSXScreenText_GetFont, (void *)ScreenText_SetJustify, (void *)ScreenText_virtual_25,
+    (void *)PSXScreenText_PrefixWidth, (void *)PSXScreenText_Slot27,
 };

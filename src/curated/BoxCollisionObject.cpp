@@ -41,95 +41,33 @@ static inline void Vec4_Default(Vec4 *v)
 /* the rows of the identity (VU0) */
 static inline void Mat_Identity(Vec4 *m)
 {
-#ifdef __MWERKS__
     VU0_IDENTITY(m);
-#else
-    Vec4_Default(&m[3]);
-    m[2].x = 0.0f; m[2].y = 0.0f; m[2].z = 1.0f; m[2].w = 0.0f;
-    m[0].x = 1.0f; m[0].y = 0.0f; m[0].z = 0.0f; m[0].w = 0.0f;
-    m[1].x = 0.0f; m[1].y = 1.0f; m[1].z = 0.0f; m[1].w = 0.0f;
-#endif
 }
 
 /* out = a x b for a rigid a (rows 0-2 without their w; VU0) */
 static inline void Mat_MulRigid(Vec4 *out, const Vec4 *a, const Vec4 *b)
 {
-#ifdef __MWERKS__
     VU0_MATMUL_RIGID(out, a, b);
-#else
-    Vec4 r[4];
-    s32  i;
-
-    for (i = 0; i < 3; i++) {
-        r[i].x = a[i].x * b[0].x + a[i].y * b[1].x + a[i].z * b[2].x;
-        r[i].y = a[i].x * b[0].y + a[i].y * b[1].y + a[i].z * b[2].y;
-        r[i].z = a[i].x * b[0].z + a[i].y * b[1].z + a[i].z * b[2].z;
-        r[i].w = a[i].x * b[0].w + a[i].y * b[1].w + a[i].z * b[2].w;
-    }
-    r[3].x = a[3].x * b[0].x + a[3].y * b[1].x + a[3].z * b[2].x + a[3].w * b[3].x;
-    r[3].y = a[3].x * b[0].y + a[3].y * b[1].y + a[3].z * b[2].y + a[3].w * b[3].y;
-    r[3].z = a[3].x * b[0].z + a[3].y * b[1].z + a[3].z * b[2].z + a[3].w * b[3].z;
-    r[3].w = a[3].x * b[0].w + a[3].y * b[1].w + a[3].z * b[2].w + a[3].w * b[3].w;
-    for (i = 0; i < 4; i++)
-        out[i] = r[i];
-#endif
 }
 
 /* the inverse of a rigid m: the rotation transposed, the position turned
    back through it (VU0) */
 static inline void Mat_InvertRigid(Vec4 *out, const Vec4 *m)
 {
-#ifdef __MWERKS__
     VU0_MATCOPY(out, m);                /* copied, then inverted in place */
     VU0_INVERT_RIGID(out, out);
-#else
-    Vec4 r[4];
-    s32  i;
-
-    r[0].x = m[0].x; r[0].y = m[1].x; r[0].z = m[2].x; r[0].w = m[0].w;
-    r[1].x = m[0].y; r[1].y = m[1].y; r[1].z = m[2].y; r[1].w = m[1].w;
-    r[2].x = m[0].z; r[2].y = m[1].z; r[2].z = m[2].z; r[2].w = m[2].w;
-    r[3].x = -(m[3].x * r[0].x + m[3].y * r[1].x + m[3].z * r[2].x);
-    r[3].y = -(m[3].x * r[0].y + m[3].y * r[1].y + m[3].z * r[2].y);
-    r[3].z = -(m[3].x * r[0].z + m[3].y * r[1].z + m[3].z * r[2].z);
-    r[3].w = m[3].w;
-    for (i = 0; i < 4; i++)
-        out[i] = r[i];
-#endif
 }
 
 /* v.x m[0] + v.y m[1] + v.z m[2], w 1 (a direction) */
 static inline void Mat_RotateVec(Vec4 *out, const Vec4 *v, const Vec4 *m)
 {
-#ifdef __MWERKS__
     VU0_ROTATE(out, v, m);
-#else
-    Vec4 a = *v;
-    Vec4 r;
-
-    r.x = m[0].x * a.x + m[1].x * a.y + m[2].x * a.z;
-    r.y = m[0].y * a.x + m[1].y * a.y + m[2].y * a.z;
-    r.z = m[0].z * a.x + m[1].z * a.y + m[2].z * a.z;
-    r.w = 1.0f;
-    *out = r;
-#endif
 }
 
 /* the same plus m[3] (a point), w 1 */
 static inline void Mat_TransformPoint(Vec4 *out, const Vec4 *v, const Vec4 *m)
 {
-#ifdef __MWERKS__
     VU0_TRANSFORM(out, v, m);
-#else
-    Vec4 a = *v;
-    Vec4 r;
-
-    r.x = m[0].x * a.x + m[1].x * a.y + m[3].x + m[2].x * a.z;
-    r.y = m[0].y * a.x + m[1].y * a.y + m[3].y + m[2].y * a.z;
-    r.z = m[0].z * a.x + m[1].z * a.y + m[2].z * a.z + m[3].z;
-    r.w = 1.0f;
-    *out = r;
-#endif
 }
 
 /* 0x00325f10 (112 B) */
@@ -422,6 +360,8 @@ int GameObject_RenderPost3D(struct GameObject *);
 int GameObject_Restore(struct GameObject *);
 int GameObject_Slot13(struct GameObject *);
 int GameObject_TickInactive(struct GameObject *, float);
+void *BoxCollisionObject_vtable[] = {         /* 0x004600d0 */
+    (void *)BoxCollisionObject_typeinfo, 0 };
 void *BoxCollisionObject_vtable_8[] = {       /* 0x004600d8 */
     (void *)BoxCollisionObject_typeinfo, (void *)-8, (void *)BoxCollisionObject_DtorThunk,
     (void *)BaseObject_AddRef, (void *)GameObject_Release, (void *)BaseObject_RefCount,

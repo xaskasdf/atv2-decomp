@@ -22,6 +22,7 @@
 #include "curated/vtables.h"
 #include "curated/vcall.h"
 #include "curated/v4.h"
+#include "curated/mmi_ops.h"
 
 extern void  PSXSurfaceShaderList_Queue(PSXSurfaceShaderInstance *inst, PSXSurfaceGeometry *geom,
                                         DmaTag *extraPacket, DmaTag *vertexAnimPacket,
@@ -256,10 +257,8 @@ PSXWater *PSXWater_Init(PSXWater *self, const char *path, void *arg2, s32 layers
 /* 0x00188270 (280 B) vtable slot 28: a layer reset at pos, its points
    scale apart; both buffers still, the normal map flat */
 #pragma optimization_level 4
-void PSXWater_InitLayer(PSXWater *self, WaterLayer *layer, const Vec4 *pos, float scale)
+void PSXWater_InitLayer(PSXWater *self, WaterLayer *layer, Vec4Arg p, float scale)
 {
-    Vec4 p;
-    VEC4_COPY_SQD(&p, pos);
     u32  *pixels;
     s32   i;
 
@@ -355,85 +354,20 @@ void PSXWater_SetGeometry(PSXWater *self, PSXSurfaceGeometry *geom)
     geom->packet = &self->vertexTag;
 }
 
-/* a step of a layer's waves from src into dst, the grid moved by dx cells
-   and dz8 rows (inline asm in the binary): rows 9 on of the grid, cells 1
-   to cells - 2 of a row; the heights also to s_heights (row 8 on). A
-   point's acceleration is 75 x its four neighbours - 301 x its height -
-   velocity / 64, a quarter of it added to the velocity */
-#define PSXWater_Step(self, src, dst, dx, dz8) \
-    do { \
-    s32        w = (self)->water.cells; \
-    s32        first = 9 * w + 1; \
-    WaterCell *row = (WaterCell *)UCAB((WaterCell *)UCAB((dst)) + first); \
-    WaterCell *end = (WaterCell *)UCAB((WaterCell *)UCAB((dst)) + w * (self)->water.size) - first; \
-    WaterCell *in = (src) + first + (dz8) * w + (dx); \
-    s16       *hrow = (s16 *)(UCAB(s_heights) + 0x810); \
-    WaterCell *c, *p, *last; \
-    s16       *hp; \
-    s16        prev[8]; \
-    s32        i, sum, acc, v, h; \
- \
-    for (; row < end; row += w, in += w, hrow += 0x80) { \
-        last = (WaterCell *)UCAB(row + w - 2); \
-        for (i = 0; i < 8; i++) \
-            prev[i] = 0; \
-        for (c = row, p = in, hp = hrow; c < last; c++, p++, hp += 8) { \
-            for (i = 0; i < 8; i++) { \
-                sum = Sat16(Sat16(p->west[i] + p->east[i]) + Sat16(p[w].h[i] + p[-w].h[i])); \
-                acc = sum * 75 + (p->vel[i] >> 6) * -1 + p->h[i] * -301; \
-                v = Clamp(Sat16(p->vel[i] + (Sat16(acc) >> 2)), -16000, 16000); \
-                h = Clamp(Sat16(p->h[i] + (v >> 8)), -127, 127); \
-                if (h > -5 && h < 5 && v > -80 && v < 80) { \
-                    h = 0;                                  /* at rest */ \
-                    v = 0; \
-                } \
-                c->h[i] = h; \
-                c->vel[i] = v; \
-                hp[i] = Sat16(h + 127); \
-            } \
-            for (i = 0; i < 7; i++)                         /* qfsrv, 1 halfword */ \
-                c[-1].east[i] = prev[i + 1]; \
-            c[-1].east[7] = c->h[0]; \
-            c->west[0] = prev[7];                           /* qfsrv, 7 halfwords */ \
-            for (i = 1; i < 8; i++) \
-                c->west[i] = c->h[i - 1]; \
-            if (c == row) \
-                c[-1].east[7] = 0; \
-            for (i = 0; i < 8; i++) \
-                prev[i] = c->h[i]; \
-        } \
-        for (i = 0; i < 7; i++) \
-            c[-1].east[i] = prev[i + 1]; \
-        c[-1].east[7] = 0; \
-    } \
-    } while (0)
-
-/* the slope between the low bytes of two heights: their difference,
-   saturated, plus the bias (paddb, psubsb, paddb) */
-static inline u32 PSXWater_Slope(s32 a, s32 b, u8 bias)
-{
-    s32 d = (s8)(u8)((u8)a + bias) - (s8)(u8)((u8)b + bias);
-
-    return (u8)(Clamp(d, -128, 127) + bias);
-}
-
-/* the normal map of rows 8 to 119 from s_heights (inline asm in the
-   binary): height, the slope along x (2 points left minus 1 right) and
-   along z (the row above minus the row below) */
-static inline void PSXWater_BuildNormals(u32 *pixels)
-{
-    const s16 *f = s_heights + 0x400;
-    u32       *out = (u32 *)UCAB(pixels) + 0x400;
-    u8         bias = (u8)s_byteBias[0];
-    s32        i;
-
-    for (i = 0; i < 0x700 * 8; i++)
-        out[i] = (u16)f[i] | PSXWater_Slope(f[i - 2], f[i + 1], bias) << 8 |
-                 PSXWater_Slope(f[i - 0x80], f[i + 0x80], bias) << 16;
-}
-
-extern s16 g_waterStepK[11][8];     /* 0x00404e00 the step's halfword constants, 8 of each: -127,
+s16 g_waterStepK[11][8] = {         /* 0x00404e00 the step's halfword constants, 8 of each: -127,
                                        127, -16000, 16000, -5, 5, -80, 80, -1, 75, -301 */
+    { -127, -127, -127, -127, -127, -127, -127, -127 },
+    { 127, 127, 127, 127, 127, 127, 127, 127 },
+    { -16000, -16000, -16000, -16000, -16000, -16000, -16000, -16000 },
+    { 16000, 16000, 16000, 16000, 16000, 16000, 16000, 16000 },
+    { -5, -5, -5, -5, -5, -5, -5, -5 },
+    { 5, 5, 5, 5, 5, 5, 5, 5 },
+    { -80, -80, -80, -80, -80, -80, -80, -80 },
+    { 80, 80, 80, 80, 80, 80, 80, 80 },
+    { -1, -1, -1, -1, -1, -1, -1, -1 },
+    { 75, 75, 75, 75, 75, 75, 75, 75 },
+    { -301, -301, -301, -301, -301, -301, -301, -301 },
+};
 
 /* p += m (inlined) */
 static inline void Water_MoveBy(Vec4 *p, V4 m)
@@ -492,8 +426,8 @@ int PSXWater_Tick(PSXWater *self, float dt)
         dz = (dz > -1) ? dz : -1;
         dz = (dz <= 0) ? dz : 1;
         dz <<= 3;
-#ifdef __MWERKS__
-        /* the step (the original's MMI block; PSXWater_Step is the same in C) */
+        /* a step of the layer's waves into its other buffer, the grid moved by dx cells and dz rows:
+           rows 9 on of the grid, cells 1 to cells - 2 of a row; the heights also to s_heights (row 8 on) */
         {
             const s16 *k75;
             const s16 *km301;
@@ -556,97 +490,19 @@ int PSXWater_Tick(PSXWater *self, float dt)
                 hp = hrow;
                 pn = in + self->water.cells;
                 ps = in - self->water.cells;
-                asm { sq $zero, 0(pp) }
+                QWORD_ZERO(pp);
                 for (; c < last; hp += 8, pn++, ps++, cm1++, p++, c++) {
-                    asm {
-                        lq $t0, 16(p)
-                        lq $t1, 32(p)
-                        lq $t2, 0(pn)
-                        lq $t3, 0(ps)
-                        paddsh $t4, $t0, $t1
-                        paddsh $t5, $t2, $t3
-                        paddsh $t0, $t4, $t5
-                        lq $t1, 0(k75)
-                        pmulth $t2, $t0, $t1
-                        lq $t4, 0(p)
-                        lq $t5, 0(km301)
-                        pmaddh $t2, $t4, $t5
-                        lq $t6, 48(p)
-                        psrah $t5, $t6, 6
-                        lq $t1, 0(km1)
-                        pmaddh $t2, $t5, $t1
-                        pmflo $t0
-                        pmfhi $t1
-                        pmfhl.sh $t0
-                        psrah $t0, $t0, 2
-                        paddsh $t6, $t0, $t6
-                        lq $t2, 0(km16000)
-                        lq $t3, 0(k16000)
-                        pmaxh $t6, $t6, $t2
-                        pminh $t6, $t6, $t3
-                        psrah $t0, $t6, 8
-                        paddsh $t4, $t4, $t0
-                        lq $t0, 0(km127)
-                        lq $t1, 0(k127)
-                        pmaxh $t4, $t4, $t0
-                        pminh $t4, $t4, $t1
-                        lq $t0, 0(km5)
-                        lq $t1, 0(k5)
-                        pcgth $t0, $t4, $t0
-                        pcgth $t1, $t1, $t4
-                        pmulth $t0, $t0, $t1
-                        pmfhl.sh $t0
-                        lq $t2, 0(km80)
-                        lq $t3, 0(k80)
-                        pcgth $t2, $t6, $t2
-                        pcgth $t3, $t3, $t6
-                        pmulth $t2, $t2, $t3
-                        pmfhl.sh $t2
-                        pmulth $t0, $t0, $t2
-                        pmfhl.sh $t0
-                        pmulth $t1, $t0, $t4
-                        nop
-                        nop
-                        .word 0x70004930
-                        psubh $t4, $t4, $t1
-                        pmulth $t1, $t0, $t6
-                        nop
-                        nop
-                        .word 0x70004930
-                        psubh $t6, $t6, $t1
-                        sq $t4, 0(c)
-                        sq $t6, 48(c)
-                        lq $t1, 0(k127)
-                        paddsh $t1, $t4, $t1
-                        sq $t1, 0(hp)
-                        lq $t3, 0(pp)
-                        mtsah $zero, 1
-                        qfsrv $t2, $t4, $t3
-                        sq $t2, 32(cm1)
-                        mtsah $zero, 15
-                        qfsrv $t2, $t4, $t3
-                        sq $t2, 16(c)
-                        sq $t4, 0(pp)
-                    }
+                    MMI_WAVE_STEP8(c, cm1, hp, pp, p, pn, ps, k75, km301, km1, km16000, k16000, km127, k127, km5, k5,
+                                   km80, k80);
                     if (c == row)
                         cm1->east[7] = 0;
                 }
-                asm {
-                    mtsah $zero, 1
-                    lq $t3, 0(pp)
-                    qfsrv $t2, $zero, $t3
-                    sq $t2, 32(cm1)
-                }
+                MMI_WAVE_ROW_END(cm1, pp);
             }
         }
-#else
-        next = (layer->index + 1) % 2;
-        PSXWater_Step(self, layer->buf[layer->index], layer->buf[next], dx, dz);
-#endif
         Water_MoveBy(&layer->pos, V4((float)(dx << 3), 0.0f, (float)dz, 1.0f) * layer->scale);
         layer->index = next;
-#ifdef __MWERKS__
-        /* the normal map (the original's MMI block; PSXWater_BuildNormals in C) */
+        /* the normal map of rows 8 to 119 from s_heights */
         {
             const s16 *f = s_heights + 0x400;
             u32 *out;
@@ -656,67 +512,8 @@ int PSXWater_Tick(PSXWater *self, float dt)
                                     u32 *(*)(PSXTexMap *, s32, s32, s32))(layer->normals, 0, 0, 0);
             out = (u32 *)UCAB(pixels) + 0x400;
             pb = s_byteBias;
-            asm {
-                addu $t8, $zero, f
-                addu $t9, $zero, out
-                lq $s1, 0(pb)
-                addiu $s0, $zero, 1792
-                lq $t0, 0($t8)
-                lq $t1, -256($t8)
-                lq $t2, 256($t8)
-                lq $t3, -16($t8)
-                lq $t4, 16($t8)
-                nop
-                L_nrm:
-                lq $zero, 384($t8)
-                lq $zero, 128($t8)
-                mtsah $zero, 6
-                qfsrv $t5, $t0, $t3
-                mtsah $zero, 1
-                qfsrv $t6, $t4, $t0
-                paddb $t5, $t5, $s1
-                paddb $t6, $t6, $s1
-                psubsb $t5, $t5, $t6
-                paddb $t5, $t5, $s1
-                pextlh $t6, $zero, $t5
-                pextuh $t5, $zero, $t5
-                mtsab $zero, 15
-                qfsrv $t6, $t6, $zero
-                qfsrv $t5, $t5, $zero
-                paddb $t1, $t1, $s1
-                paddb $t2, $t2, $s1
-                psubsb $t1, $t1, $t2
-                paddb $t1, $t1, $s1
-                pextlh $t2, $zero, $t1
-                pextuh $t1, $zero, $t1
-                mtsab $zero, 14
-                qfsrv $t2, $t2, $zero
-                qfsrv $t1, $t1, $zero
-                pextlh $t4, $zero, $t0
-                pextuh $t3, $zero, $t0
-                paddb $t1, $t1, $t5
-                paddb $t2, $t2, $t6
-                paddb $t1, $t1, $t3
-                paddb $t2, $t2, $t4
-                sq $t2, 0($t9)
-                sq $t1, 16($t9)
-                addiu $t8, $t8, 16
-                addiu $t9, $t9, 32
-                paddb $t3, $zero, $t0
-                lq $t0, 0($t8)
-                lq $t1, -256($t8)
-                lq $t2, 256($t8)
-                lq $t4, 16($t8)
-                addi $s0, $s0, -1
-                bnez $s0, L_nrm
-                nop
-            }
+            MMI_HEIGHTS_TO_NORMALS(out, f, pb);
         }
-#else
-        pixels = PSXTEXMAP_CALL(layer->normals, TEX_SLOT_GET_PIXELS,
-                                u32 *(*)(PSXTexMap *, s32, s32, s32))(layer->normals, 0, 0, 0);
-        PSXWater_BuildNormals(pixels);
-#endif
         PSXTEXMAP_CALL(layer->normals, TEX_SLOT_PUT_PIXELS,
                        int (*)(PSXTexMap *, s32))(layer->normals, 0);
         layer++;

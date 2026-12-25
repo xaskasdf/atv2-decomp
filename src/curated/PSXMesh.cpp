@@ -291,14 +291,10 @@ int PSXMesh_Render3D(PSXMesh *self)
             break;
         case 2:
             if (BIT_OF(m->flags, 0, 0)) {
-                {
-                    typedef unsigned int Q_ __attribute__((mode(TI)));
-                    Q_ q_;
-                    void *pk = self->packet;
+                VU0Qword *pk = (VU0Qword *)self->packet;
 
-                    q_ = *(const Q_ *)&self->color;
-                    __asm__("sq %0, 0xb0(%1)" : : "r"(q_), "r"(pk) : "memory");
-                }
+                pk += 0xb;
+                *pk = *(const VU0Qword *)&self->color;
                 BIT_OF(m->flags, 0, 0) = 0;
             }
             break;

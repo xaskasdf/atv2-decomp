@@ -28,10 +28,10 @@ extern float PolySin(float x);                                                  
 extern void  SurfaceMaterial_ClampLod(PSXSurfaceMaterial *self);                /* 0x001c02d0 */
 extern float sqrtf(float x);                                                    /* sqrt.s */
 extern float fabsf(float x);                                                    /* abs.s */
-extern s32   g_dat_00408380;                    /* 1: flares drawn */
+s32 g_dat_00408380 = 1;                             /* 0x00408380 1: flares drawn */
 /* the flare's one part: 4 vertices (copied whole) */
 typedef struct LightFlareParts { s32 verts[1]; } LightFlareParts;
-extern LightFlareParts g_dat_00408388;
+LightFlareParts g_dat_00408388 = { { 4 } };         /* 0x00408388 */
 
 
 static const char kFile[] = "LightFlare.cpp";

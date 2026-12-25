@@ -38,7 +38,7 @@ extern void  CollisionObject_AddContact(CollisionObject *self, CollisionObject *
 extern void  CollisionObject_ClearContacts(CollisionObject *self);              /* 0x00120360 */
 extern void  SoultreeObject_SetOrientation(SoultreeNode *self, const Vec4 *fwd, const Vec4 *up,
                                            s32 mode, s32 keep, s32 exact);      /* 0x00164dd0 */
-extern void  SoultreeObject_SetPositionVal(SoultreeNode *self, const Vec4 *p);   /* 0x001657c0 */
+extern void  SoultreeObject_SetPositionVal(SoultreeNode *self, Vec4Arg p);   /* 0x001657c0 */
 extern void  SoultreeObject_GetPositionIn(SoultreeNode *self, SoultreeNode *space, Vec4 *p); /* 0x00165af0 */
 extern int   Terrain_Intersect(struct Terrain *self, const Vec4 *from, const Vec4 *to,
                                Vec4 *hit, void *a4, void *a5, void *a6);        /* 0x00169b60 */
@@ -111,17 +111,7 @@ static inline u32 Timer_Ms(void)
 /* v at length 1, its w kept (VU0 RSQRT; inlined) */
 static inline void Vec4_Normalize(Vec4 *r, const Vec4 *v)
 {
-#ifdef __MWERKS__
     VU0_NORMALIZE(r, v);
-#else
-    float d = v->x * v->x + v->y * v->y + v->z * v->z;
-    float k = !(d <= 0.0f) ? 1.0f / SQRTF(d) : 3.4028235e38f;
-
-    r->x = v->x * k;
-    r->y = v->y * k;
-    r->z = v->z * k;
-    r->w = v->w;
-#endif
 }
 
 /* (0, 0, 0, 1) (inlined) */
@@ -321,7 +311,7 @@ int TagEvent_Tick(TagEvent *self, float dt)
             SoultreeObject_GetPositionIn(self->ball->base.body->model, NULL, &p);
             SoultreeObject_GetPositionIn(self->carrier->base.base.body->model, NULL, &q);
             p.y = q.y + 2.0f;
-            SoultreeObject_SetPositionVal(self->ball->base.model, &p);
+            SoultreeObject_SetPositionVal(self->ball->base.model, VEC4_ARG(&p));
             self->ball->base.body->velocity = self->carrier->base.base.body->velocity;
             self->ball->base.body->velocity.y += s_popLift;
             self->ball->held = 0;
@@ -350,7 +340,7 @@ int TagEvent_Tick(TagEvent *self, float dt)
                 *(V4 *)&p = *(const V4 *)&q + *(const V4 *)&d * s_reach;
             }
             p.y = savedY;
-            SoultreeObject_SetPositionVal(self->ball->base.model, &p);
+            SoultreeObject_SetPositionVal(self->ball->base.model, VEC4_ARG(&p));
             if (p.y < q.y + 3.0f &&
                 self->ball->base.body->velocity.y < self->carrier->base.base.body->velocity.y) {
                 TagEvent_PlaceBall(self, &p);
@@ -369,7 +359,7 @@ int TagEvent_Tick(TagEvent *self, float dt)
                               Vec4Make(self->ballUp * self->carrier->up.x,
                                        self->ballUp * self->carrier->up.y,
                                        self->ballUp * self->carrier->up.z, 1.0f)));
-            SoultreeObject_SetPositionVal(self->ball->base.model, &s_rackPos);
+            SoultreeObject_SetPositionVal(self->ball->base.model, VEC4_ARG(&s_rackPos));
             SoultreeObject_SetOrientation(self->ball->base.model, &self->carrier->dir,
                                           &self->carrier->up, 0, 1, 0);
         }
@@ -413,7 +403,7 @@ int TagEvent_Tick(TagEvent *self, float dt)
 
                 SoultreeObject_GetPositionIn(self->carrier->base.base.body->model, NULL, &q);
                 p.y = q.y + 3.0f;
-                SoultreeObject_SetPositionVal(self->ball->base.model, &p);
+                SoultreeObject_SetPositionVal(self->ball->base.model, VEC4_ARG(&p));
                 self->ball->base.body->velocity = self->carrier->base.base.body->velocity;
                 self->ball->base.body->velocity.y += s_takeLift;
                 self->ball->held = 0;

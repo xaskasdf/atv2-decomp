@@ -54,16 +54,7 @@ static inline void Vec4_Default(Vec4 *v)
 /* v / |v|, w kept (VU0 RSQRT) (inlined) */
 static inline void Normalized(Vec4 *out, const Vec4 *v)
 {
-#ifdef __MWERKS__
     VU0_NORMALIZE(out, v);
-#else
-    float k = RSQRTF(1.0f, v->x * v->x + v->y * v->y + v->z * v->z);
-
-    out->x = k * v->x;
-    out->y = v->y * k;
-    out->z = v->z * k;
-    out->w = v->w;
-#endif
 }
 
 /* the squared distance from t to p (inlined) */

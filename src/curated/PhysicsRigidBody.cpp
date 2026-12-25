@@ -22,6 +22,7 @@
 #include "curated/v4.h"
 #include "curated/vec4_make.h"
 #include "curated/quat_matrix.h"
+#include "curated/vu0_ops.h"
 
 extern PhysicsRigidBody *PhysicsBody_ctor(PhysicsRigidBody *self, int active); /* 0x00145c00 */
 extern PhysicsRigidBody *PhysicsBody_dtor(PhysicsRigidBody *self, short flag); /* 0x00145ee0 */
@@ -94,26 +95,7 @@ static inline Quat Quat_Normalized(const Quat *q)
 {
     Quat r;
 
-#ifdef __MWERKS__
-    __asm__ __volatile__(
-    "lqc2 $vf1, 0(%1)\n"
-    "vmul.wxyz $vf2, $vf1, $vf1\n"
-    "vaddax.w $ACC, $vf2, $vf2x\n"
-    "vmadday.w $ACC, $vf0, $vf2y\n"
-    "vmaddz.w $vf3, $vf0, $vf2z\n"
-    "vrsqrt $Q, $vf0w, $vf3w\n"
-    "vwaitq\n"
-    "vmulq.wxyz $vf4, $vf1, $Q\n"
-    "sqc2 $vf4, 0(%0)\n"
-        : : "r"(&r), "r"(q) : "memory");
-#else
-    float k = 1.0f / sqrtf(q->w * q->w + q->x * q->x + q->y * q->y + q->z * q->z);
-
-    r.w = q->w * k;
-    r.x = q->x * k;
-    r.y = q->y * k;
-    r.z = q->z * k;
-#endif
+    VU0_QUAT_NORMALIZE(&r, q);
     return r;
 }
 
@@ -477,7 +459,7 @@ void PhysicsBody_SetAwake(struct PhysicsRigidBody *, int);
 void PhysicsBody_SetField260(struct PhysicsRigidBody *, float);
 void PhysicsBody_SetField40(struct PhysicsRigidBody *, struct Vec4 const *);
 void PhysicsBody_SetField50(struct PhysicsRigidBody *, struct Vec4 const *);
-void PhysicsBody_SetFieldB0(struct PhysicsRigidBody *, struct Vec4 const *);
+void PhysicsBody_SetFieldB0(struct PhysicsRigidBody *, Vec4Arg);
 void PhysicsBody_SetInertia(struct PhysicsRigidBody *, struct Vec4 const *);
 void PhysicsBody_SetMass(struct PhysicsRigidBody *, float);
 void PhysicsBody_SetMaxSpeed(struct PhysicsRigidBody *, float);

@@ -27,6 +27,7 @@
                                            the shapes */
 #include "curated/psx_render.h"         /* Mem_*, Stream_Read, g_fileReader, string */
 #include "curated/v4.h"                 /* V4: the vector class */
+#include "curated/vu0_ops.h"
 
 extern "C" char *strncat(char *dst, const char *src, u32 n);                       /* FUN_0036fdf8 */
 extern float sqrtf(float x);                                                    /* sqrt.s */
@@ -36,34 +37,7 @@ static inline float V4_Length(const V4 &v)
     return SQRTF(v.x * v.x + v.y * v.y + v.z * v.z);
 }
 
-/* a.b and a.a, one load of a (VU0). (The length's output is declared first:
-   an asm's operands are numbered last highest, and the dot takes the lower
-   register) */
-#ifdef __MWERKS__
-#define VU0_DOT_LENSQ(dab, daa, a, b) \
-    __asm__ __volatile__( \
-    "lqc2 $vf4, 0(%2)\n" \
-    "lqc2 $vf5, 0(%3)\n" \
-    "vmul.xyz $vf5, $vf4, $vf5\n" \
-    "vaddw.x $vf6, $vf0, $vf0w\n" \
-    "vadday.x $ACC, $vf5, $vf5y\n" \
-    "vmaddz.x $vf5, $vf6, $vf5z\n" \
-    "qmfc2 $2, $vf5\n" \
-    "mtc1 $2, %1\n" \
-    "vmove.wxyz $vf5, $vf4\n" \
-    "vmul.xyz $vf5, $vf4, $vf5\n" \
-    "vaddw.x $vf6, $vf0, $vf0w\n" \
-    "vadday.x $ACC, $vf5, $vf5y\n" \
-    "vmaddz.x $vf5, $vf6, $vf5z\n" \
-    "qmfc2 $2, $vf5\n" \
-    "mtc1 $2, %0\n" \
-        : "=f"(daa), "=f"(dab) : "r"(a), "r"(b) : "$2", "memory")
-#else
-#define VU0_DOT_LENSQ(dab, daa, a, b) \
-    do { (dab) = VU0_DOT3((a), (b)); (daa) = VU0_DOT3((a), (a)); } while (0)
-#endif
-
-/* the same as a function. (Its call is a statement, which the inliner expands
+/* a . b and a . a as a function. (Its call is a statement, which the inliner expands
    before the calls in its arguments: the subtraction passed as b gets its
    objects after this function's, and b's address is coloured before a's) */
 static inline void V4_DotLenSq(float &dab, float &daa, const V4 &a, const V4 &b)
@@ -144,53 +118,20 @@ int   Collision_SegmentHit(const Vec4 *seg, CollisionObject *obj, Vec4 *hit, Vec
    w kept), the position -p R^T */
 static inline void Mat_InvertRigid(Vec4 *out, const Vec4 *m)
 {
-#ifdef __MWERKS__
     VU0_MATCOPY(out, m);                /* copied, then inverted in place */
     VU0_INVERT_RIGID(out, out);
-#else
-    Vec4 r[4];
-    s32  i;
-
-    r[0].x = m[0].x; r[0].y = m[1].x; r[0].z = m[2].x; r[0].w = m[0].w;
-    r[1].x = m[0].y; r[1].y = m[1].y; r[1].z = m[2].y; r[1].w = m[1].w;
-    r[2].x = m[0].z; r[2].y = m[1].z; r[2].z = m[2].z; r[2].w = m[2].w;
-    r[3].x = -(m[3].x * r[0].x + m[3].y * r[1].x + m[3].z * r[2].x);
-    r[3].y = -(m[3].x * r[0].y + m[3].y * r[1].y + m[3].z * r[2].y);
-    r[3].z = -(m[3].x * r[0].z + m[3].y * r[1].z + m[3].z * r[2].z);
-    r[3].w = m[3].w;
-    for (i = 0; i < 4; i++)
-        out[i] = r[i];
-#endif
 }
 
 /* v.x m[0] + v.y m[1] + v.z m[2], w 1 (a direction) */
 static inline void Mat_RotateVec(Vec4 *out, const Vec4 *v, const Vec4 *m)
 {
-#ifdef __MWERKS__
     VU0_Rotate(out, v, m);
-#else
-    Vec4 a = *v;
-    Vec4 r;
-
-    VEC4_SET(&r, m[0].x * a.x + m[1].x * a.y + m[2].x * a.z, m[0].y * a.x + m[1].y * a.y + m[2].y * a.z,
-             m[0].z * a.x + m[1].z * a.y + m[2].z * a.z, 1.0f);
-    *out = r;
-#endif
 }
 
 /* the same plus m[3] (a point), w 1 */
 static inline void Mat_TransformPoint(Vec4 *out, const Vec4 *v, const Vec4 *m)
 {
-#ifdef __MWERKS__
     VU0_TRANSFORM(out, v, m);
-#else
-    Vec4 a = *v;
-    Vec4 r;
-
-    VEC4_SET(&r, m[0].x * a.x + m[1].x * a.y + m[2].x * a.z + m[3].x, m[0].y * a.x + m[1].y * a.y + m[2].y * a.z + m[3].y,
-             m[0].z * a.x + m[1].z * a.y + m[2].z * a.z + m[3].z, 1.0f);
-    *out = r;
-#endif
 }
 
 /* xyz . xyz (VU0) */
@@ -1362,6 +1303,8 @@ int GameObject_RenderPost3D(struct GameObject *);
 int GameObject_Restore(struct GameObject *);
 int GameObject_Slot13(struct GameObject *);
 int GameObject_TickInactive(struct GameObject *, float);
+void *CollisionObject_vtable[] = {            /* 0x00451eb0 */
+    (void *)CollisionObject_typeinfo, 0 };
 void *CollisionObject_vtable_8[] = {          /* 0x00451eb8 */
     (void *)CollisionObject_typeinfo, (void *)-8, (void *)CollisionObject_DtorThunk,
     (void *)BaseObject_AddRef, (void *)GameObject_Release, (void *)BaseObject_RefCount,

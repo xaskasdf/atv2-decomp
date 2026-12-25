@@ -606,19 +606,7 @@ static inline void Weather_Add(WeatherParticleEmitter *self, WeatherEmitter *w, 
         Vec4 r, t;                      /* the normalized offset, returned by value */
 
         Vec4_Default(&r);
-#ifdef __MWERKS__
         VU0_NORMALIZE(&r, &w->offset);
-#else
-        {
-            float k = 1.0f / sqrtf(w->offset.x * w->offset.x + w->offset.y * w->offset.y
-                                   + w->offset.z * w->offset.z);
-
-            r.x = w->offset.x * k;
-            r.y = w->offset.y * k;
-            r.z = w->offset.z * k;
-            r.w = w->offset.w;
-        }
-#endif
         t = r;
         w->dir = t;
     }
@@ -663,7 +651,7 @@ int WeatherParticleEmitter_Tick(WeatherParticleEmitter *self, float dt)
             } else {
                 BIT_OF(w->emitter->flags, 0, 2) = 1;
                 VEC4_SET(&p, self->camera->pos.x + w->offset.x, self->camera->pos.y + w->offset.y, self->camera->pos.z + w->offset.z, 1.0f);
-                ParticleEmitter_SetPosition(w->emitter, &p);
+                ParticleEmitter_SetPosition(w->emitter, VEC4_ARG(&p));
             }
         }
     }

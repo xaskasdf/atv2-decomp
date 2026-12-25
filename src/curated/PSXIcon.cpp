@@ -843,6 +843,8 @@ static const void *IconGeometryDataItem_typeinfo_bases[] = { /* 0x004477b8 */
     (void *)VifDataItem_typeinfo, 0, 0, 0,
 };
 static const void *IconGeometryDataItem_typeinfo[2] = { "IconGeometryDataItem", IconGeometryDataItem_typeinfo_bases }; /* 0x004477c8 */
+void *IconGeometryDataItem_vtable[3] = {      /* 0x00460e20 pure */
+    (void *)IconGeometryDataItem_typeinfo, 0, 0 };
 static const void *PSXIconGeometryDataItem_typeinfo_bases[] = { /* 0x004477d0 */
     (void *)VifDataItem_typeinfo, 0, (void *)IconGeometryDataItem_typeinfo, 0, 0, 0,
 };

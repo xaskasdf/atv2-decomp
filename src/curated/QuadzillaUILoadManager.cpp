@@ -68,7 +68,7 @@ extern const char *g_loadEventFonts[3];         /* 0x00408640 the event's loadin
 typedef struct FontNames3 { const char *n[3]; } FontNames3;
 /* the front end's font list: one name (copied whole) */
 typedef struct LoadUIFonts { const char *names[1]; } LoadUIFonts;
-extern LoadUIFonts g_loadUIFont;                /* 0x00408650 the front end's */
+LoadUIFonts g_loadUIFont = { { "tradegothic_boldcondensed_22s" } }; /* 0x00408650 the front end's */
 
 static const char kFile[] = "QuadzillaUILoadManager.cpp";
 

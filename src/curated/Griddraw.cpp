@@ -25,6 +25,8 @@
 #include "curated/psx_render.h"         /* Mem_*, memcpy, Stream_Read, g_fileReader */
 #include "curated/age_manager.h"        /* AgeManager_Remove */
 #include "curated/texture_cache.h"      /* g_textureCache */
+#include "curated/mmi_ops.h"
+#include "curated/float_ops.h"
 
 /* VU1 microprograms this file sends (named as MicroProgramStringTable names
    them; the original relocates their addresses) */
@@ -71,6 +73,8 @@ s32 g_gridDrawClipped = 1;                          /* 0x004047d8 */
 s32 g_gridDrawUnclipped = 1;                        /* 0x004047e0 */
 s32 g_terrainTexBits = 9;                           /* 0x004047e8 */
 u8 * g_sprBuf0 = (u8 *)0x70002330;                  /* 0x00404800 */
+StripBuf *g_stripBufA = (StripBuf *)0x70000000;     /* 0x004047f0 in the scratchpad */
+StripBuf *g_stripBufB = (StripBuf *)0x70001198;     /* 0x004047f8 */
 
 #define GRIDNODE_VTABLE         (GridNode_vtable)
 #define DRAWABLEGRIDNODE_VTABLE (DrawableGridNode_vtable)
@@ -1236,89 +1240,53 @@ void GridNode_FillClipPacket(GridNode *self, u8 *pkt, const u64 *tex)
     Camera *cam = g_renderer->camera;
     Vec4 *p = (Vec4 *)(pkt + 0x60);
 
-    asm {
-        lq $t0, 608(cam)
-        lq $t1, 624(cam)
-        lq $t2, 640(cam)
-        lq $t3, 656(cam)
-        sq $t0, 0(p)
-        sq $t1, 16(p)
-        sq $t2, 32(p)
-        sq $t3, 48(p)
-    }
+    Mat44_CopyT(p, (u8 *)cam + 0x260);
     p += 4;
-    asm {
-        lq $t0, 256(cam)
-        lq $t1, 272(cam)
-        lq $t2, 288(cam)
-        lq $t3, 304(cam)
-        sq $t0, 0(p)
-        sq $t1, 16(p)
-        sq $t2, 32(p)
-        sq $t3, 48(p)
-    }
+    Mat44_CopyT(p, (u8 *)cam + 0x100);
     p += 4;
-    asm {
-        lq $t0, 320(cam)
-        lq $t1, 336(cam)
-        lq $t2, 352(cam)
-        lq $t3, 368(cam)
-        sq $t0, 0(p)
-        sq $t1, 16(p)
-        sq $t2, 32(p)
-        sq $t3, 48(p)
-    }
+    Mat44_CopyT(p, (u8 *)cam + 0x140);
     p += 4;
-    asm {
-        lq $t0, 192(cam)
-        lq $t1, 208(cam)
-        lq $t2, 224(cam)
-        lq $t3, 240(cam)
-        sq $t0, 0(p)
-        sq $t1, 16(p)
-        sq $t2, 32(p)
-        sq $t3, 48(p)
-    }
-    asm { addiu p, p, 80 }
-    asm { addiu p, p, 16 }
-    asm { addiu p, p, 64 }
+    Mat44_CopyT(p, (u8 *)cam + 0xc0);
+    p += 5;
+    p++;
+    p += 4;
     if (self->terrain->scale > 6.0f)
         p->w = 1.01f;
     else
         p->w = 1.01f;
-    asm { addiu p, p, 96 }
+    p += 6;
     p->x = CAM_F32(cam, 0x180);
     p->y = CAM_F32(cam, 0x184);
     p->z = CAM_F32(cam, 0x188);
     p->w = 1.0f;
-    asm { addiu p, p, 16 }
+    p++;
     p->x = 1.9999999e-05f;                      /* (0x37a7c5ac) */
     p->y = -16.0f;
     p->z = g_renderer->vuConstZ;
     p->w = *(float *)((u8 *)g_renderer + 0xc0);
-    asm { addiu p, p, 80 }
+    p += 5;
     *p = *(const Vec4 *)tex;
-    asm { addiu p, p, 16 }
-    asm { addiu p, p, 32 }
-    asm { addiu p, p, 16 }
-    asm { addiu p, p, 16 }
+    p++;
+    p += 2;
+    p++;
+    p++;
     p->x = CAM_F32(cam, 0x140);
     p->y = CAM_F32(cam, 0x154);
     p->z = CAM_F32(cam, 0x168);
     p->w = CAM_F32(cam, 0x344);
-    asm { addiu p, p, 16 }
+    p++;
     p->x = CAM_F32(cam, 0x170);
     p->y = CAM_F32(cam, 0x174);
     p->z = CAM_F32(cam, 0x178);
     p->w = CAM_F32(cam, 0x348);
-    asm { addiu p, p, 16 }
-    asm { addiu p, p, 16 }
-    asm { addiu p, p, 16 }
+    p++;
+    p++;
+    p++;
     p->x = self->u0 * 0.9375f + 0.03125f;
     p->y = self->v0 * 0.9375f + 0.03125f;
     p->z = 1.0f;
     p->w = (float)self->cell->base;
-    asm { addiu p, p, 16 }
+    p++;
     p->x = (float)self->cellX;
     p->y = (float)self->cell->base * self->heightScale;
     p->z = (float)self->cellZ;
@@ -1444,7 +1412,7 @@ static inline u16 GridNode_LevelFor(GridNode *self, float d, float h2)
         float f = self->patch->invScale * (self->terrain->lodRatio * (d + h2 / d)) /
                   self->terrain->scale;
 
-        asm { cvt.w.s $f8, f; mfc1 v, $f8 }
+        FTOI_VAR(v, f);
     }
 
     return (v >= 0xffff) ? 0xffff : (u16)v;

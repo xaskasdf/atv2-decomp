@@ -58,32 +58,13 @@ static inline void Vec4_Default(Vec4 *v)
 /* v / |v|, w kept (VU0 RSQRT) (inlined) */
 static inline void Normalized(Vec4 *out, const Vec4 *v)
 {
-#ifdef __MWERKS__
     VU0_NORMALIZE(out, v);
-#else
-    float k = 1.0f / sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
-
-    out->x = v->x * k;
-    out->y = v->y * k;
-    out->z = v->z * k;
-    out->w = v->w;
-#endif
 }
 
 /* a x b, w 0 (VU0 OPMULA, OPMSUB) (inlined) */
 static inline void Cross3(Vec4 *out, const Vec4 *a, const Vec4 *b)
 {
-#ifdef __MWERKS__
     VU0_CROSS(out, a, b);
-#else
-    Vec4 r;
-
-    r.x = a->y * b->z - a->z * b->y;
-    r.y = a->z * b->x - a->x * b->z;
-    r.z = a->x * b->y - a->y * b->x;
-    r.w = 0.0f;
-    *out = r;
-#endif
 }
 
 /* f set to v unless v is the unset value (inlined) */
@@ -137,15 +118,13 @@ QuadzillaCameraFirstPerson *QuadzillaCameraFirstPerson_dtor(QuadzillaCameraFirst
    "FirstPersonCamPresets.pb" for the event's screen layout; the ground;
    the roll's filter (made once). 1 */
 int QuadzillaCameraFirstPerson_Init(QuadzillaCameraFirstPerson *self, struct Terrain *terrain,
-                                    const Vec4 *offset, FirstPersonCamera *copyFrom, float fov,
+                                    Vec4Arg o, FirstPersonCamera *copyFrom, float fov,
                                     float filterTime)
 {
-    Vec4 o;
 
-    VEC4_COPY_SQ(&o, offset);
     CamFilter *f;
 
-    FirstPersonCamera_Init(&self->base, &o, EVENT_LAYOUT(), "FirstPersonCamPresets.pb", copyFrom,
+    FirstPersonCamera_Init(&self->base, VEC4_ARG(&o), EVENT_LAYOUT(), "FirstPersonCamPresets.pb", copyFrom,
                            fov, filterTime);
     self->terrain = terrain;
     if (self->rollFilter == NULL) {

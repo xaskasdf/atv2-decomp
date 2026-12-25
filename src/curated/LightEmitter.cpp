@@ -106,42 +106,18 @@ static inline float Dot3(const Vec4 *a, const Vec4 *b)
 /* xyz scaled to unit length, w kept (vrsqrt) */
 static inline void Normalize3(Vec4 *v)
 {
-#ifdef __MWERKS__
     VU0_NORMALIZE(v, v);
-#else
-    float k = 1.0f / SQRTF(Dot3(v, v));
-
-    v->x = v->x * k;
-    v->y = v->y * k;
-    v->z = v->z * k;
-#endif
 }
 
 static inline void Normalize3To(Vec4 *out, const Vec4 *v)
 {
-#ifdef __MWERKS__
     VU0_NORMALIZE(out, v);
-#else
-    float k = 1.0f / SQRTF(Dot3(v, v));
-
-    out->x = v->x * k;
-    out->y = v->y * k;
-    out->z = v->z * k;
-    out->w = v->w;
-#endif
 }
 
 /* a x b, w 0 (vopmula/vopmsub) */
 static inline void Cross3(Vec4 *out, const Vec4 *a, const Vec4 *b)
 {
-#ifdef __MWERKS__
     VU0_CROSS(out, a, b);
-#else
-    out->x = a->y * b->z - a->z * b->y;
-    out->y = a->z * b->x - a->x * b->z;
-    out->z = a->x * b->y - a->y * b->x;
-    out->w = 0.0f;
-#endif
 }
 
 /* ============================== LightEmitter */
@@ -751,21 +727,14 @@ int LightManager_Tick(LightManager *self, float dt)
     return GameObject_Tick(&self->base, dt);
 }
 
-/* the vector's quadword read through its address in a register (lq; the copies stay C) */
-#ifdef __MWERKS__
-#define LM_LOADQ(q, src) __asm__("lq %0, 0(%1)" : "=r"(q) : "r"(src))
-#else
-#define LM_LOADQ(q, src) ((q) = *(const LM_Q *)(src))
-#endif
 typedef unsigned int LM_Q __attribute__((mode(TI)));
 
 /* (inlined) */
 static inline LM_Q LM_Load(const Vec4 *v)
 {
-    LM_Q q;
+    const LM_Q *p;
 
-    LM_LOADQ(q, v);
-    return q;
+    return *(p = (const LM_Q *)v);
 }
 
 /* *d = *s through d's own pointer, d back: chained, the second copy reuses the quadword just stored
@@ -1269,7 +1238,7 @@ float LightManager_SpotFactor(LightManager *self, const Vec4 *toLight, LightEmit
     Vec4 v, back;
     float c, cosOuter, cosInner, t, f;
 
-    VEC4_COPY_SQ(&v, toLight);
+    VEC4_COPY_CTOR(&v, toLight);
     static float s_outside = 5.0f;                      /* 0x0047d728, guarded */
     VEC4_SET(&back, -light->desc.direction[0], -light->desc.direction[1], -light->desc.direction[2], 1.0f);
     Normalize3(&v);

@@ -19,6 +19,7 @@
 #include "curated/fog.h"                /* Vec4_RotateAbout */
 #include "curated/psx_render.h"         /* Mem_*, memset, memcpy, snprintf */
 #include "curated/v4.h"
+#include "curated/float_ops.h"
 
 extern void  SoultreeObject_GetPositionIn(SoultreeNode *self, SoultreeNode *space, Vec4 *p); /* 0x00165af0 */
 extern void  SoultreeObject_GetAxesIn(SoultreeNode *self, SoultreeNode *space, Vec4 *fwd,
@@ -55,7 +56,7 @@ static inline float FMAX_NN(float a, float b)
 {
     float r;
 
-    __asm__ __volatile__("max.s $f8, %1, %2\n" "swc1 $f8, 0(%0)\n" : : "r"(&r), "f"(a), "f"(b) : "memory");
+    FMAX_STORE(&r, a, b);
     return r;
 }
 
@@ -77,32 +78,13 @@ static inline float Dot3(const Vec4 *a, const Vec4 *b)
 /* v / |v|, w kept (VU0 RSQRT) (inlined) */
 static inline void Normalized(Vec4 *out, const Vec4 *v)
 {
-#ifdef __MWERKS__
     VU0_NORMALIZE(out, v);
-#else
-    float k = RSQRTF(1.0f, v->x * v->x + v->y * v->y + v->z * v->z);
-
-    out->x = v->x * k;
-    out->y = v->y * k;
-    out->z = v->z * k;
-    out->w = v->w;
-#endif
 }
 
 /* a x b, w 0 (VU0 OPMULA, OPMSUB) (inlined) */
 static inline void Cross3(Vec4 *out, const Vec4 *a, const Vec4 *b)
 {
-#ifdef __MWERKS__
     VU0_CROSS(out, a, b);
-#else
-    Vec4 r;
-
-    r.x = a->y * b->z - a->z * b->y;
-    r.y = a->z * b->x - a->x * b->z;
-    r.z = a->x * b->y - a->y * b->x;
-    r.w = 0.0f;
-    *out = r;
-#endif
 }
 
 /* a filter at value, eased over time (its ctor, inlined) */

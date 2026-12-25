@@ -297,7 +297,7 @@ ParticleEmitter *ParticleEmitter_dtor(ParticleEmitter *self, short flag);       
 int   ParticleEmitter_Tick(ParticleEmitter *self, float dt);                    /* 0x0019a680 */
 ParticleEmitter *ParticleEmitter_Init(ParticleEmitter *self, Particles *group, SoultreeNode *attach,
                                       const Vec4 *offset);                      /* 0x0019aaf0 */
-void  ParticleEmitter_SetPosition(ParticleEmitter *self, const Vec4 *p);        /* 0x0019ab90 */
+void  ParticleEmitter_SetPosition(ParticleEmitter *self, Vec4Arg p);        /* 0x0019ab90 */
 void  ParticleEmitter_Stop(ParticleEmitter *self);                              /* 0x0019abe0 */
 int   ParticleEmitter_LoadFile(ParticleEmitter *self, const char *path);        /* 0x0019ad00 */
 int   ParticleEmitter_LoadConfig(ParticleEmitter *self, ParameterBlock *pb);    /* 0x0019ad90 */
@@ -375,7 +375,7 @@ DustParticleEmitter *DustParticleEmitter_Setup(DustParticleEmitter *self, Partic
                                                const char *name, SoultreeNode *attach,
                                                const Vec4 *offset);             /* 0x0019ceb0 */
 void  DustParticleEmitter_SetPositionScale(DustParticleEmitter *self, float sizeScale,
-                                           const Vec4 *p);                      /* 0x0019cfd0 */
+                                           Vec4Arg p);                      /* 0x0019cfd0 */
 int   DustParticleEmitter_Tick(DustParticleEmitter *self, float dt);            /* 0x0019d020 */
 int   DustParticleEmitter_LoadConfig(DustParticleEmitter *self, ParameterBlock *pb); /* 0x0019d5c0 */
 

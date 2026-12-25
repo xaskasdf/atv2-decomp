@@ -1453,7 +1453,7 @@ void TrainingRaceEvent_LoadDialogue(TrainingRaceEvent *self)
     for (i = 0; i < count; i++) {
         snprintf(key, 0x104, "Marker%d", i + 1);
         ParameterBlock_GetFloats(&pb, key, cue, 2);
-        FTOI_STORE_F(marker, cue[0]);
+        FTOI_STORE_S(marker, cue[0]);
         marker--;
         PSXDialogue_AddCue(self->dialogue, marker, cue[1]);
         PSXDialogue_SortCues(self->dialogue, marker);

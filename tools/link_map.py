@@ -1,28 +1,24 @@
 #!/usr/bin/env python3
 """Build the executable without the original one, for the automatic check on GitHub.
 
-    python3 tools/link_map.py EXTERNALS OUT_ELF [JOBS]
+    python3 tools/link_map.py OUT_ELF
 
 relink.py finds where each literal and guard goes by looking at the original. `make` records what it found in
 config/link_map.json: addresses and a short digest per function, none of the original's bytes. With that map, this
-program compiles every unit, links it and writes the whole ELF. EXTERNALS (build/externals.bin, also made by `make`)
-holds the only bytes our source does not give: the libraries and the data without source yet. They are refused in the
-game's code, the VU1 microcode, the static initializers and .ctors, and wherever an object already put a byte, so the final hash can only be right when the source is. After a change that moves a unit's sections, run `make`
-again to renew the map."""
+program compiles the game and the libraries (tools/sdk_link.py, with config/sdk_map.json), links them and writes the
+whole ELF. Every byte comes from source. With KEY=generated or KEY=FILE in the environment the RSA
+key is another one (docs/rsa_key.md). After a change that moves a unit's sections, run
+`make` again to renew the map."""
 import collections
-import concurrent.futures
 import csv
 import hashlib
-import itertools
 import json
 import os
 import struct
-import subprocess
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 MAP = 'config/link_map.json'
-EXTERNALS = 'build/externals.bin'
 ELF_SHA = '11b80faea827c5550df607d24c8c4f38a9e44cf55e3ecac9e1daeb3aca9d7c49'
 BASE, LIMIT, BSS_END = 0x100000, 0x460f80, 0x525900
 LIBRARY, VU, DATA, INIT = 0x34cfc0, 0x3b5630, 0x4044a0, 0x44c100
@@ -42,10 +38,6 @@ def data_area(start, size):
     return DATA <= start < end <= INIT or VTABLES <= start < end <= LIMIT
 
 
-def external_ok(start, size):
-    return size > 0 and (LIBRARY <= start < start + size <= VU or data_area(start, size))
-
-
 class LinkMap:
     """what relink.image() found, recorded only when the image is identical and nothing in it was substituted"""
 
@@ -60,26 +52,16 @@ class LinkMap:
 
     def save(self, img, prov):
         import relink
-        payload, runs, o = bytearray(), [], 0
-        for external, group in itertools.groupby(prov, lambda k: k in (relink.P_LIB, relink.P_GAP)):
-            n = sum(1 for _ in group)
-            if external:
-                if not external_ok(BASE + o, n):
-                    sys.exit('bytes without source at 0x%x, where the source must give them' % (BASE + o))
-                runs.append([BASE + o, n])
-                payload += img[o:o + n]
-            o += n
-        doc = {'externals_sha256': sha(payload), 'runs': runs, 'units': self.units, 'checks': self.checks}
+        if any(k in (relink.P_LIB, relink.P_GAP) for k in prov):
+            sys.exit('some bytes have no source: see config/relink_image.csv')
+        doc = {'units': self.units, 'checks': self.checks}
         with open(MAP, 'w', newline='\n') as f:
             f.write('{\n')
-            f.write(',\n'.join('"%s": %s' % (k, json.dumps(doc[k])) for k in ('externals_sha256', 'runs')) + ',\n')
             for i, k in enumerate(('units', 'checks')):
                 f.write('"%s": {\n%s\n}%s\n' % (k, ',\n'.join('"%s": %s' % (a, json.dumps(v, sort_keys=True))
                                                               for a, v in sorted(doc[k].items())), ',' if not i else ''))
             f.write('}\n')
-        os.makedirs(os.path.dirname(EXTERNALS), exist_ok=True)
-        open(EXTERNALS, 'wb').write(payload)
-        print('wrote %s and %s (%d bytes)' % (MAP, EXTERNALS, len(payload)))
+        print('wrote ' + MAP)
 
 
 class Segment:
@@ -87,13 +69,11 @@ class Segment:
         self.data = bytearray(LIMIT - BASE)
         self.used = bytearray(LIMIT - BASE)
 
-    def put(self, addr, b, external=False):
+    def put(self, addr, b):
         o, e = addr - BASE, addr - BASE + len(b)
         if o < 0 or e > len(self.data):
             sys.exit('0x%x is outside the image' % addr)
         if any(self.used[o:e]):
-            if external:
-                sys.exit('external bytes over an object at 0x%x' % addr)
             if any(u and x != y for u, x, y in zip(self.used[o:e], self.data[o:e], b)):
                 sys.exit('two objects disagree at 0x%x' % addr)
         self.data[o:e] = b
@@ -135,20 +115,20 @@ def make_elf(segment, compiler, gp):
     return bytes(out)
 
 
-def compile_units(units, obj_dir, jobs):
-    import build
-    import curated_baseline as cb
-    os.makedirs(obj_dir, exist_ok=True)
+def compiler_name(obj):
+    """crt0.o's .comment"""
+    import relink
+    f, secs, names = relink.DA['parse'](obj)[:3]
+    sec = secs[names.index('.comment')]
+    return f[sec[4]:sec[4] + sec[5]]
 
-    def one(tu):
-        obj = os.path.join(obj_dir, tu + '.o')
-        if os.path.exists(obj):
-            os.remove(obj)
-        r = subprocess.run([build.WIBO, cb.MWCC] + cb.FLAGS + ['src/curated/%s.cpp' % tu, '-o', obj],
-                           capture_output=True, text=True, errors='replace')
-        return tu, '' if r.returncode == 0 and os.path.isfile(obj) else r.stdout + r.stderr or 'no object'
-    with concurrent.futures.ThreadPoolExecutor(jobs) as pool:
-        errors = [(tu, e) for tu, e in pool.map(one, units) if e]
+
+def compile_units(units, obj_dir):
+    import curated_baseline as cb
+    import objcache
+    os.makedirs(obj_dir, exist_ok=True)
+    errors = [(tu, said) for tu, (good, said) in
+              zip(units, objcache.each(lambda tu: cb.compile_unit(tu, obj_dir), units)) if not good]
     if errors:
         sys.exit('\n'.join('=== %s\n%s' % e for e in errors))
 
@@ -164,8 +144,9 @@ def relocate(t, index, start, b):
     return b
 
 
-def link(obj_dir, plan, payload):
+def link(obj_dir, plan):
     import relink as r
+    import sdk_link
     import vu1asm
     rows = [x for x in csv.reader(open('config/curated_baseline.csv')) if x and x[0] != 'tu']
     by_unit = collections.defaultdict(list)
@@ -174,7 +155,7 @@ def link(obj_dir, plan, payload):
     pending = {int(x[2], 16) for x in rows}
     sinit_at = r.sinit_addresses()
     resolve = r.symbol_map(rows)
-    seg, bad, slots, compiler = Segment(), [], set(), None
+    seg, bad, slots = Segment(), [], set()
     for tu, unit in sorted(plan['units'].items()):
         t = r.TU(tu, os.path.join(obj_dir, tu + '.o'), resolve, b'', 0)
         fns = r.image_functions(t, by_unit[tu], sinit_at)
@@ -183,9 +164,6 @@ def link(obj_dir, plan, payload):
         if any(not LIMIT <= a < BSS_END for a in t.guard_at.values()) or \
                 any(not 0 < i < len(t.secs) or not data_area(a, t.secs[i][5]) for i, a in t.sec_addr.items()):
             sys.exit('%s: its sections changed; run make to renew %s' % (tu, MAP))
-        if tu == 'crt0':
-            sec = t.secs[t.names.index('.comment')]
-            compiler = t.f[sec[4]:sec[4] + sec[5]]
         for index, value, size, name, addr, limit in fns:
             b, missing = t.link_function(index, value, size, addr)
             if size > limit and not any(b[limit:]):
@@ -216,30 +194,33 @@ def link(obj_dir, plan, payload):
             a, b, _ = vu1asm.assemble(os.path.join(vu1asm.VU_DIR, fn))
             seg.put(a, b)
             programs += 1
-    o = 0
-    for a, n in plan['runs']:
-        if not external_ok(a, n):
-            sys.exit('external bytes where the source must give them: 0x%x' % a)
-        seg.put(a, payload[o:o + n], external=True)
-        o += n
-    print('%d functions, %d initializers, %d VU1 programs, %d external bytes' % (len(rows), len(slots), programs, o))
-    return make_elf(seg.data, compiler, r.GP)
+    library = sdk_link.link()
+    for a, b in library:
+        seg.put(a, b)
+    print('%d functions, %d initializers, %d VU1 programs, %d pieces of the libraries'
+          % (len(rows), len(slots), programs, len(library)))
+    return make_elf(seg.data, compiler_name(os.path.join(obj_dir, 'crt0.o')), r.GP)
 
 
 def main():
-    if len(sys.argv) < 3:
+    if len(sys.argv) != 2:
         sys.exit(__doc__)
-    ext, out = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
-    jobs = int(sys.argv[3]) if len(sys.argv) > 3 else os.cpu_count() or 2
+    out = os.path.abspath(sys.argv[1])
     os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-    plan, payload = json.load(open(MAP)), open(ext, 'rb').read()
-    if sha(payload) != plan['externals_sha256']:
-        sys.exit('%s is not the file %s was made with (SHA-256 %s)' % (ext, MAP, sha(payload)))
+    plan = json.load(open(MAP))
     obj_dir = 'build/map_obj'
-    compile_units(sorted(plan['units']), obj_dir, jobs)
-    elf = link(obj_dir, plan, payload)
+    compile_units(sorted(plan['units']), obj_dir)
+    elf = link(obj_dir, plan)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, 'wb').write(elf)
+    key = os.environ.get('KEY')
+    if key:
+        import rsa_key
+        print('SHA-256 %s, built with KEY=%s, so NOT the original, by design' % (sha(elf), key))
+        if not os.path.exists(rsa_key.ORIGINAL):
+            sys.exit('not compared: %s is needed for that' % rsa_key.ORIGINAL)
+        elf = rsa_key.replaced(elf, rsa_key.load(rsa_key.ORIGINAL), rsa_key.BASE - rsa_key.OFFSET)
+        print('with the original\'s key in its place:')
     print('SHA-256', sha(elf), 'identical to the original' if sha(elf) == ELF_SHA else 'DIFFERENT from the original')
     sys.exit(sha(elf) != ELF_SHA)
 

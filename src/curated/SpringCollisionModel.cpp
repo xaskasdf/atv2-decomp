@@ -81,7 +81,7 @@ static V4 s_axisZ = V4(0.0f, 0.0f, 1.0f, 1.0f);     /* 0x00497a20 (not used) */
 
 static const char kFile[] = "SpringCollisionModel.cpp";
 
-void SpringCollisionModel_AddPoint(SpringCollisionModel *self, const Vec4 *p, s32 flag,
+void SpringCollisionModel_AddPoint(SpringCollisionModel *self, Vec4Arg p, s32 flag,
                                    SoultreeNode *node, float radius);
 void SpringCollisionModel_AddTreePoints(SpringCollisionModel *self, u16 idx,
                                         const CollTree *tree, s32 flag, SoultreeNode *node);
@@ -115,35 +115,14 @@ static inline float Vec4_Dot3(const Vec4 *a, const Vec4 *b)
 /* a x b, w 0 (VU0 OPMULA, OPMSUB) (inlined) */
 static inline void Vec4_Cross(Vec4 *r, const Vec4 *a, const Vec4 *b)
 {
-#ifdef __MWERKS__
     VU0_CROSS(r, a, b);
-#else
-    float x = a->y * b->z - b->y * a->z;
-    float y = a->z * b->x - b->z * a->x;
-    float z = a->x * b->y - b->x * a->y;
-
-    r->x = x;
-    r->y = y;
-    r->z = z;
-    r->w = 0.0f;
-#endif
 }
 
 /* v at length 1, its w kept; the VU's 1 / 0 is the largest float, so a
    zero v stays zero (VU0 RSQRT) (inlined) */
 static inline void Vec4_Normalize(Vec4 *r, const Vec4 *v)
 {
-#ifdef __MWERKS__
     VU0_NORMALIZE(r, v);
-#else
-    float d = Vec4_Dot3(v, v);
-    float k = !(d <= 0.0f) ? 1.0f / SQRTF(d) : 3.4028235e38f;
-
-    r->x = v->x * k;
-    r->y = v->y * k;
-    r->z = v->z * k;
-    r->w = v->w;
-#endif
 }
 
 /* p (on node) in world terms, w 1 (VU0) (inlined) */
@@ -323,11 +302,9 @@ void SpringCollisionModel_SetFriction(SpringCollisionModel *self, s32 surface, f
 
 /* 0x001943d0 (444 B) a point p on node, unless there is one there already
    or no room */
-void SpringCollisionModel_AddPoint(SpringCollisionModel *self, const Vec4 *p, s32 flag,
+void SpringCollisionModel_AddPoint(SpringCollisionModel *self, Vec4Arg v, s32 flag,
                                    SoultreeNode *node, float radius)
 {
-    Vec4 v;
-    VEC4_COPY_SQ(&v, p);
     s32            n = self->pointCount, found, same, i;
     const Vec4 *l;
     SpringContact *c;
@@ -362,7 +339,7 @@ void SpringCollisionModel_AddTreePoints(SpringCollisionModel *self, u16 idx,
 
     if (idx & 0x8000) {
         p = tree->leaves[idx & 0x7fff].point;
-        SpringCollisionModel_AddPoint(self, &p, flag, node, 0.0f);
+        SpringCollisionModel_AddPoint(self, VEC4_ARG(&p), flag, node, 0.0f);
     } else {
         n = &tree->nodes[idx];
         SpringCollisionModel_AddTreePoints(self, n->child[0], tree, flag, node);
@@ -408,7 +385,7 @@ void SpringCollisionModel_AddCollisionPoints(SpringCollisionModel *self, Collisi
                 p.z = pf[2];
                 p.w = 1.0f;
             }
-            SpringCollisionModel_AddPoint(self, &p, flag, node, 0.0f);
+            SpringCollisionModel_AddPoint(self, VEC4_ARG(&p), flag, node, 0.0f);
         }
         break;
     case COLL_TREE:
@@ -420,7 +397,7 @@ void SpringCollisionModel_AddCollisionPoints(SpringCollisionModel *self, Collisi
         break;
     case COLL_SPHERE:
         s = coll;
-        SpringCollisionModel_AddPoint(self, (const Vec4 *)((u8 *)s + 0xd0), flag, node,
+        SpringCollisionModel_AddPoint(self, VEC4_ARG((const Vec4 *)((u8 *)s + 0xd0)), flag, node,
                                       *(float *)((u8 *)s + 0x120));
         break;
     }
@@ -430,13 +407,11 @@ void SpringCollisionModel_AddCollisionPoints(SpringCollisionModel *self, Collisi
    the frame of node (the body's model when NULL), the surface's normal and
    point, the other's group and body; apply: the forces are worked out
    here. Dropped when full. */
-void SpringCollisionModel_AddContact(SpringCollisionModel *self, s32 apply, const Vec4 *from,
-                                     const Vec4 *to, const Vec4 *normal, const Vec4 *point,
+void SpringCollisionModel_AddContact(SpringCollisionModel *self, s32 apply, Vec4Arg f,
+                                     Vec4Arg t, Vec4Arg n, Vec4Arg p,
                                      u32 group, PhysicsRigidBody *other, SoultreeNode *node,
                                      s32 surface)
 {
-    Vec4 f, t, n, p;
-    VEC4_COPY_SQD4(&f, from, &t, to, &n, normal, &p, point);
     SpringContact *c;
 
     if (!(self->contactCount < self->capacity))

@@ -14,3 +14,5 @@ _sinit_start,0x00451670
 _sinit_end,0x00451900
 # the MW runtime's registration of a global object's destructor, called by the .init functions
 __register_global_object,0x0034d9c0
+__dl__FPv,0x00103e70
+Tick__14QuadzillaRiderFf,0x002d9c10

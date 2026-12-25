@@ -254,7 +254,7 @@ typedef struct FirstPersonCamera {
 
 FirstPersonCamera *FirstPersonCamera_ctor(FirstPersonCamera *self);            /* 0x001afd70 */
 FirstPersonCamera *FirstPersonCamera_dtor(FirstPersonCamera *self, short flag); /* 0x001afdf0 */
-int   FirstPersonCamera_Init(FirstPersonCamera *self, const Vec4 *offset, s32 field_44,
+int   FirstPersonCamera_Init(FirstPersonCamera *self, Vec4Arg offset, s32 field_44,
                              const char *config, FirstPersonCamera *copyFrom, float fov,
                              float filterTime);                                 /* 0x001afeb0 */
 void  FirstPersonCamera_SetTarget(FirstPersonCamera *self, PhysicsRigidBody *target); /* 0x001b0040 */

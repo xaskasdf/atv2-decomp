@@ -325,7 +325,7 @@ typedef struct QuadzillaCameraController {
 } QuadzillaCameraController;
 
 QuadzillaFollowCamera *QuadzillaFollowCamera_ctor(QuadzillaFollowCamera *self); /* 0x00319b10 */
-int   QuadzillaFollowCamera_Init(QuadzillaFollowCamera *self, const Vec4 *pos, void *space,
+int   QuadzillaFollowCamera_Init(QuadzillaFollowCamera *self, Vec4Arg pos, void *space,
                                  s32 count, const FollowPreset *presets,
                                  struct Terrain *terrain, struct Water *water,
                                  SimpleFollowCam *copyFrom, float fovTime, float maxHeight,
@@ -334,7 +334,7 @@ void  QuadzillaFollowCamera_SetVehicle(QuadzillaFollowCamera *self,
                                        struct QuadzillaVehicle *vehicle);       /* 0x00319c10 */
 int   QuadzillaFollowCamera_CheckPos(QuadzillaFollowCamera *self, Vec4 *pos, s32 adjust,
                                      s32 track);                                /* 0x00319c30 */
-float QuadzillaFollowCamera_GroundOffset(QuadzillaFollowCamera *self, const Vec4 *p); /* 0x00319d50 */
+float QuadzillaFollowCamera_GroundOffset(QuadzillaFollowCamera *self, Vec4Arg p); /* 0x00319d50 */
 void  QuadzillaFollowCamera_GetView(QuadzillaFollowCamera *self, s32 *lookSet, float dt,
                                     Vec4 *pos, Vec4 *lookAt, float *fov, Vec4 *dir, Vec4 *up,
                                     float *roll);                               /* 0x00319e10 */
@@ -344,7 +344,7 @@ void  QuadzillaFollowCamera_GetLookAt(Vec4 *ret, QuadzillaFollowCamera *self, co
                                       const Vec4 *tdir, const Vec4 *vel, s32 reversing,
                                       float speed, float fovRatio, float swing); /* 0x0031a5e0 */
 Vec4 *QuadzillaFollowCamera_GetPosition(Vec4 *ret, QuadzillaFollowCamera *self,
-                                        const Vec4 *offset, const Vec4 *tpos,
+                                        Vec4Arg offset, Vec4Arg tpos,
                                         s32 reversing);                         /* 0x0031aa70 */
 void  QuadzillaFollowCamera_SetLayout(QuadzillaFollowCamera *self, s32 layout,
                                       SimpleFollowCam *copyFrom, s32 force);    /* 0x0031aba0 */
@@ -413,7 +413,7 @@ QuadzillaCameraFirstPerson *QuadzillaCameraFirstPerson_ctor(QuadzillaCameraFirst
 QuadzillaCameraFirstPerson *QuadzillaCameraFirstPerson_dtor(QuadzillaCameraFirstPerson *self,
                                                             short flag);        /* 0x0031f200 */
 int   QuadzillaCameraFirstPerson_Init(QuadzillaCameraFirstPerson *self, struct Terrain *terrain,
-                                      const Vec4 *offset, FirstPersonCamera *copyFrom, float fov,
+                                      Vec4Arg offset, FirstPersonCamera *copyFrom, float fov,
                                       float filterTime);                        /* 0x0031f280 */
 void  QuadzillaCameraFirstPerson_SetVehicle(QuadzillaCameraFirstPerson *self,
                                             struct QuadzillaVehicle *vehicle);  /* 0x0031f340 */
@@ -459,8 +459,8 @@ QuadzillaCameraHockey *QuadzillaCameraHockey_ctor(QuadzillaCameraHockey *self); 
 QuadzillaCameraHockey *QuadzillaCameraHockey_dtor(QuadzillaCameraHockey *self,
                                                   short flag);                  /* 0x00337f80 */
 int   QuadzillaCameraHockey_Init(QuadzillaCameraHockey *self, struct PhysicsRigidBody *puck,
-                                 void *event, const Vec4 *rinkMin,
-                                 const Vec4 *rinkMax);                          /* 0x00338070 */
+                                 void *event, Vec4Arg rinkMin,
+                                 Vec4Arg rinkMax);                          /* 0x00338070 */
 void  QuadzillaCameraHockey_GetView(QuadzillaCameraHockey *self, s32 *lookSet, float dt,
                                     Vec4 *pos, Vec4 *lookAt, float *fov);       /* 0x003383a0 */
 void  QuadzillaCameraHockey_NextView(QuadzillaCameraHockey *self);              /* 0x00338d20 */

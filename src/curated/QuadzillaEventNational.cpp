@@ -21,7 +21,7 @@
 #include "curated/v4.h"
 
 extern void  SoultreeObject_Rotate(SoultreeNode *self, const Vec4 *axis, float angle); /* 0x00165fc0 */
-extern void  SoultreeObject_SetPositionVal(SoultreeNode *self, const Vec4 *p);  /* 0x001657c0 */
+extern void  SoultreeObject_SetPositionVal(SoultreeNode *self, Vec4Arg p);  /* 0x001657c0 */
 extern void  SoultreeObject_SetOrientation(SoultreeObject *self, const Vec4 *fwd, const Vec4 *up,
                                            s32 mode, s32 keep, s32 exact);      /* 0x00164dd0 */
 extern void  SoultreeObject_SetPositionIn(SoultreeNode *self, SoultreeNode *space,
@@ -59,14 +59,10 @@ static inline void Vec4_Default(Vec4 *v)
 
 static inline float Vec4_Dot3(const Vec4 *a, const Vec4 *b)
 {
-#ifdef __MWERKS__
     float r_;
 
     VU0_DOT3_TO(r_, a, b);
     return r_;
-#else
-    return a->x * b->x + a->z * b->z + a->y * b->y;
-#endif
 }
 
 /* a model's materials' animation callback set: "textures\<model's name>"
@@ -771,15 +767,15 @@ int NationalRaceEvent_ReadInfo(NationalRaceEvent *self, ParameterBlock *pb)
     { \
         National_TriggerSide(&side, (info)->triggerWidth, &(info)->triggerLook, &half); \
         trigger = RaceStatus_AddTrigger(self->base.base.iface.status, (info)->triggerWidth, \
-                                         (info)->triggerHeight, half * half, -1.0f, 5, &(info)->triggerPos, \
-                                         &(info)->triggerLook, &side); \
+                                         (info)->triggerHeight, half * half, -1.0f, 5, VEC4_ARG(&(info)->triggerPos), VEC4_ARG(\
+                                         &(info)->triggerLook), VEC4_ARG(&side)); \
         p = Mem_New(0x1d0, kFile, l0); \
         if (p != NULL) \
             p = (__typeof__(p))PSXRenderableObject_ctor((SoultreeNode *)p, 1); \
         model = (RenderableObject *)p; \
         if (RO_CALL(model, RO_SLOT_LOAD, int (*)(RenderableObject *, const char *, s32, s32))( \
                 model, (info)->object, 0, 1)) { \
-            SoultreeObject_SetPositionVal(&model->node, &(info)->objectPos); \
+            SoultreeObject_SetPositionVal(&model->node, VEC4_ARG(&(info)->objectPos)); \
             SoultreeObject_SetOrientation(&model->node, &(info)->objectLook, &s_axisY, 1, 0, 0); \
             BIT_OF(model->flags173, 0, 3) = 1; \
             GameObject_AddChild(&self->base.base.base, \
@@ -856,7 +852,7 @@ int NationalRaceEvent_Build(NationalRaceEvent *self)
             National_TriggerSide(&side, ind->width, &ind->look, &half);
             self->indicatorTriggers[i] = RaceStatus_AddTrigger(
                 self->base.base.iface.status, ind->width, ind->height, half * half, -1.0f, 3,
-                &ind->pos, &ind->look, &side);
+                VEC4_ARG(&ind->pos), VEC4_ARG(&ind->look), VEC4_ARG(&side));
             models2 = self->base.base.scene->base.zoneModels[0];
             for (k = 0; k < models2->count; k++) {
                 m = (StandardStaticModel *)models2->items[k];
@@ -920,7 +916,7 @@ int NationalRaceEvent_Build(NationalRaceEvent *self)
             side.y = 0.0f;
             self->fireworkTriggers[i] = RaceStatus_AddTrigger(
                 self->base.base.iface.status, fw->width, fw->height, half * half, -1.0f, 3,
-                &fw->pos, &fw->look, &side);
+                VEC4_ARG(&fw->pos), VEC4_ARG(&fw->look), VEC4_ARG(&side));
             p = Mem_New(0x48, kFile, 1028);
             if (p != NULL)
                 p = (__typeof__(p))FireworkController_ctor((FireworkController *)p, 0);
@@ -956,7 +952,7 @@ int NationalRaceEvent_Build(NationalRaceEvent *self)
         model = (RenderableObject *)p;
         if (RO_CALL(model, RO_SLOT_LOAD, int (*)(RenderableObject *, const char *, s32, s32))(
                 model, self->gateInfo->slt, 0, 1)) {
-            SoultreeObject_SetPositionVal(&model->node, &self->gateInfo->pos);
+            SoultreeObject_SetPositionVal(&model->node, VEC4_ARG(&self->gateInfo->pos));
             SoultreeObject_SetOrientation(&model->node, &self->gateInfo->look,
                                           &self->gateInfo->up, 1, 0, 0);
             BIT_OF(model->flags173, 0, 3) = 1;

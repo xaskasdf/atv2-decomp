@@ -837,11 +837,9 @@ int Track_NearestOnSegment(Track *self, const TrackPos *from, const Vec4 *point,
 /* 0x0017b9d0 (384 B) the nearest place to point over a ring of segments
    (TrackWalk entries, the last linking back to the first), skipping
    TRACKSEG_100 ones with skipExcluded; 0 for no ring or a failed search */
-int Track_NearestInRing(Track *self, TrackWalk *ring, const TrackPos *from, const Vec4 *point,
+int Track_NearestInRing(Track *self, TrackWalk *ring, const TrackPos *from, Vec4Arg p,
                         TrackPos *out, float *dist, s32 skipExcluded)
 {
-    Vec4 p;
-    VEC4_COPY_SQ(&p, point);
     float      best = -1.0f, d;
     TrackPos   pos, bestPos;
     TrackWalk *w;
@@ -998,7 +996,7 @@ int Track_Locate(Track *self, float ahead, float behind, const Vec4 *point, cons
                  TrackWalk *ring, TrackPos *out, float *along)
 {
     Vec4          p;
-    VEC4_COPY_SQ(&p, point);
+    VEC4_COPY_CTOR(&p, point);
     Vec4          at;
     Vec4          spare;
     TrackPos      r = *ref, tmp;
@@ -1489,7 +1487,7 @@ int Track_LookAhead(Track *self, float dist, float target, TrackPos from, TrackP
     out->segment = tmp.segment;
     out->node = tmp.node;
     out->t = (tmp.node->length + (dist - along)) / tmp.node->length;
-    if (!Track_NearestInRing(self, list, &from, &point.v, outNear, NULL, 0)) {
+    if (!Track_NearestInRing(self, list, &from, VEC4_ARG(&point.v), outNear, NULL, 0)) {
         Track_FreeWalkList(self, &list, 0);
         return 0;
     }

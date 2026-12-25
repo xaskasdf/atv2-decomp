@@ -24,6 +24,7 @@
 #include "curated/vec4_make.h"
 #include "curated/track.h"           /* TrackPoint */
 #include "curated/v4.h"
+#include "curated/vu0_ops.h"
 
 extern float sqrtf(float x);                                                    /* sqrt.s */
 extern float fabsf(float x);                                                    /* abs.s */
@@ -60,17 +61,7 @@ static V4 s_axisZ = V4(0.0f, 0.0f, 1.0f, 1.0f);      /* 0x004a7c10 (not used) */
 /* v at length 1, its w kept (VU0 RSQRT; inlined) */
 static inline void Vec4_Normalize(Vec4 *r, const Vec4 *v)
 {
-#ifdef __MWERKS__
     VU0_NORMALIZE(r, v);
-#else
-    float d = v->x * v->x + v->y * v->y + v->z * v->z;
-    float k = !(d <= 0.0f) ? 1.0f / SQRTF(d) : 3.4028235e38f;
-
-    r->x = k * v->x;
-    r->y = v->y * k;
-    r->z = v->z * k;
-    r->w = v->w;
-#endif
 }
 
 /* (0, 0, 0, 1) (VU0's vf0; inlined) */
@@ -82,31 +73,19 @@ static inline void Vec4_Normalize(Vec4 *r, const Vec4 *v)
 /* a . b over x, y, z (VU0; inlined) */
 static inline float Dot3(const Vec4 *a, const Vec4 *b)
 {
-#ifdef __MWERKS__
     float r_;
 
     VU0_DOT3_TO(r_, a, b);
     return r_;
-#else
-    return a->x * b->x + a->y * b->y + a->z * b->z;
-#endif
 }
 
 /* |v| (0 for none; inlined) */
 static inline float Length3(const Vec4 *v)
 {
-#ifdef __MWERKS__
     float r_;
 
     VU0_LENSQ_TO(r_, v);
     return SQRTF(r_);
-#else
-    float d = v->z * v->z + v->y * v->y + v->x * v->x;
-
-    if (!(d != 0.0f))
-        return 0.0f;
-    return 1.0f / (1.0f / SQRTF(d));
-#endif
 }
 
 /* the distance on the ground (x, z) from a to b (inlined) */
@@ -196,14 +175,10 @@ static inline void Vec4_AddTo(Vec4 *a, const Vec4 &b)
 /* Dot3 of two vectors by reference (temporaries; VU0; inlined) */
 static inline float Dot3R(const Vec4 &a, const Vec4 &b)
 {
-#ifdef __MWERKS__
     float r_;
 
     VU0_DOT3_TO(r_, &a, &b);
     return r_;
-#else
-    return a.x * b.x + a.y * b.y + a.z * b.z;
-#endif
 }
 
 static inline void Vec4_CrossTo(Vec4 *out, const Vec4 *a, const Vec4 *b)
@@ -1041,33 +1016,6 @@ struct Vec4ScaledR : Vec4 {
     Vec4ScaledR(const Vec4 &v, float k) { VEC4_SET(this, v.x * k, v.y * k, v.z * k, 1.0f); }
 };
 
-/* d = |v.xyz|^2 and v made unit, one load (VU0) */
-#ifdef __MWERKS__
-#define VU0_LENSQ_NORMALIZE(d, v) \
-    __asm__ __volatile__( \
-    "lqc2 $vf4, 0(%1)\n" \
-    "vmove.wxyz $vf5, $vf4\n" \
-    "vmul.xyz $vf5, $vf4, $vf5\n" \
-    "vaddw.x $vf6, $vf0, $vf0w\n" \
-    "vadday.x $ACC, $vf5, $vf5y\n" \
-    "vmaddz.x $vf5, $vf6, $vf5z\n" \
-    "qmfc2 $2, $vf5\n" \
-    "mtc1 $2, %0\n" \
-    "vmul.xyz $vf5, $vf4, $vf4\n" \
-    "vaddw.x $vf6, $vf0, $vf0w\n" \
-    "vadday.x $ACC, $vf5, $vf5y\n" \
-    "vmaddz.x $vf5, $vf6, $vf5z\n" \
-    "vrsqrt $Q, $vf0w, $vf5x\n" \
-    "vaddx.w $vf6, $vf4, $vf0x\n" \
-    "vwaitq\n" \
-    "vmulq.xyz $vf6, $vf4, $Q\n" \
-    "sqc2 $vf6, 0(%1)\n" \
-        : "=f"(d) : "r"(v) : "$2", "memory")
-#else
-#define VU0_LENSQ_NORMALIZE(d, v) \
-    do { (d) = Dot3((v), (v)); Vec4_Normalize((v), (v)); } while (0)
-#endif
-
 /* |v| in C (0 for none): 1 / rsqrt (inlined) */
 static inline float Length3C(const Vec4 *v)
 {
@@ -1172,7 +1120,7 @@ int VehicleAI_Sense(VehicleAI *self, float unused, const Vec4 *pos, s32 count,
     CollisionObject **ig;
     Vec4 vv;
 
-    VEC4_COPY_SQ(&vv, vel);
+    VEC4_COPY_CTOR(&vv, vel);
     Vec4 v;
     Vec4 push;
     Vec4 rel;
@@ -1577,6 +1525,8 @@ int VehicleAIInterface_4(void *);
 int VehicleAIInterface_5(void *);
 int VehicleAIInterface_6(void *);
 int VehicleAIInterface_7(void *);
+void *VehicleAIClass_vtable[] = {             /* 0x00459540 */
+    (void *)VehicleAIClass_typeinfo, 0 };
 void *VehicleAIClass_vtable_8[] = {           /* 0x00459548 */
     (void *)VehicleAIClass_typeinfo, (void *)-8, (void *)VehicleAI_dtorThunk, (void *)BaseObject_AddRef,
     (void *)GameObject_Release, (void *)BaseObject_RefCount, (void *)GameObject_Deactivate,

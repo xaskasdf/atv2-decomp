@@ -8,7 +8,6 @@
  *
  * Checked against the disassembly.
  */
-#define CURATED_FTOI_STORE_N                   /* FTOI_STORE_N (curated/game_object.h) */
 #include "curated/vu0.h"
 #include "curated/game_object.h"
 #include "curated/scene.h"
@@ -196,18 +195,7 @@ SunFlare *SunFlare_Init(SunFlare *self, const char *texture, const char *materia
 /* rows a x b (VU0, inlined twice) */
 static inline void Mat_Mul(Vec4 out[4], const Vec4 a[4], const Vec4 b[4])
 {
-#ifdef __MWERKS__
     VU0_MATMUL(out, a, b);
-#else
-    s32 i;
-
-    for (i = 0; i < 4; i++) {
-        out[i].x = b[0].x * a[i].x + b[1].x * a[i].y + b[2].x * a[i].z + b[3].x * a[i].w;
-        out[i].y = b[0].y * a[i].x + b[1].y * a[i].y + b[2].y * a[i].z + b[3].y * a[i].w;
-        out[i].z = b[0].z * a[i].x + b[1].z * a[i].y + b[2].z * a[i].z + b[3].z * a[i].w;
-        out[i].w = b[0].w * a[i].x + b[1].w * a[i].y + b[2].w * a[i].z + b[3].w * a[i].w;
-    }
-#endif
 }
 
 /* 0x0020e010 (640 B) the sprite's depth: the sun's point (far along the
@@ -330,10 +318,10 @@ int SunFlare_Render3D(SunFlare *self)
     if (BIT_OF(self->flags, 0, 0)) {
         sx = SpriteTweak_ScaleX(self->sprite);
         w = SpriteTweak_Width(self->sprite);
-        FTOI_STORE_N(x, (self->screenX - sx * (fw = (float)w) * 0.5f) + 0.5f);
+        FTOI_STORE_S(x, (self->screenX - sx * (fw = (float)w) * 0.5f) + 0.5f);
         sy = SpriteTweak_ScaleY(self->sprite);
         h = SpriteTweak_Height(self->sprite);
-        FTOI_STORE_N(y, (self->screenY - sy * (fh = (float)h) * 0.5f) + 0.5f);
+        FTOI_STORE_S(y, (self->screenY - sy * (fh = (float)h) * 0.5f) + 0.5f);
         SpriteTweak_SetPosition(self->sprite, x, y);
         SpriteTweak_SetScale(self->sprite, self->scale);
         SpriteTweak_SetAlpha(self->sprite, (u8)(self->alpha * BIT_OF(self->flags, 0, 0)));

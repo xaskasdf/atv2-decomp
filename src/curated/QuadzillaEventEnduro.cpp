@@ -1010,7 +1010,7 @@ int EnduroRaceEvent_BuildCourse(EnduroRaceEvent *self)
         height = model->node.center.y + model->node.half.y;
         if ((w = (Waypoint *)Mem_Calloc(1, 0x18, kFile, 1142)) == NULL)
             return 0;
-        w->trigger = RaceStatus_AddGate(self->base.base.iface.status, half, height, 0.0f, -1.0f, 5, &pos, &look, &side);
+        w->trigger = RaceStatus_AddGate(self->base.base.iface.status, half, height, 0.0f, -1.0f, 5, VEC4_ARG(&pos), VEC4_ARG(&look), VEC4_ARG(&side));
         w->coll = coll;
         w->model = model;
         if (*self->tail != NULL)

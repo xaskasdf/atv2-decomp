@@ -56,7 +56,7 @@ extern SpringCollisionDetectionModel *SpringCollisionDetectionModel_ctor(
 extern void  SpringCollisionDetectionModel_Init(SpringCollisionDetectionModel *self,
                                                 SpringCollisionModel *springs,
                                                 struct Terrain *terrain, s32 dynamic, s32 fixed,
-                                                const Vec4 *origin, void *space); /* 0x00193830 */
+                                                Vec4Arg origin, void *space); /* 0x00193830 */
 extern TireCollisionModel *TireCollisionModel_ctor(TireCollisionModel *self, int active); /* 0x001ebbb0 */
 extern GameObject *TireCollisionModel_Init(TireCollisionModel *self, TireModel *tire,
                                            struct Terrain *terrain);            /* 0x001ebcc0 */
@@ -104,32 +104,13 @@ static inline float Dot3(const Vec4 *a, const Vec4 *b)
 /* a x b, w 0 (VU0 OPMULA, OPMSUB) (inlined) */
 static inline void Cross3(Vec4 *out, const Vec4 *a, const Vec4 *b)
 {
-#ifdef __MWERKS__
     VU0_CROSS(out, a, b);
-#else
-    Vec4 r;
-
-    r.x = a->y * b->z - a->z * b->y;
-    r.y = a->z * b->x - a->x * b->z;
-    r.z = a->x * b->y - a->y * b->x;
-    r.w = 0.0f;
-    *out = r;
-#endif
 }
 
 /* v / |v|, w kept (VU0 RSQRT) (inlined) */
 static inline void Normalized(Vec4 *out, const Vec4 *v)
 {
-#ifdef __MWERKS__
     VU0_NORMALIZE(out, v);
-#else
-    float k = 1.0f / sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
-
-    out->x = v->x * k;
-    out->y = v->y * k;
-    out->z = v->z * k;
-    out->w = v->w;
-#endif
 }
 
 /* a Vec4 member's default, (0, 0, 0, 1) from vf0 (inlined) */
@@ -305,11 +286,10 @@ static inline void SpringCollisionDetectionModel_SetCandidates(SpringCollisionDe
    springs (4 points), the ground ray, the near sphere, the air control,
    the four tires on the model's wheel nodes, the arcade handling and the
    engine on the rear tires; then the collision list */
-QuadVehicle *QuadVehicle_Init(QuadVehicle *self, const char *name, const Vec4 *pos,
-                              const Vec4 *dir, const Vec4 *vel, const Vec4 *spin,
+QuadVehicle *QuadVehicle_Init(QuadVehicle *self, const char *name, Vec4Arg p,
+                              Vec4Arg d, Vec4Arg v, Vec4Arg s,
                               struct Terrain *terrain, struct Water *water, SoultreeNode *model)
 {
-    Vec4 p, d, v, s;
     PhysicsRigidBody *body;
     SelectiveGravityModel *grav;
     SpringCollisionModel *spr;
@@ -320,7 +300,6 @@ QuadVehicle *QuadVehicle_Init(QuadVehicle *self, const char *name, const Vec4 *p
     CarEngineModel *eng;
     CollisionList *list;
 
-    VEC4_COPY_SQD4(&p, pos, &d, dir, &v, vel, &s, spin);
     strcpy(self->name, name);
     GameObject_Self(&self->base);
 
@@ -372,7 +351,7 @@ QuadVehicle *QuadVehicle_Init(QuadVehicle *self, const char *name, const Vec4 *p
                                                    220);
     self->detection = (det != NULL) ? SpringCollisionDetectionModel_ctor(det, 1) : det;
     SpringCollisionDetectionModel_Init(self->detection, self->springs, self->terrain, 0, 0,
-                                       &s_origin, NULL);
+                                       VEC4_ARG(&s_origin), NULL);
     GameObject_AddChild(&self->base, &self->detection->base, (u32)-1);
     self->detection->field_64 = 1;
     SpringCollisionDetectionModel_SetCandidates(self->detection, &self->nearCount, self->near);
@@ -542,11 +521,8 @@ static inline void QuadVehicle_AddCopy(Vec4 *d, const Vec4 *s)
 }
 
 /* v added to the body's force (inlined) */
-static inline void QuadBody_AddForce(PhysicsRigidBody *body, const Vec4 *s)
+static inline void QuadBody_AddForce(PhysicsRigidBody *body, Vec4Arg f)
 {
-    Vec4 f;
-
-    VEC4_COPY_SQ(&f, s);
     body->force.x += f.x;
     body->force.y += f.y;
     body->force.z += f.z;
@@ -755,7 +731,7 @@ int QuadVehicle_Tick(QuadVehicle *self, float dt)
                 {
                     const Vec4 &s = Vec4Scaled(s_axisY, GRAVITY * -self->airWeight);
 
-                    QuadBody_AddForce(self->body, &s);
+                    QuadBody_AddForce(self->body, VEC4_ARG(&s));
                 }
             }
             static s32 s_profArcade = Profiler_Section("ArcadeModel");     /* 0x004a7020, guarded */

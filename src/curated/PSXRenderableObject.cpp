@@ -41,7 +41,7 @@ extern void  PSXSurfaceGeometry_Submit(PSXSurfaceGeometry *self, DmaTag *extraPa
                                        const float (*lod)[2], s32 animKey, int singlePass,
                                        s32 materialOverride);                   /* 0x001bd690 */
 extern s32   g_dat_00405000;                    /* 1: the search nodes' screen parts clip */
-extern float g_dat_00408348;                    /* SetNearDistance's */
+float g_dat_00408348 = 130.0f;                      /* 0x00408348 SetNearDistance's */
 extern s32   g_dat_00498b40;                    /* RO_INSIDE_GUARD wanted */
 extern s32   g_dat_00498b48;                    /* near rigid models in one pass */
 
@@ -386,18 +386,7 @@ DmaTag *PSXRenderableObject_BuildRigid(PSXRenderableObject *self, s32 extra)
 /* a model matrix times a view matrix, row by row (VU0) (inlined) */
 static inline void Mat_Mul(Vec4 *out, const Vec4 *m, const Vec4 *v)
 {
-#ifdef __MWERKS__
     VU0_MATMUL(out, m, v);
-#else
-    s32 i;
-
-    for (i = 0; i < 4; i++) {
-        out[i].x = v[0].x * m[i].x + v[1].x * m[i].y + v[2].x * m[i].z + v[3].x * m[i].w;
-        out[i].y = v[0].y * m[i].x + v[1].y * m[i].y + v[2].y * m[i].z + v[3].y * m[i].w;
-        out[i].z = v[0].z * m[i].x + v[1].z * m[i].y + v[2].z * m[i].z + v[3].z * m[i].w;
-        out[i].w = v[0].w * m[i].x + v[1].w * m[i].y + v[2].w * m[i].z + v[3].w * m[i].w;
-    }
-#endif
 }
 
 /* the camera's view-projection, and a wider one */
@@ -721,6 +710,8 @@ void SoultreeObject_DeactivateThunk(struct GameObject *);
 void SoultreeObject_Load(struct SoultreeNode *, long long);
 void SoultreeObject_Reset(struct SoultreeNode *);
 void SoultreeObject_UpdateBounds(struct SoultreeNode *);
+void *PSXRenderableObject_vtable[] = {        /* 0x00454750 */
+    (void *)PSXRenderableObject_typeinfo, 0 };
 void *PSXRenderableObject_vtable_8[] = {      /* 0x00454758 */
     (void *)PSXRenderableObject_typeinfo, (void *)-8, (void *)PSXRenderableObject_GO_dtor,
     (void *)BaseObject_AddRef, (void *)GameObject_Release, (void *)BaseObject_RefCount,

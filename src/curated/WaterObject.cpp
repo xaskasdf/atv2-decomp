@@ -180,6 +180,8 @@ void SoultreeObject_DeactivateThunk(struct GameObject *);
 void SoultreeObject_Load(struct SoultreeNode *, long long);
 void SoultreeObject_Reset(struct SoultreeNode *);
 void SoultreeObject_UpdateBounds(struct SoultreeNode *);
+void *WaterObject_vtable[] = {                /* 0x00454580 */
+    (void *)WaterObject_typeinfo, 0 };
 void *WaterObject_vtable_8[] = {              /* 0x00454588 */
     (void *)WaterObject_typeinfo, (void *)-8, (void *)WaterObject_GO_dtor, (void *)BaseObject_AddRef,
     (void *)GameObject_Release, (void *)BaseObject_RefCount, (void *)SoultreeObject_DeactivateThunk,

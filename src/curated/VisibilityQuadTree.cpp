@@ -46,7 +46,8 @@ extern QuadTreeNode *QuadTreeNode_ctor(QuadTreeNode *self);                     
 extern QuadTreeNode *QuadTreeNode_dtor(QuadTreeNode *self, short flag);         /* 0x00162840 */
 
 
-extern void *g_culler;                          /* 0x00404dd8: `this` of the culling inlines */
+static char s_culler;                               /* 0x00461170 an object without members */
+void *g_culler = &s_culler;                         /* 0x00404dd8: `this` of the culling inlines */
 
 /* the camera fields used here */
 #define CAM_PLANES(c)           ((const void *)((u8 *)(c) + 0x100))
@@ -332,39 +333,13 @@ int Culler_Project(void *self, void *camera, const Vec4 *m, const Vec4 *p, Vec4 
     float hw, hh;
 
     if (out != NULL) {
-#ifdef __MWERKS__
         VU0_PROJECT_CLIP_DIV(&flags, m, p, out);  /* VU0: through m, clipped, divided by w */
-#else
-        Vec4  v;
-        float inv;
-
-        v.x = m[0].x * p->x + m[1].x * p->y + m[2].x * p->z + m[3].x * p->w;
-        v.y = m[0].y * p->x + m[1].y * p->y + m[2].y * p->z + m[3].y * p->w;
-        v.z = m[0].z * p->x + m[1].z * p->y + m[2].z * p->z + m[3].z * p->w;
-        v.w = m[0].w * p->x + m[1].w * p->y + m[2].w * p->z + m[3].w * p->w;
-        flags = ClipFlags(&v) & 0x3f;
-        inv = 1.0f / v.w;
-        out->x = v.x * inv;
-        out->y = v.y * inv;
-        out->z = v.z * inv;
-        out->w = v.w * inv;
-#endif
         hw = (float)CAM_WIDTH(camera) / 2.0f;
         hh = (float)CAM_HEIGHT(camera) / 2.0f;
         out->x = hw + out->x * hw;
         out->y = hh + out->y * hh;
     } else {
-#ifdef __MWERKS__
         VU0_PROJECT_CLIP(&flags, m, p);
-#else
-        Vec4 v;
-
-        v.x = m[0].x * p->x + m[1].x * p->y + m[2].x * p->z + m[3].x * p->w;
-        v.y = m[0].y * p->x + m[1].y * p->y + m[2].y * p->z + m[3].y * p->w;
-        v.z = m[0].z * p->x + m[1].z * p->y + m[2].z * p->z + m[3].z * p->w;
-        v.w = m[0].w * p->x + m[1].w * p->y + m[2].w * p->z + m[3].w * p->w;
-        flags = ClipFlags(&v) & 0x3f;
-#endif
     }
     if (clip != NULL)
         *clip = flags;

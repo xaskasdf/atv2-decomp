@@ -312,12 +312,12 @@ RaceRecord *RaceStatus_AddLinked(RaceStatus *self, RaceRecord *rec,
 RaceRecord *RaceStatus_Find(RaceStatus *self, s32 byPosition, s32 n);           /* 0x002484c0 */
 int   RaceStatus_Begin(RaceStatus *self);                                       /* 0x00248530 */
 GateClass *RaceStatus_AddGate(RaceStatus *self, float f70, float height, float f78, float range,
-                              s32 kind, const Vec4 *pos, const Vec4 *dir,
-                              const Vec4 *size);                                /* 0x00248600 */
+                              s32 kind, Vec4Arg pos, Vec4Arg dir,
+                              Vec4Arg size);                                /* 0x00248600 */
 int   RaceStatus_RemoveGate(RaceStatus *self, GateClass *gate);                 /* 0x00248720 */
 GateClass *RaceStatus_AddTrigger(RaceStatus *self, float f70, float height, float f78,
-                                 float range, s32 kind, const Vec4 *pos, const Vec4 *dir,
-                                 const Vec4 *size);                             /* 0x002487c0 */
+                                 float range, s32 kind, Vec4Arg pos, Vec4Arg dir,
+                                 Vec4Arg size);                             /* 0x002487c0 */
 int   RaceStatus_AddSplit(RaceStatus *self, RaceRecord *rec);                   /* 0x002488b0 */
 RaceRecord *RaceStatus_FindLink(RaceStatus *self, RaceStatusVehicleInterface *link); /* 0x002489c0 */
 int   RaceStatus_DropAbsent(RaceStatus *self);                                  /* 0x00248a00 */

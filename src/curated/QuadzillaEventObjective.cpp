@@ -24,6 +24,7 @@
 #include "curated/psx_render.h"         /* Mem_*, snprintf, memcpy */
 #include "curated/vu0.h"
 #include "curated/v4.h"
+#include "curated/float_ops.h"
 
 /* the vector header's per-TU block (unused here; dynamically initialised: the original's __sinit) */
 static V4 s_origin = V4(0.0f, 0.0f, 0.0f, 1.0f);     /* 0x004a96f0 (not used) */
@@ -284,7 +285,7 @@ int QuadzillaObjectiveEvent_Tick(QuadzillaObjectiveEvent *self, float dt)
                     {
                         float pf = RACER_REC(self, 0)->points;
 
-                        asm { cvt.w.s $f8, pf; mfc1 pts, $f8 }
+                        pts = FTOI(pf);
                     }
 
                     if (s->profiles[0] != NULL) {
@@ -303,7 +304,7 @@ int QuadzillaObjectiveEvent_Tick(QuadzillaObjectiveEvent *self, float dt)
                     {
                         float pf = ((RaceRecord *)(*(struct QuadzillaVehicle **)((u8 *)RACERS_VEHICLES(self->base.racers) + off))->base.base.driver)->points;
 
-                        asm { cvt.w.s $f8, pf; mfc1 points, $f8 }
+                        FTOI_VAR(points, pf);
                     }
                     snprintf(name, 3, "@%d", i);
                     famous = HallOfFame_CheckObjPoints(SETTINGS()->hallOfFame, name,
@@ -398,7 +399,7 @@ int QuadzillaObjectiveEvent_OnStuntsEnd(QuadzillaObjectiveEvent *self, float mul
         record = self->base.records[pad];
         if (record != NULL) {
             points = rec->trickPoints * multiplier;
-            asm { cvt.w.s $f8, points; mfc1 score, $f8 }
+            FTOI_VAR(score, points);
             snprintf(name, 3, "@%d", rec->index);
             famous = HallOfFame_CheckObjStunt(SETTINGS()->hallOfFame, name, SETTINGS()->quads[pad],
                                               score, 1, rec->index);

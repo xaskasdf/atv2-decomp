@@ -28,6 +28,8 @@
 #include "curated/vcall.h"
 #include "curated/texture_cache.h"
 #include "curated/v4.h"
+#include "curated/mmi_ops.h"
+#include "curated/ee_ops.h"
 
 /* the vector header's per-TU block (unused here; dynamically initialised: the original's __sinit) */
 static V4 s_origin = V4(0.0f, 0.0f, 0.0f, 1.0f);     /* 0x00488f50 (not used) */
@@ -153,7 +155,7 @@ int Dma_WaitChannel(int ch, int wait, int unused)
     *(s32 *)&left = 1;
     D_STAT = 1 << ch;
     D_PCR = 1 << ch;
-    __asm__ __volatile__("sync.p\n\tsync.l");
+    EE_SYNC_PL();
     switch (ch) {
     case 0:
         busy = D0_CHCR & 0x100;
@@ -192,20 +194,7 @@ int Dma_WaitChannel(int ch, int wait, int unused)
             return 0;
         return 1;
     }
-    __asm__ __volatile__(
-        "sync.p\n\t"
-        "sync.l\n\t"
-        "lui $8, 0x11e1\n\t"
-        "ori $8, $8, 0xa300\n"
-        "1:\n\t"
-        "addi $8, $8, -1\n\t"
-        "blez $8, 2f\n\t"
-        "nop\n\t"
-        "bc0f 1b\n"
-        "2:\n\t"
-        "nop\n\t"
-        "sq $8, 0(%0)"
-        : : "r"(&left) : "$8", "memory");
+    EE_WAIT_DMA_DONE(&left, (D_STAT & 1u << ch) != 0);
     D_PCR = 0;
     if (*(s32 *)&left == 0)
         return 2;
@@ -553,14 +542,6 @@ void PSXRenderTarget_Kick(Renderer *self, s32 path, void *chain, s32 flush, s32 
         break;
     }
 }
-
-/* a quadword copied as the original does it: lq/sq through $t0, in asm */
-#ifdef __MWERKS__
-#define QWORD_COPY(d, s) \
-    __asm__ __volatile__("lq $8, 0(%0)\n" "sq $8, 0(%1)\n" : : "r"(s), "r"(d) : "$8", "memory")
-#else
-#define QWORD_COPY(d, s)        (*(Qword *)(d) = *(const Qword *)(s))
-#endif
 
 /* 0x00157610 (212 B) tag (a qword) added to the chain being built; its
    slot, NULL when the chain is full (0x2000 tags) */

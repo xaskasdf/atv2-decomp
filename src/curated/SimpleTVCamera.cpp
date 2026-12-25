@@ -187,7 +187,7 @@ float SimpleTVCamera_GetFov(SimpleTVCamera *self, const Vec4 *look)
 {
     Vec4 t;
 
-    VEC4_COPY_SQ(&t, look);
+    VEC4_COPY_CTOR(&t, look);
     float dx, dz, dist, fov;
     float farFov;
     float nearFov;

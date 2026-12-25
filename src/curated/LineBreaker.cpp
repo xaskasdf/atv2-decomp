@@ -348,6 +348,8 @@ void LegalTokenizer_Run(LegalTokenizer *self)
 /* the vtables (the original's compiler-made tables, as data from tools/gen_vtables.py: typeinfo, offset
    to top, the slots) */
 static const void *LegalTokenListener_typeinfo[2] = { "LegalTokenListener", 0 };  /* 0x004478c8 */
+void *LegalTokenListener_vtable[6] = {        /* 0x00460e90 pure */
+    (void *)LegalTokenListener_typeinfo, 0, 0, 0, 0, 0 };
 static const void *LegalLineFormer_typeinfo_bases[] = {      /* 0x004478d0 */
     (void *)LegalTokenListener_typeinfo, 0, 0, 0,
 };

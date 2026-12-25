@@ -1,0 +1,70 @@
+// cc: 2.96 -O2 -G0 -fdata-sections
+/* The client of Medius */
+typedef void (*Callback)(void);
+typedef void (*ConnectCallback)(void);
+typedef void (*JoinCallback)(void);
+
+short g_mediusInitialized = 0; /* 0x0041d358 */
+int g_mediusConnection = -1; /* 0x0041d35c */
+unsigned int g_updateInterval = 0; /* 0x0041d360 */
+unsigned int g_mediusLastTime = 0; /* 0x0041d364 */
+char g_mediusSessionKey[20] = {0}; /* 0x0041d368 */
+int g_mediusMaxClients = 256; /* 0x0041d37c */
+int g_netError = 0; /* 0x0041d380 */
+Callback g_onSystemMessage = 0; /* 0x0041d384 */
+Callback g_onSessionBeginResponse = 0; /* 0x0041d388 */
+Callback g_onSessionEndResponse = 0; /* 0x0041d38c */
+Callback g_onAccountGetIDResponse = 0; /* 0x0041d390 */
+Callback g_onAccountLoginResponse = 0; /* 0x0041d394 */
+Callback g_onAccountLogoutResponse = 0; /* 0x0041d398 */
+Callback g_onAccountRegistrationResponse = 0; /* 0x0041d39c */
+Callback g_onAccountUpdateProfileResponse = 0; /* 0x0041d3a0 */
+Callback g_onAccountUpdatePasswordResponse = 0; /* 0x0041d3a4 */
+Callback g_onAccountUpdateStatsResponse = 0; /* 0x0041d3a8 */
+Callback g_onAccountGetProfileResponse = 0; /* 0x0041d3ac */
+Callback g_onAccountDeleteResponse = 0; /* 0x0041d3b0 */
+Callback g_onAnonymousLoginResponse = 0; /* 0x0041d3b4 */
+Callback g_onChannelPlayerListResponse = 0; /* 0x0041d3b8 */
+Callback g_onGamePlayerListResponse = 0; /* 0x0041d3bc */
+Callback g_onCreateChannelResponse = 0; /* 0x0041d3c0 */
+Callback g_onCreateGameResponse = 0; /* 0x0041d3c4 */
+Callback g_onCreateWorldResponse = 0; /* 0x0041d3c8 */
+Callback g_onJoinGameResponse = 0; /* 0x0041d3cc */
+Callback g_onJoinChannelResponse = 0; /* 0x0041d3d0 */
+Callback g_onGameListResponse = 0; /* 0x0041d3d4 */
+Callback g_onChannelListResponse = 0; /* 0x0041d3d8 */
+Callback g_onPlayerInfoResponse = 0; /* 0x0041d3dc */
+Callback g_onGameInfoResponse = 0; /* 0x0041d3e0 */
+Callback g_onChannelInfoResponse = 0; /* 0x0041d3e4 */
+Callback g_onFindWorldByNameResponse = 0; /* 0x0041d3e8 */
+Callback g_onFindPlayerResponse = 0; /* 0x0041d3ec */
+Callback g_onChatForwardMessage = 0; /* 0x0041d3f0 */
+Callback g_onBuddyListResponse = 0; /* 0x0041d3f4 */
+Callback g_onBuddyAddResponse = 0; /* 0x0041d3f8 */
+Callback g_onBuddyRemoveResponse = 0; /* 0x0041d3fc */
+Callback g_onBuddyAddForwardRequest = 0; /* 0x0041d400 */
+Callback g_onBuddyAddConfirmResponse = 0; /* 0x0041d404 */
+Callback g_onPolicyResponse = 0; /* 0x0041d408 */
+Callback g_onAnnouncementResponse = 0; /* 0x0041d40c */
+Callback g_onSetGameListFilterResponse = 0; /* 0x0041d410 */
+Callback g_onClearGameListFilterResponse = 0; /* 0x0041d414 */
+Callback g_onGetGameListFilterResponse = 0; /* 0x0041d418 */
+Callback g_onVersionServerResponse = 0; /* 0x0041d41c */
+Callback g_onGetMyIPResponse = 0; /* 0x0041d420 */
+Callback g_onGetWorldSecurityLevelResponse = 0; /* 0x0041d424 */
+Callback g_onSetLobbyFilterResponse = 0; /* 0x0041d428 */
+Callback g_onLocationsResponse = 0; /* 0x0041d42c */
+Callback g_onPickLocationResponse = 0; /* 0x0041d430 */
+Callback g_onLadderPositionResponse = 0; /* 0x0041d434 */
+Callback g_onLadderListResponse = 0; /* 0x0041d438 */
+Callback g_onIgnoreAddResponse = 0; /* 0x0041d43c */
+Callback g_onKeyLookupResponse = 0; /* 0x0041d440 */
+Callback g_onServerNotice = 0; /* 0x0041d444 */
+Callback g_onTotalUsersResponse = 0; /* 0x0041d448 */
+Callback g_onTotalGamesResponse = 0; /* 0x0041d44c */
+Callback g_onUniverseListResponse = 0; /* 0x0041d450 */
+Callback g_onTotalRankingsResponse = 0; /* 0x0041d454 */
+int g_mediusNatState = 0; /* 0x0041d458 */
+int g_mediusPendingType = 16777215; /* 0x0041d45c */
+ConnectCallback g_mediusOnConnect = 0; /* 0x0041d460 */
+int g_messageNumber = 0; /* 0x0041d464 */

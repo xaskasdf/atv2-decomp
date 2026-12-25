@@ -120,28 +120,12 @@ void Mat_TransformPoints(Vec4 *out, const Vec4 *in, const Vec4 *m, s32 count, s3
         return;
     if (inStride == 0)
         inStride = outStride;
-#ifdef __MWERKS__
     VU0_LOADMAT(m);                     /* the matrix loaded once */
     for (i = 0; i < count; i++) {
-        VU0_XFORM_LOADED(out, in);
+        VU0_XFORM_LOADED(out, m, in);
         in = (const Vec4 *)((const u8 *)in + inStride);
         out = (Vec4 *)((u8 *)out + outStride);
     }
-#else
-    {
-        Vec4 v;
-
-        for (i = 0; i < count; i++) {
-            v = *in;
-            out->x = m[0].x * v.x + m[1].x * v.y + m[2].x * v.z + m[3].x;
-            out->y = m[0].y * v.x + m[1].y * v.y + m[2].y * v.z + m[3].y;
-            out->z = m[0].z * v.x + m[1].z * v.y + m[2].z * v.z + m[3].z;
-            out->w = m[0].w * v.x + m[1].w * v.y + m[2].w * v.z + m[3].w;
-            in = (const Vec4 *)((const u8 *)in + inStride);
-            out = (Vec4 *)((u8 *)out + outStride);
-        }
-    }
-#endif
 }
 
 /* 0x0013c010 (504 B) y[i] advanced by dt with the second order

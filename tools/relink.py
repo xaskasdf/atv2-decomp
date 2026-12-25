@@ -2,6 +2,9 @@
 """relink.py - link the curated objects' functions at their original addresses and compare whole bytes.
 
     python3 tools/relink.py check [OBJ_DIR]      every curated function linked; config/relink.csv
+    python3 tools/relink.py image [OBJ_DIR] [OUT_ELF]    the whole executable, with the libraries (tools/sdk_link.py)
+
+Both stop when a unit has no object or an old one, and image says how many bytes it had to take from the original.
 
 Each function of a compiled TU (OBJ_DIR/<TU>.o, from tools/curated_baseline.py) is placed at its address in the
 image and its relocations applied for real (R_MIPS_26, HI16/LO16 pairs, GPREL16, 32), with no masking:
@@ -15,20 +18,26 @@ The status per function: linked_exact (every byte the original's), differs (the 
 unresolved (a relocation whose target is unknown - the list of what the source does not name yet)."""
 import bisect
 import collections
+import concurrent.futures
 import csv
+import multiprocessing
 import os
 import re
 import struct
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import objcache  # noqa: E402
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 _src = open('tools/data_audit.py').read().replace('\nmain()\n', '\n')
 DA = {'__file__': os.path.abspath('tools/data_audit.py')}
 exec(compile(_src, 'data_audit', 'exec'), DA)
 build = DA['build']
+import cxx_names  # noqa: E402
+import zlib_units  # noqa: E402
 ELF = DA['ELF']
 LO, HI = 0x3b5630, 0x460f80
 DATA_LO = 0x4044a0          # the end of the VU microcode: .data, .rodata, .sdata follow
+VTABLE = re.compile(r'^   (0x[0-9a-f]{8}) (__vt__\w+)$', re.M)              # in the list after a class
 GPREL = re.compile(r'\b(\w+)\s*(?:\[[^\]]*\])*\s*(?:=[^;]*)?;[ \t]*/\*\s*gp([+-])0x([0-9a-fA-F]+)')   # /* gp-0x7fe8 */
 # an attribute or alignment macro before the ';' (SIF_ALIGNED, __attribute__((aligned(16)))), and DAT_00408350
 # with no 0x
@@ -69,7 +78,7 @@ class TU:
         self.data = data
         p = 'src/curated/%s.cpp' % name
         text = open(p, errors='replace').read() if os.path.exists(p) else ''
-        self.local = {}
+        self.local = zlib_units.variables(name) if zlib_units.is_unit(name) else {}
         self.local_fn = {}        # (function, static's name) -> address: a name several functions reuse
         # line by line: the regexes' [^;{]* would otherwise run across lines from an earlier macro or call
         owner = None
@@ -91,6 +100,8 @@ class TU:
                     if line[:1].isspace() and owner:
                         self.local_fn.setdefault((owner, m.group(1)), []).append(a)
                     break
+        self.vtables = [(n, int(a, 16)) for a, n in VTABLE.findall(text)]
+        self.local.update(self.vtables)
         self.cur_fn = None
         self.inferred = 0         # guard variables placed from the original's instruction
         self.by_ref = 0           # repeated literals placed at the copy the original reaches
@@ -127,7 +138,7 @@ class TU:
         for n, shndx, value, size, bind in self.symlist:
             if not size or not shndx or shndx >= len(self.names) or not self.names[shndx].startswith('.text'):
                 continue
-            b = n.split('__F')[0] if '__F' in n else n
+            b = cxx_names.plain(n)
             r = by_name.get(b)
             if r is None:
                 a = self.resolve(n, self.local)
@@ -151,11 +162,14 @@ class TU:
                     out.append(k)
                 k = d.find(b, k + 1, hi)
             return out
+        for n, a in self.vtables:
+            i, value = next((s[1], s[2]) for s in self.symlist if s[0] == n)
+            self.follow(i, a - value)
         lits = []
         for i, (sec, name) in enumerate(zip(secs, names)):
             if not name or name.startswith(DA['SKIP']) or sec[1] != 1 or not (sec[2] & 2) or sec[5] == 0:
                 continue
-            if self.relocs.get(i):
+            if self.relocs.get(i) or i in self.sec_addr:
                 continue
             b = f[sec[4]:sec[4] + sec[5]]
             # the image puts nearly every literal on 8 bytes, whatever the section asks; else its own alignment
@@ -236,6 +250,19 @@ class TU:
                 self.place_table(i, want, found)
                 if any(w[0] == 'lit' for w in want):
                     self.tables[i] = want         # another copy may be the one the original's code reaches
+
+    def follow(self, i, at):
+        """what a vtable at a known address points at, the class's type information and from there its name and its
+        bases': objects without a name of ours, which are where the original's words point"""
+        for off, typ, sx in self.rel[i]:
+            n, shndx, value, size, bind = self.symlist[sx]
+            if typ != 2 or not 0 < shndx < len(self.names) or self.names[shndx].startswith('.text') or \
+                    shndx in self.sec_addr:
+                continue
+            word, = struct.unpack_from('<I', self.f, self.secs[i][4] + off)
+            there, = struct.unpack_from('<I', self.data, at + off - LO)
+            self.sec_addr[shndx] = there - word - value
+            self.follow(shndx, there - word - value)
 
     def table_holds(self, want, s0):
         """the image at offset s0 holds a table whose words are these (an exact value, or a pointer to bytes)"""
@@ -532,6 +559,11 @@ def symbol_map(rows):
             return cands[0]
         if b in extra:
             return extra[b]
+        plain = cxx_names.plain(sym)               # a member of a real class: Class::Name is Class_Name
+        if plain != b:
+            a = base(plain, local)
+            if a is not None:
+                return a
         # a name that carries its address (g_vec_0048a2d0, MediusLib_003ac758)
         m = SUFFIX.search(b)
         return int(m.group(1), 16) if m else None
@@ -565,42 +597,100 @@ def link_one(t, shndx, value, size, addr, osize):
         ' '.join('%s:%d' % kv for kv in sorted(kinds.items())), kinds
 
 
-def check(obj_dir):
+def check_unit(job):
+    """link one unit and compare its functions -> the unit's counters, rows, unresolved symbols, kinds of difference"""
+    tu, obj, rows = job
+    t = TU(tu, obj, CHECK['resolve'], CHECK['data'], 0)
+    fns = t.place_functions(rows)
+    t.place_data()
+    status_of = {r[1]: r[5] for r in rows}
+    out, unres, kinds = [], collections.Counter(), collections.Counter()
+    for shndx, value, size, name, addr, osize in fns:
+        if name not in status_of:
+            continue
+        s, linked, det, extra = link_one(t, shndx, value, size, addr, osize)
+        if s == 'unresolved':
+            unres.update(set(extra))
+        elif s == 'differs':
+            kinds.update((status_of[name], kk) for kk in extra)
+        out.append([tu, name, '0x%06x' % addr, size, status_of[name], s, det])
+    return Checked(t.name, t.inferred, t.by_ref, t.own_tables, list(t.suggest)), out, unres, kinds
+
+
+Checked = collections.namedtuple('Checked', 'name inferred by_ref own_tables suggest')
+CHECK = {}                          # what every unit needs: the workers are forked and share it
+
+
+def source(tu):
+    return zlib_units.source(tu) if zlib_units.is_unit(tu) else 'src/curated/%s.cpp' % tu
+
+
+def link_unit(job):
+    """check_unit() and image_unit(), or what they gave the last time: the same object, source, rows and tools, and every
+    name they asked for still has the address it had"""
+    tu, obj, rows = job
+    key = (CHECK['tools'], objcache.of_files(source(tu), obj), rows, CHECK['sinit_at'].get(tu), CHECK['strict'])
+    before = objcache.found('linked_' + tu, key)
+    if before:
+        local, asked, res = before
+        if all(CHECK['resolve'](name, local) == a for name, a in asked.items()):
+            return res
+    asked, resolve, last = {}, CHECK['resolve'], [None]
+
+    def ask(name, local=None):
+        last[0] = local
+        asked[name] = resolve(name, local)
+        return asked[name]
+    CHECK['resolve'] = ask
+    try:
+        res = check_unit(job) if rows else None, image_unit(job)
+    finally:
+        CHECK['resolve'] = resolve
+    objcache.keep('linked_' + tu, key, (last[0], asked, res))
+    return res
+
+
+def link_units(obj_dir, strict=True):
+    """every unit linked, each with its row of results: [(unit, check_unit's, image_unit's)]"""
+    import curated_baseline as cb
     rows = [r for r in csv.reader(open('config/curated_baseline.csv')) if r and r[0] != 'tu']
-    resolve = symbol_map(rows)
-    data = bytes(build.extract_elf_bytes(ELF, LO, HI - LO))
     by_tu = collections.defaultdict(list)
     for r in rows:
         by_tu[r[0]].append(r)
+    only = set(filter(None, os.environ.get('RELINK_TUS', '').split(',')))
+    tus = [tu for tu in sorted(only or set(by_tu) | set(cb.registered_tus()))]
+    cb.need_objects(tus, obj_dir)
+    if not only and os.path.exists('config/data_only_tus.txt'):      # the units with data only
+        for tu in open('config/data_only_tus.txt').read().split():
+            good, said = cb.compile_unit(tu, obj_dir)
+            if not good:
+                sys.exit('=== %s\n%s' % (tu, said))
+            tus.append(tu)
+    orig = bytes(build.extract_elf_bytes(ELF, T0, HI - T0))
+    CHECK.update(resolve=symbol_map(rows), data=orig[LO - T0:], orig=orig, sinit_at=sinit_addresses(), strict=strict,
+                 tools=objcache.of_files('tools/relink.py', 'tools/data_audit.py', 'tools/build.py', 'tools/zlib_units.py',
+                                         'tools/cxx_names.py', 'config/zlib.csv', build.ELF_PATH))
+    jobs = [(tu, os.path.join(obj_dir, tu + '.o'), by_tu.get(tu, [])) for tu in tus]
+    with concurrent.futures.ProcessPoolExecutor(objcache.jobs(), multiprocessing.get_context('fork')) as pool:
+        return [(j[0],) + x for j, x in zip(jobs, pool.map(link_unit, jobs, chunksize=4))]
+
+
+def check(units):
+    """units: what link_units() gave"""
     out = []
     tus_done = []
     kind_fns = collections.Counter()
     unres_all = collections.Counter()
     st = collections.Counter()
-    only = set(filter(None, os.environ.get("RELINK_TUS", "").split(",")))
-    for tu in sorted(by_tu):
-        if only and tu not in only:
-            continue
-        obj = os.path.join(obj_dir, tu + '.o')
-        if not os.path.exists(obj):
-            continue
-        t = TU(tu, obj, resolve, data, 0)
-        fns = t.place_functions(by_tu[tu])
-        t.place_data()
-        status_of = {r[1]: r[5] for r in by_tu[tu]}
-        tus_done.append(t)
-        for shndx, value, size, name, addr, osize in fns:
-            if name not in status_of:
-                continue
-            s, linked, det, extra = link_one(t, shndx, value, size, addr, osize)
-            if s == 'unresolved':
-                for u in set(extra):
-                    unres_all[u] += 1
-            elif s == 'differs':
-                for kk in extra:
-                    kind_fns[(status_of[name], kk)] += 1
-            st[(status_of[name], s)] += 1
-            out.append([tu, name, '0x%06x' % addr, size, status_of[name], s, det])
+    only = os.environ.get('RELINK_TUS')
+    for _, checked, _ in units:
+        if checked:
+            t, part, unres, kinds = checked
+            tus_done.append(t)
+            out += part
+            unres_all += unres
+            kind_fns += kinds
+    st.update((r[4], r[5]) for r in out)
     with open(os.environ.get('RELINK_CSV', 'config/relink.csv'), 'w', newline='') as o:
         w = csv.writer(o, lineterminator='\n')
         w.writerow(['tu', 'function', 'address', 'size', 'baseline', 'linked', 'detail'])
@@ -670,16 +760,87 @@ def sinit_addresses():
                                                     if not l.startswith(('#', 'tu')))}
 
 
-def image(obj_dir, out_elf, strict=False, capture=None):
-    """the whole executable from the objects: every curated function linked at its address (its original bytes
-    when it cannot be: a different size or an unresolved symbol, or with strict=True one whose bytes differ),
-    the static initializers and .ctors, the TUs' data (named objects, literals, jump tables), the VU1 microcode
-    from src/vu; the libraries (>= 0x34cfc0) as the original's bytes, like an SDK's prebuilt archives; whatever
-    is left (data the sources do not define yet) from the original, counted as unsourced"""
-    rows = [r for r in csv.reader(open('config/curated_baseline.csv')) if r and r[0] != 'tu']
-    resolve = symbol_map(rows)
-    orig = bytes(build.extract_elf_bytes(ELF, T0, HI - T0))
-    data = orig[LO - T0:]
+Placed = collections.namedtuple('Placed', 'name obj sec_addr guard_at')
+
+
+def image_unit(job):
+    """link one unit for image() -> what to put where, counters, functions left out, linked functions, places, .ctors slot"""
+    tu, obj, rows = job
+    orig, sinit_at, strict = CHECK['orig'], CHECK['sinit_at'], CHECK['strict']
+    puts, fallback, codes, st = [], [], [], collections.Counter()
+
+    def put(a, b, kind=None):
+        puts.append((a, b, kind))
+
+    t = TU(tu, obj, CHECK['resolve'], CHECK['data'], 0)
+    fns = image_functions(t, rows, sinit_at)
+    t.place_data()
+    # functions
+    for shndx, value, size, name, addr, osize in fns:
+        s, linked, det, extra = link_one(t, shndx, value, size, addr, osize)
+        st[('function', s)] += 1
+        if s in ('size_diff', 'unresolved') or (s == 'differs' and strict):
+            put(addr, bytes(build.extract_elf_bytes(ELF, addr, osize)), P_ORIG_FN)
+            fallback.append([tu, name, '0x%06x' % addr, osize, s, det])
+        else:
+            put(addr, linked)
+            codes.append((addr, linked))
+    # named data objects (the address comments data_audit reads), their words relocated
+    for a, s, b in named_objects(t):
+        unknown = []
+        for off, typ, sx in t.rel[s[0]]:
+            o = off - s[1]
+            if typ != 2 or not (0 <= o <= len(b) - 4):
+                continue
+            tg = t.sym_addr(sx, struct.unpack_from('<I', b, o)[0])
+            if tg is None:
+                unknown.append(o)
+            else:
+                # a repeated literal (an RTTI name): the copy the original's word points at, if identical
+                tg = t.by_reference(sx, tg, struct.unpack_from('<I', orig, a + o - T0)[0])
+                struct.pack_into('<I', b, o, tg)
+        put(a, bytes(b))
+        for o in unknown:
+            put(a + o, orig[a + o - T0:a + o - T0 + 4], P_ORIG_FN)
+        st[('object', 'unknown_targets' if unknown else 'linked')] += 1
+    # literals and jump tables where place_data put them
+    for i, a in t.sec_addr.items():
+        sec = t.secs[i]
+        b = bytearray(t.f[sec[4]:sec[4] + sec[5]])
+        for off, typ, sx in t.rel[i]:
+            if typ == 2:
+                tg = t.sym_addr(sx, struct.unpack_from('<I', b, off)[0])
+                if tg is not None:
+                    struct.pack_into('<I', b, off, tg)
+        put(a, bytes(b))
+        st[('literal_or_table', 'placed')] += 1
+    # .ctors: the pointer to our static initializer, in the original's table
+    slot = None
+    if tu in sinit_at:
+        w = struct.pack('<I', sinit_at[tu])
+        k = orig.find(w, CTORS[0] - T0, CTORS[1] - T0)
+        if k >= 0 and k % 4 == 0:
+            slot = T0 + k
+            put(slot, w)
+            st[('ctors', 'placed')] += 1
+    return puts, st, fallback, codes, Placed(t.name, obj, t.sec_addr, t.guard_at), slot
+
+
+def vu_programs():
+    """the VU1 microcode from src/vu: [(address, bytes)]"""
+    import vu1asm
+    files = [os.path.join(vu1asm.VU_DIR, fn) for fn in sorted(os.listdir(vu1asm.VU_DIR)) if fn.endswith('.vsm')]
+    key = objcache.of_files('tools/vu1asm.py', 'tools/vu1.py', *files)
+    return objcache.found('vu', key) or objcache.keep('vu', key, [tuple(vu1asm.assemble(p)[:2]) for p in files])
+
+
+def image(units, out_elf, capture=None):
+    """the whole executable from the objects (units: what link_units() gave): every curated function linked at its
+    address (its original bytes when it cannot be: a different size or an unresolved symbol, or with strict one whose
+    bytes differ), the static initializers and .ctors, the TUs' data (named objects, literals, jump tables), the VU1
+    microcode from src/vu, the libraries from sdk/. Whatever is left comes from the original: it is counted and listed
+    in config/relink_image.csv, as library code or as unsourced. -> whether the image is the original's"""
+    orig = CHECK['orig']
     img = bytearray(HI - T0)
     prov = bytearray(HI - T0)
     clash = [0]
@@ -700,108 +861,28 @@ def image(obj_dir, out_elf, strict=False, capture=None):
         else:
             prov[o:o + len(b)] = bytes(P_SRC if b[k] == same[k] else P_SRC_DIFF for k in range(len(b)))
 
-    by_tu = collections.defaultdict(list)
-    for r in rows:
-        by_tu[r[0]].append(r)
-    tus = sorted(by_tu)
-    # the data-only TUs, compiled with the baseline's flags when their object is not there yet
-    if os.path.exists('config/data_only_tus.txt'):
-        import subprocess
-        cb = {'__file__': os.path.abspath('tools/curated_baseline.py'), '__name__': 'cb'}
-        exec(compile(open('tools/curated_baseline.py').read().split("\nhdr = re.compile")[0], 'cb', 'exec'), cb)
-        for tu in open('config/data_only_tus.txt').read().split():
-            obj = os.path.join(obj_dir, tu + '.o')
-            if os.path.exists('src/curated/%s.cpp' % tu) and not os.path.exists(obj):
-                subprocess.run([build.WIBO, cb['MWCC']] + cb['FLAGS'] + ['src/curated/%s.cpp' % tu, '-o', obj],
-                               capture_output=True)
-            tus.append(tu)
-    sinit_at = sinit_addresses()
     st = collections.Counter()
     fallback = []
-    for tu in tus:
-        obj = os.path.join(obj_dir, tu + '.o')
-        if not os.path.exists(obj):
-            continue
-        t = TU(tu, obj, resolve, data, 0)
-        fns = image_functions(t, by_tu.get(tu, []), sinit_at)
-        t.place_data()
-        # functions
-        for shndx, value, size, name, addr, osize in fns:
-            s, linked, det, extra = link_one(t, shndx, value, size, addr, osize)
-            st[('function', s)] += 1
-            if s in ('size_diff', 'unresolved') or (s == 'differs' and strict):
-                put(addr, bytes(build.extract_elf_bytes(ELF, addr, osize)), P_ORIG_FN)
-                fallback.append([tu, name, '0x%06x' % addr, osize, s, det])
-            else:
-                put(addr, linked)
-                if capture is not None:
-                    capture.code(addr, linked)
-        # named data objects (the address comments data_audit reads), their words relocated
-        for a, s, b in named_objects(t):
-            unknown = []
-            for off, typ, sx in t.rel[s[0]]:
-                o = off - s[1]
-                if typ != 2 or not (0 <= o <= len(b) - 4):
-                    continue
-                tg = t.sym_addr(sx, struct.unpack_from('<I', b, o)[0])
-                if tg is None:
-                    unknown.append(o)
-                else:
-                    # a repeated literal (an RTTI name): the copy the original's word points at, if identical
-                    tg = t.by_reference(sx, tg, struct.unpack_from('<I', orig, a + o - T0)[0])
-                    struct.pack_into('<I', b, o, tg)
-            put(a, bytes(b))
-            for o in unknown:
-                put(a + o, orig[a + o - T0:a + o - T0 + 4], P_ORIG_FN)
-            st[('object', 'unknown_targets' if unknown else 'linked')] += 1
-        # literals and jump tables where place_data put them
-        for i, a in t.sec_addr.items():
-            sec = t.secs[i]
-            b = bytearray(t.f[sec[4]:sec[4] + sec[5]])
-            for off, typ, sx in t.rel[i]:
-                if typ == 2:
-                    tg = t.sym_addr(sx, struct.unpack_from('<I', b, off)[0])
-                    if tg is not None:
-                        struct.pack_into('<I', b, off, tg)
-            put(a, bytes(b))
-            st[('literal_or_table', 'placed')] += 1
-        # .ctors: the pointer to our static initializer, in the original's table
-        slot = None
-        if tu in sinit_at:
-            w = struct.pack('<I', sinit_at[tu])
-            k = orig.find(w, CTORS[0] - T0, CTORS[1] - T0)
-            if k >= 0 and k % 4 == 0:
-                slot = T0 + k
-                put(slot, w)
-                st[('ctors', 'placed')] += 1
+    for _, _, (puts, counts, left, codes, placed, slot) in units:
+        for a, b, kind in puts:
+            put(a, b, kind)
+        st += counts
+        fallback += left
         if capture is not None:
-            capture.unit(t, slot)
-    # the VU1 microcode
-    import vu1asm
-    for fn in sorted(os.listdir(vu1asm.VU_DIR)):
-        if fn.endswith('.vsm'):
-            a, b, _ = vu1asm.assemble(os.path.join(vu1asm.VU_DIR, fn))
-            put(a, b)
-            st[('vu_program', 'assembled')] += 1
-    # the libraries' code, as prebuilt archives
-    for o in range(LIB_LO - T0, CODE_HI - T0):
-        if not prov[o]:
-            img[o] = orig[o]
-            prov[o] = P_LIB
-    # the libraries' data: the linker lays each section out object by object, the game's TUs before the
-    # archives, so in .data, .rodata and .sdata what follows the last byte our objects put there is theirs
-    lib_data = []
-    for lo, hi in DATA_SECTIONS:
-        last = max((o for o in range(lo - T0, hi - T0) if prov[o] in (P_SRC, P_SRC_DIFF)), default=None)
-        if last is not None:
-            lib_data.append((T0 + last + 1, hi))
-    print('library data after the game objects:', ' '.join('%06x-%06x' % r for r in lib_data))
-    for lo, hi in lib_data:
-        for o in range(lo - T0, hi - T0):
-            if not prov[o]:
-                img[o] = orig[o]
-                prov[o] = P_LIB if orig[o] else P_NONE
-    # the rest: zero bytes are padding / holes; nonzero ones are data the sources do not define yet
+            for a, b in codes:
+                capture.code(a, b)
+            capture.unit(placed, slot)
+    for a, b in vu_programs():
+        put(a, b)
+        st[('vu_program', 'assembled')] += 1
+    # the libraries, from sdk/: the functions and data which are identical
+    import sdk_link
+    sdk, pieces, unlike = sdk_link.compare(orig)
+    for a, b in pieces:
+        put(a, b)
+    st[('library', 'function')] += len(sdk['functions'])
+    st[('library', 'data')] += len(sdk['data'])
+    # the rest: zeros are the linker's padding; what is not zero has no source yet, or its source gives other bytes
     gaps = []
     o = 0
     while o < len(img):
@@ -809,32 +890,28 @@ def image(obj_dir, out_elf, strict=False, capture=None):
             o += 1
             continue
         s = o
-        while o < len(img) and not prov[o]:
-            img[o] = orig[o]
-            prov[o] = P_GAP if orig[o] else P_NONE
+        while o < len(img) and not prov[o] and (s < CODE_HI - T0) == (o < CODE_HI - T0):
             o += 1
-        nz = sum(1 for k in range(s, o) if orig[k])
-        if nz:
-            gaps.append(['0x%06x' % (T0 + s), o - s, nz])
+        there = [k for k in range(s, o) if orig[k]]
+        if there:
+            s, e = max(s, there[0] & ~3), min(there[-1] + 4 & ~3, o)
+            img[s:e] = orig[s:e]
+            prov[s:e] = bytes([P_LIB if LIB_LO - T0 <= s < CODE_HI - T0 else P_GAP]) * (e - s)
+            gaps.append(['0x%06x' % (T0 + s), e - s, len(there)])
     if capture is not None and not fallback and img == orig:
         capture.save(img, prov)
-    # the ELF: the original's headers (one PT_LOAD at 0x100000) around the new segment bytes
-    elf = bytearray(open(build.ELF_PATH, 'rb').read())
-    phoff, = struct.unpack_from('<I', elf, 0x1c)
-    phnum, = struct.unpack_from('<H', elf, 0x2c)
-    for k in range(phnum):
-        p_type, p_offset, p_vaddr = struct.unpack_from('<3I', elf, phoff + 32 * k)
-        p_filesz, = struct.unpack_from('<I', elf, phoff + 32 * k + 16)
-        if p_type == 1 and p_vaddr <= T0 < p_vaddr + p_filesz:
-            fo = p_offset + T0 - p_vaddr
-            elf[fo:fo + len(img)] = img
+        sdk_link.save(sdk)
+    # the ELF around it is ours: tools/link_map.py writes the headers
+    import link_map
     os.makedirs(os.path.dirname(out_elf) or '.', exist_ok=True)
-    open(out_elf, 'wb').write(elf)
+    open(out_elf, 'wb').write(link_map.make_elf(img, link_map.compiler_name(dict((u[0], u[2][4].obj) for u in units)['crt0']), GP))
     with open('config/relink_image.csv', 'w', newline='') as fh:
         w = csv.writer(fh, lineterminator='\n')
         w.writerow(['kind', 'tu_or_address', 'name_or_size', 'address_or_nonzero', 'size', 'status', 'detail'])
         for r in fallback:
             w.writerow(['function_from_original'] + r)
+        for a, size, name, file, _, state in unlike:
+            w.writerow(['library_function', file, name, '0x%06x' % a, size, state, ''])
         for g in gaps:
             w.writerow(['unsourced_run', g[0], g[1], g[2], '', '', ''])
     cnt = collections.Counter(prov)
@@ -847,20 +924,27 @@ def image(obj_dir, out_elf, strict=False, capture=None):
         print('%-14s %8d B: ' % (nm, hi - lo) + ', '.join('%s %d' % (P_NAMES[k], c[k]) for k in sorted(c)))
     print('whole image %d B: ' % len(img) + ', '.join('%s %d (%.2f%%)' % (P_NAMES[k], cnt[k], 100.0 * cnt[k] / len(img))
                                                      for k in sorted(cnt)))
-    print('image identical to the original:', bytes(img) == orig, '; differing bytes:',
-          sum(1 for k in range(len(img)) if img[k] != orig[k]))
+    taken = sum(cnt[k] for k in (P_ORIG_FN, P_LIB, P_GAP))
+    print('image %s; %d bytes of it are copied from the original%s'
+          % ('identical to the original' if img == orig else 'DIFFERENT from the original in %d bytes' %
+             sum(x != y for x, y in zip(img, orig)), taken,
+             ', in %d functions and %d other runs' % (len(fallback), len(gaps)) if taken else ''))
     print('wrote', out_elf)
+    return img == orig
+
+
+def main():
+    args = [x for x in sys.argv[1:] if not x.startswith('--')]
+    if args[:1] not in (['check'], ['image']) or len(args) > (2 if args[0] == 'check' else 3) or \
+            args[0] == 'image' and os.environ.get('RELINK_TUS'):
+        sys.exit('usage: relink.py check|image [OBJ_DIR] [OUT_ELF] [--strict]')
+    linked = link_units(args[1] if len(args) > 1 else 'build/obj', args[0] == 'check' or '--strict' in sys.argv)
+    if args[0] == 'check':
+        check(linked)
+    elif not image(linked, args[2] if len(args) > 2 else 'build/relinked/SCUS_972.11'):
+        sys.exit(1)
 
 
 if __name__ == '__main__':
-    mode = sys.argv[1] if len(sys.argv) > 1 else 'check'
-    od = sys.argv[2] if len(sys.argv) > 2 else 'build/obj'
-    if mode == 'image':
-        capture = None
-        if '--save-map' in sys.argv:
-            import link_map
-            capture = link_map.LinkMap()
-        image(od, sys.argv[3] if len(sys.argv) > 3 and not sys.argv[3].startswith('--') else 'build/relinked/SCUS_972.11',
-              strict='--strict' in sys.argv, capture=capture)
-    else:
-        check(od)
+    import relink                                          # so that what is kept in the cache is named relink.X
+    relink.main()

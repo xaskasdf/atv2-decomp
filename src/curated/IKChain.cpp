@@ -77,17 +77,7 @@ static inline float Vec4_Length(const Vec4 *v)
 /* v at length 1, its w kept (VU0 RSQRT; a zero v stays zero; inlined) */
 static inline void Vec4_Normalize(Vec4 *r, const Vec4 *v)
 {
-#ifdef __MWERKS__
     VU0_NORMALIZE(r, v);
-#else
-    float d = v->x * v->x + v->y * v->y + v->z * v->z;
-    float k = d > 0.0f ? 1.0f / SQRTF(d) : 3.4028235e38f;
-
-    r->x = k * v->x;
-    r->y = v->y * k;
-    r->z = v->z * k;
-    r->w = v->w;
-#endif
 }
 
 /* v at length 1 (s_origin for a zero v; inlined) */
@@ -109,30 +99,16 @@ static inline void Vec4_NormalizeOr0(Vec4 *v)
 /* a . b (xyz; inlined) */
 static inline float Vec4_Dot(const Vec4 *a, const Vec4 *b)
 {
-#ifdef __MWERKS__
     float r_;
 
     VU0_DOT3_TO(r_, a, b);
     return r_;
-#else
-    return a->x * b->x + a->y * b->y + a->z * b->z;
-#endif
 }
 
 /* a x b, w 0 (VU0 OPMULA/OPMSUB; inlined) */
 static inline void Vec4_Cross(Vec4 *r, const Vec4 *a, const Vec4 *b)
 {
-#ifdef __MWERKS__
-    VU0_CROSS2(r, a, b);
-#else
-    Vec4 t;
-
-    t.x = a->y * b->z - a->z * b->y;
-    t.y = a->z * b->x - a->x * b->z;
-    t.z = a->x * b->y - a->y * b->x;
-    t.w = 0.0f;
-    *r = t;
-#endif
+    VU0_CROSS(r, a, b);
 }
 
 /* a - b, w 1 (inlined) */
@@ -282,7 +258,7 @@ IKChain *IKChain_ctor(IKChain *self, SoultreeNode *root, SoultreeNode *mid, Soul
                       const Vec4 *axis)
 {
     Vec4 ax;
-    VEC4_COPY_SQD(&ax, axis);
+    VEC4_COPY_CTOR(&ax, axis);
     Vec4 p0;
     Vec4 p1;
     Vec4 p2;

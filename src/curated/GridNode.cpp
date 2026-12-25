@@ -40,7 +40,7 @@ extern float GridNode_LodDistance(GridNode *self, u32 flags);                   
 extern int   GridNode_CanDropVertex(GridNode *self, s32 x, s32 z, s32 v);        /* 0x00131ff0 */
 extern float TexImage_LodForSize(PSXTexMap *image, float size);                 /* 0x001c78e0 */
 extern void *g_culler;                          /* 0x00404dd8 */
-extern u8   *g_scratchpad;                      /* 0x00404808: 0x70000000 */
+u8 *g_scratchpad = (u8 *)0x70000000;                /* 0x00404808 */
 extern GridVertex g_gridVertex[GRID_VERTS];     /* 0x004782a0 */
 
 #define TERRAIN_FORMAT_TR2      1

@@ -62,31 +62,13 @@ static inline void Vec4_Default(Vec4 *v)
 /* the rows of the identity (VU0) */
 static inline void Mat_Identity(Vec4 *m)
 {
-#ifdef __MWERKS__
     VU0_IDENTITY(m);
-#else
-    Vec4_Default(&m[3]);
-    m[2].x = 0.0f; m[2].y = 0.0f; m[2].z = 1.0f; m[2].w = 0.0f;
-    m[0].x = 1.0f; m[0].y = 0.0f; m[0].z = 0.0f; m[0].w = 0.0f;
-    m[1].x = 0.0f; m[1].y = 1.0f; m[1].z = 0.0f; m[1].w = 0.0f;
-#endif
 }
 
 /* m (rows) times the point v, w 1 (VU0) */
 static inline void Mat_TransformPoint(Vec4 *out, const Vec4 *v, const Vec4 *m)
 {
-#ifdef __MWERKS__
     VU0_TRANSFORM(out, v, m);
-#else
-    Vec4 a = *v;
-    Vec4 r;
-
-    r.x = m[0].x * a.x + m[1].x * a.y + m[3].x + m[2].x * a.z;
-    r.y = m[0].y * a.x + m[1].y * a.y + m[2].y * a.z + m[3].y;
-    r.z = m[0].z * a.x + m[1].z * a.y + m[3].z + m[2].z * a.z;
-    r.w = 1.0f;
-    *out = r;
-#endif
 }
 
 /* 0x001ebb30 (116 B) the ray's contact callback (self's owner is self):
@@ -163,10 +145,8 @@ GameObject *TireCollisionModel_Init(TireCollisionModel *self, TireModel *tire,
 
 /* 0x001ebd30 (92 B) shape slot 0xa0: the ray's offset from the wheel; with
    a tire, the ray (2) and the contact callback */
-void TireCollisionModel_SetOffset(TireCollisionModel *self, const Vec4 *offset)
+void TireCollisionModel_SetOffset(TireCollisionModel *self, Vec4Arg o)
 {
-    Vec4 o;
-    VEC4_COPY_SQ(&o, offset);
 
     if (self->tire != NULL) {
         self->offset = o;
@@ -318,6 +298,8 @@ void GameObject_OnDeactivate(struct GameObject *);
 int GameObject_RenderPost3D(struct GameObject *);
 int GameObject_Restore(struct GameObject *);
 int GameObject_TickInactive(struct GameObject *, float);
+void *TireCollisionModel_vtable[] = {         /* 0x00456150 */
+    (void *)TireCollisionModel_typeinfo, 0 };
 void *TireCollisionModel_vtable_8[] = {       /* 0x00456158 */
     (void *)TireCollisionModel_typeinfo, (void *)-8, (void *)TireCollisionModel_DtorThunk,
     (void *)BaseObject_AddRef, (void *)GameObject_Release, (void *)BaseObject_RefCount,

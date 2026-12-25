@@ -34,7 +34,7 @@ extern void SoultreeObject_GetLocal(SoultreeNode *self, Vec4 *m);               
                                                                                    local matrix */
 
 extern Vec4 g_vec_0048a2d0;                     /* compared with the extents: no box */
-extern s32  g_dat_00404de0;                     /* triggers react only while nonzero */
+s32 g_dat_00404de0 = 1;                             /* 0x00404de0 triggers react only while nonzero */
 
 void TriggerObject_Enter(TriggerObject *self, CollisionObject *other);
 void TriggerObject_RecordTime(TriggerObject *self);
@@ -336,16 +336,12 @@ void TriggerObject_Place(TriggerObject *self, void *space)
 
     if (self->node != NULL) {
         SoultreeObject_GetLocal(self->node, world);
-#ifdef __MWERKS__
         {
             Vec4 t[4];                  /* the product, returned by value */
 
             VU0_MATMUL_S(t, self->orientation, world);
             VU0_MATASSIGN(m, t);
         }
-#else
-        MatrixMul(m, self->orientation, world);
-#endif
         VU0_MATCOPY(world, m);
         VIRTUAL_CALL(self->collision, shapeVptr, SHAPE_SLOT_SET_MATRIX, void (*)(CollisionObject *, const Vec4 *))(
             self->collision, world);

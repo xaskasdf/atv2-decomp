@@ -25,6 +25,7 @@
 #include "curated/texture_cache.h"      /* g_textureCache */
 #include "curated/game_random.h"        /* Random_Range */
 #include "curated/v4.h"
+#include "curated/mmi_ops.h"
 
 /* the vector header's per-TU block (unused here; dynamically initialised: the original's __sinit) */
 static V4 s_origin = V4(0.0f, 0.0f, 0.0f, 1.0f);     /* 0x00462ec0 (not used) */
@@ -1022,55 +1023,19 @@ int DrawableCube_Render3D(DrawableCube *self)
     p->z = self->cube->vectors[0].z;
     p->w = 1.0f;
     p++;
-    asm {
-        lq $t0, 672(cam)
-        lq $t1, 688(cam)
-        lq $t2, 704(cam)
-        lq $t3, 720(cam)
-        sq $t0, 0(p)
-        sq $t1, 16(p)
-        sq $t2, 32(p)
-        sq $t3, 48(p)
-    }
+    Mat44_CopyT(p, (u8 *)cam + 0x2a0);
     p += 4;
-    asm {
-        lq $t0, 128(cam)
-        lq $t1, 144(cam)
-        lq $t2, 160(cam)
-        lq $t3, 176(cam)
-        sq $t0, 0(p)
-        sq $t1, 16(p)
-        sq $t2, 32(p)
-        sq $t3, 48(p)
-    }
+    Mat44_CopyT(p, (u8 *)cam + 0x80);
     p += 4;
-    asm {
-        lq $t0, 320(cam)
-        lq $t1, 336(cam)
-        lq $t2, 352(cam)
-        lq $t3, 368(cam)
-        sq $t0, 0(p)
-        sq $t1, 16(p)
-        sq $t2, 32(p)
-        sq $t3, 48(p)
-    }
+    Mat44_CopyT(p, (u8 *)cam + 0x140);
     p += 4;
-    asm {
-        lq $t0, 192(cam)
-        lq $t1, 208(cam)
-        lq $t2, 224(cam)
-        lq $t3, 240(cam)
-        sq $t0, 0(p)
-        sq $t1, 16(p)
-        sq $t2, 32(p)
-        sq $t3, 48(p)
-    }
+    Mat44_CopyT(p, (u8 *)cam + 0xc0);
     p = (Vec4 *)((u8 *)self->mainPacket + 0x250);
     p->x = CAM_F32(cam, 0x180);
     p->y = CAM_F32(cam, 0x184);
     p->z = CAM_F32(cam, 0x188);
     p->w = 1.0f;
-    asm { addiu p, p, 16 }
+    p++;
     p->x = 1.9999999e-05f;                      /* (0x37a7c5ac) */
     p->y = -16.0f;
     p->z = g_renderer->vuConstZ;
@@ -1080,7 +1045,7 @@ int DrawableCube_Render3D(DrawableCube *self)
     p->y = CAM_F32(cam, 0x154);
     p->z = CAM_F32(cam, 0x168);
     p->w = CAM_F32(cam, 0x344);
-    asm { addiu p, p, 16 }
+    p++;
     p->x = CAM_F32(cam, 0x170);
     p->y = CAM_F32(cam, 0x174);
     p->z = CAM_F32(cam, 0x178);

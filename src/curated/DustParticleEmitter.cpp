@@ -106,13 +106,11 @@ DustParticleEmitter *DustParticleEmitter_Setup(DustParticleEmitter *self, Partic
 
 /* 0x0019cfd0 (80 B): SetPosition, and the size scale */
 void DustParticleEmitter_SetPositionScale(DustParticleEmitter *self, float sizeScale,
-                                          const Vec4 *p)
+                                          Vec4Arg v)
 {
-    Vec4 v;
 
-    VEC4_COPY_SQD(&v, p);
 
-    ParticleEmitter_SetPosition(&self->base, &v);
+    ParticleEmitter_SetPosition(&self->base, VEC4_ARG(&v));
     self->sizeScale = sizeScale;
 }
 
