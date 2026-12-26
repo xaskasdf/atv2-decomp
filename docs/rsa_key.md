@@ -1,8 +1,11 @@
 # The RSA key
 
-The executable carries an RSA key of 512 bits with its private half: `g_key_modulus` and `g_key_exponent`, 128 bytes at
-0x414430. The public exponent is 17. The key is not in this repository. Every disc has it and 512 bits can be factored today,
-so it protects nothing; it is still somebody else's private key.
+The executable carries a 512-bit RSA key with its private half in `g_key_modulus` and `g_key_exponent`, 128 bytes at
+0x414430. The public exponent is 17. The key file is kept out of the source tree.
+
+Both [release builds](../README.md#release-builds) contain the private half of the key they use. Anyone who downloads
+`SCUS_972.11` gets the key shared by the original discs. Anyone who downloads `own_key.elf` gets the key generated for
+that build. Use a separate key for a private group and keep your executable within the group.
 
 ## Two builds
 

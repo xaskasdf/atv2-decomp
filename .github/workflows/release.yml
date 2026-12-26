@@ -1,0 +1,79 @@
+name: release
+
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.repository == 'xaskasdf/atv2-decomp' && github.event.created
+    uses: ./.github/workflows/check.yml
+    with:
+      release: true
+    secrets:
+      BUILD_INPUTS_KEY: ${{ secrets.BUILD_INPUTS_KEY }}
+
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-executables
+      - name: Publish both executables on GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          files=(SCUS_972.11 own_key.elf)
+          for file in "${files[@]}"; do test -s "$file"; done
+          commit=$(gh api "repos/$GH_REPO/commits/tags/$GITHUB_REF_NAME" --jq .sha)
+          if [[ "$commit" != "$GITHUB_SHA" ]]; then
+            echo '::error::The tag moved after this build started.'
+            exit 1
+          fi
+          repo="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          run="$repo/actions/runs/$GITHUB_RUN_ID"
+          notes="$RUNNER_TEMP/notes.md"
+
+          # A rerun generates a different key. Never replace an asset already released.
+          if existing=$(gh release view "$GITHUB_REF_NAME" --json assets --jq '.assets[].name'); then
+            missing=()
+            for file in "${files[@]}"; do
+              if ! grep -Fxq "$file" <<< "$existing"; then missing+=("$file"); fi
+            done
+            if (( ${#missing[@]} == 0 )); then exit 0; fi
+            gh release upload "$GITHUB_REF_NAME" "${missing[@]}"
+
+            # Restoring a deleted own_key.elf changes its checksum. Keep any other notes intact.
+            if ! grep -Fxq own_key.elf <<< "$existing"; then
+              gh release view "$GITHUB_REF_NAME" --json body --template '{{.body}}' > "$notes"
+              if grep -Fq "Built by [GitHub Actions]($run)" "$notes"; then
+                checksum=$(sha256sum own_key.elf)
+                sed -Ei "s/^[0-9a-f]{64} [ *]own_key[.]elf$/$checksum/" "$notes"
+                gh release edit "$GITHUB_REF_NAME" --notes-file "$notes"
+              fi
+            fi
+            exit 0
+          fi
+
+          {
+            echo "Built by [GitHub Actions]($run) from [commit $GITHUB_SHA]($repo/tree/$GITHUB_SHA)."
+            echo
+            echo '`SCUS_972.11` uses the original RSA key. `own_key.elf` uses a newly generated key.'
+            echo "See [build details]($repo/blob/$GITHUB_SHA/README.md#release-builds) and [library licences]($repo/blob/$GITHUB_SHA/sdk/LICENSES.md)."
+            echo
+            echo 'SHA-256'
+            echo '~~~'
+            sha256sum "${files[@]}"
+            echo '~~~'
+          } > "$notes"
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" \
+            --notes-file "$notes" "${files[@]}"

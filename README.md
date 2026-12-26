@@ -2,10 +2,28 @@
 
 [![check](https://github.com/xaskasdf/atv2-decomp/actions/workflows/check.yml/badge.svg)](https://github.com/xaskasdf/atv2-decomp/actions/workflows/check.yml)
 
-C/C++ source that rebuilds `SCUS_972.11`, the NTSC-U executable of *ATV Offroad Fury 2* (Rainbow Studios): the game and
-its engine with the original compiler, Metrowerks CodeWarrior for PS2, and the libraries linked into it, mostly with the
-GCC builds of the console's SDK. The result is identical, SHA-256
-`11b80faea827c5550df607d24c8c4f38a9e44cf55e3ecac9e1daeb3aca9d7c49`.
+This is my matching decompilation of `SCUS_972.11`, the NTSC-U executable of *ATV Offroad Fury 2* (Rainbow Studios).
+I reconstructed the game and engine from scratch in C, C++ and assembly using the original binary as my reference.
+The project contains no proprietary source code from the game or its SDK. The public library code, including zlib,
+newlib and libgcc, retains its [own licences](sdk/LICENSES.md).
+
+The game and engine compile with Metrowerks CodeWarrior for PS2. Most of the libraries compile with the GCC builds
+of the console's SDK.
+
+## Release builds
+
+[GitHub Actions](.github/workflows/release.yml) compiles the source at each [version tag](docs/setup.md#publishing-a-release)
+and publishes two PS2 executables to [GitHub Releases](https://github.com/xaskasdf/atv2-decomp/releases).
+The pipeline uses the project's link maps and never reads the original executable.
+
+| File | RSA key | What the pipeline verifies |
+| --- | --- | --- |
+| `SCUS_972.11` | Original, supplied separately to the build | Byte-for-byte match with the NTSC-U executable |
+| `own_key.elf` | Generated during the build | Only the 128-byte RSA key field differs |
+
+The SHA-256 of `SCUS_972.11` is `11b80faea827c5550df607d24c8c4f38a9e44cf55e3ecac9e1daeb3aca9d7c49`.
+The hash of `own_key.elf` changes with each new key. Each ELF contains the private part of its
+[RSA key](docs/rsa_key.md), so treat both keys as public.
 
 ## Figures
 
@@ -66,15 +84,15 @@ How the functions are written (the rule is `category()` in `tools/asm_share.py`,
 
 Besides the functions, the source gives the 164 static initializers and the 66 VU1 microprograms.
 
-The build uses your own `SCUS_972.11` to place literals and to compare the result. The executable and the compilers are
-not in this repository.
-
 Identical bytes do not prove identical source. Names come from the game's own strings and class information where they
 exist, from public code for the known library functions, and are ours otherwise. About ten functions of the game hold a
 statement that gives the right bytes but is only a guess; comments say so where it is known. What is not proven about the
 libraries is in [sdk/README.md](sdk/README.md).
 
 ## Building
+
+The local `make` build uses your own `SCUS_972.11` to place literals and compare the result. The source tree contains
+neither the executable nor the compilers.
 
 You need Linux or WSL on x86-64, Python 3, your own `SCUS_972.11`, the original compilers of the game (`mwccps2.exe` 3.0.3
 build 020716, and for zlib `mwccmips.exe` 2.3 build 991202) and [wibo](https://github.com/decompals/wibo) to run them. The GCC builds for the libraries are downloaded.
@@ -91,8 +109,9 @@ make unit U=Icon             # compile and compare one unit of the game
 make unit U=libpad/libpad.c  # or one file of the libraries
 ```
 
-`make` fails unless every function of the game is identical, every library function outside `config/sdk_open.txt` is, and
-the executable has the original's hash.
+The default `make` build fails unless every function of the game is identical, every library function outside
+`config/sdk_open.txt` is, and the executable has the original's hash. Use `make KEY=generated` to build the second
+variant locally with a key of your own.
 
 ## Layout
 
@@ -103,7 +122,7 @@ the executable has the original's hash.
 - `config`: function addresses and sizes, symbol names, the results of the last build
 - `tools`: the build, the linkers (`relink.py` for the game, `sdk_link.py` for the libraries) and the checks
 - `docs/setup.md`: setup, everyday work and common errors
-- `docs/rsa_key.md`: the RSA key which is not published, and building with one of your own
+- `docs/rsa_key.md`: how the game uses its RSA key and how to build with one of your own
 
 Some library files are public code under their own licences: see [sdk/LICENSES.md](sdk/LICENSES.md). zlib's is in
 `src/zlib/zlib.h`.

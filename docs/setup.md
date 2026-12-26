@@ -33,8 +33,8 @@ cp /mnt/c/path/to/SCUS_972.11 config/
 
 It is 3,543,492 bytes. Other regions and revisions do not work: every address in the project belongs to this file.
 
-The executable carries an RSA key with its private half, which is not published here. Write it to `inputs/rsa_key.bin`, which
-git ignores:
+The executable carries an RSA key with its private half. The key file is absent from the source tree.
+Write it to `inputs/rsa_key.bin`, which git ignores:
 
 ```sh
 make key
@@ -157,6 +157,16 @@ change.
 
 `make` writes `config/link_map.json` and `config/sdk_map.json`, which say where the linker puts each unit's data. If they
 change, commit them with your change.
+
+## Publishing a release
+
+Pushing a new version tag such as `v1.0.0` to `xaskasdf/atv2-decomp` runs the [release workflow](../.github/workflows/release.yml).
+It runs the same checks and builds, then publishes only `SCUS_972.11` and `own_key.elf`. Both files contain their
+[RSA keys](rsa_key.md), including the private parts. Ordinary pushes, pull requests and manual checks publish nothing.
+
+The workflow uses the existing `BUILD_INPUTS_KEY` secret for the private inputs. Only the publishing job gets write
+access to the repository. It records the source commit, the workflow run and both SHA-256 hashes in the notes of a new
+release. Rerunning it adds any missing files and keeps existing ones, including the key generated for that release.
 
 ## When something fails
 
