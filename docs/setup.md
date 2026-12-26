@@ -166,7 +166,13 @@ It runs the same checks and builds, then publishes only `SCUS_972.11` and `own_k
 
 The workflow uses the existing `BUILD_INPUTS_KEY` secret for the private inputs. Only the publishing job gets write
 access to the repository. It records the source commit, the workflow run and both SHA-256 hashes in the notes of a new
-release. Rerunning it adds any missing files and keeps existing ones, including the key generated for that release.
+release. It adds missing files and keeps existing ones, including the key generated for that release.
+
+If the build succeeded but publishing failed, open **Actions → release → Run workflow** on `main` and enter the
+original tag. The equivalent command for `v1.0.0` is `gh workflow run release.yml --ref main -f tag=v1.0.0`.
+This runs the current publishing code with the two verified files from the original tag build. It checks that the
+tag still points to the same commit. The files are available for one day. A manual retry does not rebuild them,
+generate another key or move the tag.
 
 ## When something fails
 
